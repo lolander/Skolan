@@ -4084,13 +4084,60 @@ def lektion_nu(data: dict) -> dict | None:
 
 
 # ---------- från skolan: händelser och kom ihåg ur veckobrevet ----------
+_INFO_VANLIGA = {"skolan", "skola", "eleverna", "elever", "klassen", "årskurs", "kommer", "dagen", "under", "efter", "innan", "gärna", "finns", "alla", "till"}
+
+
+def _info_ord(t: str) -> list[str]:
+    return _re.sub(r"[^a-zåäö0-9 ]", " ", str(t or "").lower()).split()
+
+
+def samma_info(a: dict, b: dict) -> bool:
+    """Samma händelse från skolan: samma dag och liknande text, eller ett gemensamt ovanligt ord
+    (t.ex. "Julmingel." och "Julmingel F-3! 15.00-17.30", "Utflykt årskurs 1-3 Tekniska museet." och
+    "Utflykt till Tekniska museet. Ta med: ...")."""
+    if (a.get("datum") or "") != (b.get("datum") or "") or not a.get("datum"):
+        return a.get("text", "").strip().lower() == b.get("text", "").strip().lower() and not a.get("datum") and not b.get("datum")
+    import difflib
+
+    oa, ob = _info_ord(a.get("text")), _info_ord(b.get("text"))
+    if difflib.SequenceMatcher(None, " ".join(oa[:4]), " ".join(ob[:4])).ratio() > 0.6:
+        return True
+    sa = {w for w in oa if len(w) >= 5 and w not in _INFO_VANLIGA}
+    return bool(sa & {w for w in ob if len(w) >= 5 and w not in _INFO_VANLIGA})
+
+
+def sla_ihop_info(a: dict, b: dict) -> dict:
+    """Behåll den utförligaste texten, och lägg till "Ta med: ..." om bara den andra har det."""
+    lang, kort = (a, b) if len(a.get("text", "")) >= len(b.get("text", "")) else (b, a)
+    text = lang.get("text", "")
+    m = _re.search(r"ta med:?.*", kort.get("text", ""), _re.I)
+    if m and "ta med" not in text.lower():
+        text = f"{text.rstrip()} {m.group(0)}"
+    ut = {**kort, **lang, "text": text[:300], "tid": lang.get("tid") or kort.get("tid") or ""}
+    if a.get("ledig") or b.get("ledig"):
+        ut["ledig"] = True
+    return ut
+
+
 def skolinfo(data: dict) -> list[dict]:
-    """Det som är aktuellt: händelser de närmaste 3 veckorna och veckans kom ihåg."""
+    """Det som är aktuellt: händelser de närmaste 3 veckorna och veckans kom ihåg.
+    Samma sak från flera veckobrev och från kalendern visas en gång."""
     idag = dt_util.now().date()
     mandag = idag - timedelta(days=idag.weekday())
     if idag.weekday() >= 5:
         mandag += timedelta(days=7)
-    ut = []
+    ut: list[dict] = []
+
+    def lagg(x: dict) -> None:
+        for i, y in enumerate(ut):
+            if samma_info(x, y):
+                bas = y if not y.get("kalender") else x  # veckobrevets rad behåller sitt id (✕-knappen) och sin typ
+                ut[i] = {**sla_ihop_info(y, x), "id": bas.get("id"), "kalender": bas.get("kalender", False), "dagar": y.get("dagar")}
+                if bas.get("kalender"):
+                    ut[i]["ny_start"] = bas.get("ny_start")
+                return
+        ut.append(x)
+
     for x in data.get("skolinfo", []):
         if x.get("datum"):
             try:
@@ -4098,18 +4145,11 @@ def skolinfo(data: dict) -> list[dict]:
             except ValueError:
                 continue
             if 0 <= d <= 21:
-                ut.append({**x, "dagar": d})
+                lagg({**x, "dagar": d})
         elif x.get("vecka", "") >= (mandag - timedelta(days=7)).isoformat():
-            ut.append({**x, "dagar": None})
-    import difflib
-
-    norm = lambda t: _re.sub(r"[^a-zåäö0-9 ]", " ", t.lower()).split()  # noqa: E731
-    for k in _kalender_info(data, idag):  # samma sak i både veckobrevet och kalendern visas en gång
-        lik = [x for x in ut if x.get("datum") == k["datum"] and difflib.SequenceMatcher(None, " ".join(norm(x["text"])[:4]), " ".join(norm(k["text"])[:4])).ratio() > 0.6]
-        for x in lik:
-            x["ledig"] = x.get("ledig") or k["ledig"]
-        if not lik:
-            ut.append(k)
+            lagg({**x, "dagar": None})
+    for k in _kalender_info(data, idag):
+        lagg(k)
     return sorted(ut, key=lambda x: (x["dagar"] is None, x["dagar"] or 0, x.get("tid") or ""))
 
 

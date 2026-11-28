@@ -413,6 +413,8 @@ async def _starta(hass: HomeAssistant, conf: dict) -> bool:
                 data = await hass.async_add_executor_job(_load, mapp)
                 f = await hass.async_add_executor_job(larare.fakta, data, larare.LAPP_DAGAR)
                 s = await hass.async_add_executor_job(skola.las, mapp)
+                if not skola.aktiv(s, "lapp"):  # bara när föräldern har lappar på OCH en kopplad lärare tar emot dem
+                    continue
                 if not larare.har_svart(f) or larare.lapp_status(s).get("aktuell"):
                     continue
                 ai = _parse_json(await _ai_text(hass, larare.LAPP_PROMPT.format(namn=b["namn"], alder=intressen.alder(data) or "", fakta=larare.fakta_text(f)),
@@ -6823,10 +6825,13 @@ def _veckoplan(path: Path, data: dict, body: dict, user) -> list[str]:
         si = data.setdefault("skolinfo", [])
         mandag = str(body.get("mandag") or "")[:10]
         for x in info:
-            if any(y.get("text") == str(x["text"]).strip()[:200] and y.get("datum") == (datum(x.get("datum")) if x.get("datum") else "") for y in si):
-                continue  # samma sak från skolan finns redan
-            si.append({"id": _new_id(), "text": str(x["text"]).strip()[:200], "datum": datum(x.get("datum")) if x.get("datum") else "",
-                       "tid": str(x.get("tid") or "")[:5], "vecka": mandag, "skapad": nu})
+            ny = {"id": _new_id(), "text": str(x["text"]).strip()[:200], "datum": datum(x.get("datum")) if x.get("datum") else "",
+                  "tid": str(x.get("tid") or "")[:5], "vecka": mandag, "skapad": nu}
+            i = next((j for j, y in enumerate(si) if meriter.samma_info(y, ny)), None)
+            if i is not None:  # samma sak från skolan finns redan: slå ihop så att allt kommer med
+                si[i] = {**meriter.sla_ihop_info(si[i], ny), "id": si[i]["id"], "vecka": max(si[i].get("vecka") or "", mandag)}
+                continue
+            si.append(ny)
         del si[:-80]
         skapat.append(f"📌 {len(info)} saker från skolan")
     del lista[:-200]
@@ -6855,10 +6860,32 @@ def _med_text(gammal: str, ny: str, max_len: int = 300) -> str:
     return f"{gammal} · {ny}"[:max_len]
 
 
+def _samma_lasning(lista: list, u: dict) -> dict | None:
+    """Samma läsläxa med annat namn, datum eller typ: samma bok och sidorna överlappar (t.ex. "Läsläxa" s. 76–81
+    som barnet lagt in och "Kapitel 11" s. 76–81 från veckobrevet). Gäller bara läsning, inom två veckor."""
+    if u.get("typ") not in ("las", "hogl") or not u.get("bok"):
+        return None
+    try:
+        f1, t1 = sorted((int(u.get("fran")), int(u.get("till"))))
+    except (TypeError, ValueError):
+        return None
+    for g in lista:
+        if g is u or g.get("typ") not in ("las", "hogl") or g.get("bok") != u.get("bok") or g.get("klart"):
+            continue
+        try:
+            f2, t2 = sorted((int(g.get("fran")), int(g.get("till"))))
+            dagar = abs((date.fromisoformat(str(g.get("datum"))[:10]) - date.fromisoformat(str(u.get("datum"))[:10])).days)
+        except (TypeError, ValueError):
+            continue
+        if f1 <= t2 and f2 <= t1 and dagar <= 14:
+            return g
+    return None
+
+
 def _sla_ihop_uppdrag(data: dict, lista: list, u: dict) -> dict | None:
     """Finns redan ett prov/en läxa på samma ställe slås det nya ihop med det gamla så att all information kommer med.
     Returnerar det gamla uppdraget (som nu är uppdaterat), eller None om det nya ska läggas till."""
-    gammal = _samma_uppdrag(lista, u.get("typ"), u.get("namn"), u.get("datum"), u.get("amne"))
+    gammal = _samma_uppdrag(lista, u.get("typ"), u.get("namn"), u.get("datum"), u.get("amne")) or _samma_lasning(lista, u)
     if not gammal:
         return None
     nn, gn = _jamfor_namn(u.get("namn")), _jamfor_namn(gammal.get("namn"))
