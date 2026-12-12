@@ -359,6 +359,20 @@ def _min_for(u: dict) -> int:
     return {"glosor": 10, "skriv": 20}.get(u.get("typ"), 15)
 
 
+def laxa_finns(data: dict) -> bool:
+    """Finns det läxa/förhör/provplugg kvar idag? (Repetition av svaga punkter räknas inte som läxa.)"""
+    return any(not r.get("mal", {}).get("svaga") for r in dagens_lista(data)["rader"])
+
+
+def rum_aktiv(data: dict, dag: str | None = None) -> bool:
+    """Davids regel 2026-12-12: övning i rummen (matte, läsa, skriva, handstil, intressen, hjärngympa) räknas som
+    dagens studier – men bara när ingen läxa finns kvar. Läxan först. Returnerar True om dagen räknades."""
+    if laxa_finns(data):
+        return False
+    meriter.aktiv(data, dag)
+    return True
+
+
 def dagens_lista(data: dict) -> dict:
     """Vad barnet ska göra idag, i en bra ordning, med ungefärlig tid. Ingen AI, bara regler."""
     idag = _idag()

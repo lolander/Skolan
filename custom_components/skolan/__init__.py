@@ -42,7 +42,7 @@ from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
 
-from . import ai_lev, backup, omsorg, boende, dagens, extra, hjarngympa, intressen, larare, packa, fraga, meriter, penna, plugg, schemavy, skola, skriv, skrivkrav, tillsammans, utveckling, vanner
+from . import ai_lev, backup, omsorg, boende, dagens, extra, gangertabell, hjarngympa, matte, problem, intressen, larare, packa, fraga, meriter, penna, plugg, schemavy, skola, skriv, skrivkrav, tillsammans, utveckling, vanner
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -341,8 +341,10 @@ async def _starta(hass: HomeAssistant, conf: dict) -> bool:
         })
 
     async def _klockor(_now=None) -> None:
-        """Svit, stjärnor, dagens utmaning och husdjuret som sensorer, och till barnets Awtrix-klocka."""
+        """Svit, stjärnor, dagens utmaning och husdjuret som sensorer, och barnets val till Awtrix-klockan."""
         await _topplista_sensor()
+        mqtt_ok = _mqtt_klar(hass)
+        klock_inst = await hass.async_add_executor_job(_load_fil, hass.data[DOMAIN]["base"] / "klockor.json") if mqtt_ok else {}
         for b in hass.data[DOMAIN]["conf"]["barn"]:
             try:
                 data = await hass.async_add_executor_job(_load, _dir(hass, b["id"]))
@@ -374,24 +376,31 @@ async def _starta(hass: HomeAssistant, conf: dict) -> bool:
                 "svit": m["streak"], "gjort_idag": m["streak_idag"], "stjarnor": m["saldo"],
                 "utmaning": f"{klara}/{len(utm)}" if utm else None,
             })
-            prefix = b.get("klocka")
-            if not prefix or not hass.services.has_service("mqtt", "publish"):
-                continue
-            text = [{"t": str(m["streak"]), "c": "FF8C00" if m["streak_idag"] else "777777"}, {"t": " DGR ", "c": "AAAAAA"},
-                    {"t": str(m["saldo"]), "c": "FFD700"}]
-            app = {"text": text, "duration": 8}
-            if utm:
-                app.update({"progress": round(klara * 100 / len(utm)), "progressC": "00C853", "progressBC": "333333"})
-            if djur and djur.get("humor") in ("hungrig", "ledsen") and dt_util.now().hour >= 14:
-                app = {"text": f"{djur['namn'].upper()} ÄR HUNGRIG!", "color": "FF5252", "duration": 10, "scrollSpeed": 80}
-            payload = json.dumps(app, ensure_ascii=False)
-            if senast_klocka.get(prefix) == payload:
+            k_inst = klock_inst.get(b["id"]) or {}
+            prefix = k_inst.get("prefix") if k_inst.get("pa") else b.get("klocka")
+            if not prefix or not mqtt_ok:
                 continue
             try:
-                await hass.services.async_call("mqtt", "publish", {"topic": f"{prefix}/custom/skolan", "payload": payload, "retain": True})
-                senast_klocka[prefix] = payload
+                appar = _klocka_appar(data)
             except Exception as err:  # noqa: BLE001
-                _LOGGER.debug("Skolan: kunde inte skicka till klockan %s: %s", prefix, err)
+                _LOGGER.debug("Skolan: klockappar %s: %s", b["id"], err)
+                continue
+            val = _klocka_val(data)
+            if not senast_klocka.get(f"{prefix}|rensat"):  # gamla app-namn från före 1.111 bort från klockan
+                for gammal in ("skolan", "laxspelet"):
+                    await hass.services.async_call("mqtt", "publish", {"topic": f"{prefix}/custom/{gammal}", "payload": "", "retain": True})
+                senast_klocka[f"{prefix}|rensat"] = "1"
+            for nyckel in KLOCKA_APPAR:
+                app = appar.get(nyckel) if nyckel in val else None
+                payload = json.dumps({**app, "pos": val.index(nyckel)}, ensure_ascii=False) if app else ""
+                topic = f"{prefix}/custom/lx_{nyckel}"
+                if senast_klocka.get(topic) == payload:
+                    continue
+                try:
+                    await hass.services.async_call("mqtt", "publish", {"topic": topic, "payload": payload, "retain": True})
+                    senast_klocka[topic] = payload
+                except Exception as err:  # noqa: BLE001
+                    _LOGGER.debug("Skolan: kunde inte skicka till klockan %s: %s", prefix, err)
 
     async def _hogtid_notis(_now=None) -> None:
         """Säg till barnen när säsongssakerna för en högtid kommer till husdjursbutiken."""
@@ -562,24 +571,6 @@ async def _starta(hass: HomeAssistant, conf: dict) -> bool:
 
     async_track_time_change(hass, _auto_backup, hour=3, minute=15, second=0)
 
-    async def _klockor_laxor(_now=None) -> None:
-        """Var 10:e minut: visa läxor, packning och husdjuret på barnens Awtrix-klockor (MQTT), om föräldern har slagit på det."""
-        if not hass.services.has_service("mqtt", "publish"):
-            return
-        inst = await hass.async_add_executor_job(_load_fil, hass.data[DOMAIN]["base"] / "klockor.json")
-        for b in hass.data[DOMAIN]["conf"]["barn"]:
-            k = inst.get(b["id"]) or {}
-            if not k.get("pa") or not k.get("prefix"):
-                continue
-            try:
-                data = await hass.async_add_executor_job(_load, _dir(hass, b["id"]))
-                text, farg = _klocka_text(data)
-                await hass.services.async_call("mqtt", "publish", {"topic": f"{k['prefix']}/custom/laxspelet",
-                                                                   "payload": json.dumps({"text": text, "color": farg, "duration": 8, "lifetime": 1200, "scrollSpeed": 80})})
-            except Exception as err:  # noqa: BLE001
-                _LOGGER.info("Läxspelet: klockan för %s: %s", b["id"], err)
-
-    async_track_time_change(hass, _klockor_laxor, minute=list(range(2, 60, 10)), second=0)
 
     async def _hungrig_notis(_now=None) -> None:
         """Kl. 16: säg till om husdjuret är hungrigt eller ledset (en gång per dag)."""
@@ -815,6 +806,84 @@ def _save(path: Path, data: dict) -> None:
     tmp = path / "data.json.tmp"
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
     tmp.replace(path / "data.json")
+
+
+# Barnet väljer själv vad Läxspelet visar på pixelklockan (David 2026-12-12). Varje val = en egen Awtrix-app.
+KLOCKA_APPAR = {"svit": "🔥 Svit och stjärnor", "laxor": "📋 Läxor och packning", "husdjur": "🐾 Husdjuret",
+                "prov": "📝 Nästa prov", "gange": "✖️ Gångertabellen", "karta": "🗺️ Äventyrskartan"}
+KLOCKA_STANDARD = ["svit", "laxor", "husdjur"]
+
+
+def _klocka_val(data: dict) -> list[str]:
+    v = data.get("klocka_val")
+    return [k for k in v if k in KLOCKA_APPAR] if isinstance(v, list) else list(KLOCKA_STANDARD)
+
+
+def _klocka_appar(data: dict) -> dict[str, dict | None]:
+    """Awtrix-appar för alla möjliga val. None = inget att visa just nu (appen tas bort från klockan)."""
+    nu = dt_util.now()
+    m = meriter.sammanfattning(data)
+    ut: dict[str, dict | None] = {}
+    utm = m["utmaning"]
+    svit = {"text": [{"t": str(m["streak"]), "c": "FF8C00" if m["streak_idag"] else "777777"}, {"t": " DGR ", "c": "AAAAAA"},
+                     {"t": str(m["saldo"]), "c": "FFD700"}], "duration": 8}
+    if utm:
+        svit.update({"progress": round(sum(1 for x in utm if x["klar"]) * 100 / len(utm)), "progressC": "00C853", "progressBC": "333333"})
+    ut["svit"] = svit
+    rader = plugg.dagens_lista(data)["rader"]
+    pl = packa.status(data)
+    if rader and 13 <= nu.hour < 21:
+        ut["laxor"] = {"text": f"{len(rader)} SAK{'ER' if len(rader) > 1 else ''} ATT PLUGGA", "color": "FFA726", "duration": 8, "scrollSpeed": 80}
+    elif pl["rader"] and nu.hour >= 18 and len(pl["bockat"]) < len(pl["rader"]):
+        ut["laxor"] = {"text": "PACKA VÄSKAN!", "color": "29B6F6", "duration": 8}
+    else:
+        ut["laxor"] = None
+    dj = meriter.djur(data) or {}
+    if dj:
+        humor = {"glad": ("ÄR GLAD", "66BB6A"), "nojd": ("VÄNTAR PÅ MAT", "FFEE58"), "hungrig": ("ÄR HUNGRIG!", "FF5252"), "ledsen": ("SAKNAR DIG", "42A5F5")}.get(dj.get("humor"), ("", "FFFFFF"))
+        ut["husdjur"] = {"text": f"{str(dj.get('namn') or '').upper()} {humor[0]}".strip(), "color": humor[1], "duration": 8, "scrollSpeed": 80}
+    else:
+        ut["husdjur"] = None
+    prov = sorted((u for u in data.get("uppdrag", []) if u.get("typ") == "prov" and not u.get("klart") and (u.get("datum") or "") >= nu.date().isoformat()),
+                  key=lambda u: u["datum"])
+    if prov:
+        dagar = (date.fromisoformat(prov[0]["datum"]) - nu.date()).days
+        amne = str(prov[0].get("amne_namn") or prov[0].get("namn") or "").upper()[:12]
+        ut["prov"] = None if dagar > 14 else {"text": f"PROV {amne} " + ("IDAG" if dagar == 0 else "I MORGON" if dagar == 1 else f"OM {dagar} D"),
+                                              "color": "FF7043" if dagar <= 2 else "FFCA28", "duration": 8, "scrollSpeed": 80}
+    else:
+        ut["prov"] = None
+    g = gangertabell.status(data)
+    ut["gange"] = {"text": f"x STEG {g['steg']} {g['kan']}/{g['totalt']}", "color": "B39DDB", "duration": 8,
+                   "progress": round(100 * g["kan"] / max(1, g["totalt"])), "progressC": "7E57C2", "progressBC": "333333"} if g.get("totalt") else None
+    try:
+        k = meriter.karta_status(data)
+        ut["karta"] = {"text": f"NIVÅ {k['niva']}", "color": "4DD0E1", "duration": 8,
+                       "progress": round(100 * k["skada"] / max(1, k["hp"])), "progressC": "EF5350", "progressBC": "333333"}
+    except Exception:  # noqa: BLE001
+        ut["karta"] = None
+    return ut
+
+
+def _klocka_forhands(data: dict) -> dict[str, str]:
+    """Kort text per val, för förhandsvisning i appen."""
+    def txt(a):
+        if not a:
+            return "(visas när det finns något)"
+        t = a.get("text")
+        return "".join(x["t"] for x in t) if isinstance(t, list) else str(t)
+    return {k: txt(a) for k, a in _klocka_appar(data).items()}
+
+
+def _mqtt_klar(hass: HomeAssistant) -> bool:
+    """MQTT ansluten? (vid start finns tjänsten innan klienten är uppkopplad → fel i loggen)"""
+    if not hass.services.has_service("mqtt", "publish"):
+        return False
+    try:
+        from homeassistant.components import mqtt as ha_mqtt
+        return bool(ha_mqtt.is_connected(hass))
+    except Exception:  # noqa: BLE001
+        return True
 
 
 def _klocka_text(data: dict) -> tuple[str, str]:
@@ -1368,7 +1437,7 @@ class StateView(HomeAssistantView):
                 "laxfraga": meriter.laxfraga(data) if not parent else None, "veckokoll": meriter.veckokoll(data), "hjalp": meriter.hjalp_status(data), "handstil": meriter.handstil_status(data), "skriv": skriv.status(data, fraga.alder(data)), "penna": penna.status(data), "studieprofil": plugg.profil(data, fraga.alder(data)), "onskemal": plugg.onskemal(data) if parent else None, "husdjur_stats": meriter.husdjur_stats(data) if parent else None, "riktlinjer": plugg.riktlinjer(data) if parent else None,
                 "boende": boende.status(data, await _foralder_namn(hass) if parent else {}),
                 "packlista": packa.status(data), "lattlast": bool(data.get("lattlast")), "mående": extra.mående_status(data, parent),
-                "matte": {"rekord": (data.get("matte") or {}).get("rekord", {})}, "hjarn": hjarngympa.status(data, barn), "intressen": intressen.status(data), "skrivkrav": skrivkrav.status(data), "lasflyt": (data.get("lasflyt") or [])[-30:], "syskonlista": [{"id": b["id"], "namn": b["namn"]} for b in conf["barn"] if b["id"] != barn] if not request.get("skolan_bara_barn") else [], "alla_djur": (meriter.DJUR + meriter.PAKET_DJUR) if parent else None, "svaga": plugg.svaga_status(data), "svaga_idag": plugg.svaga_idag(data), "dagens_lista": plugg.dagens_lista(data), "material": meriter.material_fraga(data) if not parent else None,
+                "matte": {"rekord": (data.get("matte") or {}).get("rekord", {})}, "gange": gangertabell.status(data), "klocka": {"val": _klocka_val(data), "appar": KLOCKA_APPAR, "forhands": _klocka_forhands(data)}, "mattehjalp": matte.status(data, fraga.alder(data)), "problem": problem.status(data, fraga.alder(data)), "hjarn": hjarngympa.status(data, barn), "intressen": intressen.status(data), "skrivkrav": skrivkrav.status(data), "lasflyt": (data.get("lasflyt") or [])[-30:], "syskonlista": [{"id": b["id"], "namn": b["namn"]} for b in conf["barn"] if b["id"] != barn] if not request.get("skolan_bara_barn") else [], "alla_djur": (meriter.DJUR + meriter.PAKET_DJUR) if parent else None, "svaga": plugg.svaga_status(data), "svaga_idag": plugg.svaga_idag(data), "dagens_lista": plugg.dagens_lista(data), "material": meriter.material_fraga(data) if not parent else None,
                 "lektioner": data.get("lektioner", []), "skolinfo": meriter.skolinfo(data),
                 "kalender": {"antal": len(data.get("skolkalender", []))} if data.get("skolkalender") else None,
                 "lag": lag_st, "lagstrid": meriter.lagstrid_status(data), "lag_marken": meriter.LAG_MARKEN,
@@ -5307,6 +5376,33 @@ class ExtraView(HomeAssistantView):
             return ut
         return self.json({"bocker": await hass.async_add_executor_job(_sidor)})
 
+    async def _matte_ai(self, hass: HomeAssistant, barn: str, path: Path, body: dict) -> web.Response:
+        """AI förklarar en formel eller uppställning på barnets nivå (egna exempel, aldrig facit till läxor)."""
+        entity = _ai_entitet(hass)
+        if not entity:
+            return self.json_message("Ingen AI är kopplad.", 500)
+        async with hass.data[DOMAIN]["locks"][barn]:
+            data = await hass.async_add_executor_job(_load, path)
+            if not matte.ai_rakna(data):
+                return self.json_message("Nu har AI:n förklarat mycket idag. Försök igen i morgon!", 429)
+            await hass.async_add_executor_job(_save, path, data)
+        if body.get("vad") == "problem":
+            akt = (data.get("problem") or {}).get("aktuell") or {}
+            instr = problem.ai_prompt(fraga.alder(data), str(akt.get("text") or body.get("ref") or ""), str(body.get("fraga") or ""))
+        else:
+            instr = matte.ai_prompt(data, fraga.alder(data), str(body.get("vad") or ""), str(body.get("ref") or ""), str(body.get("fraga") or ""))
+        try:
+            resp = await _ai_anrop(hass, "ai_task", "generate_data", {"task_name": "Läxspelet mattehjälp", "entity_id": entity, "instructions": instr})
+            raw = (resp or {}).get("data")
+            x = _parse_json(raw if isinstance(raw, str) else json.dumps(raw))
+            txt = str(x.get("forklaring") or "").strip()[:3000] if isinstance(x, dict) else ""
+            if not txt:
+                raise ValueError("tomt svar")
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.warning("Läxspelet: mattehjälp-AI misslyckades: %s", err)
+            return self.json_message("AI:n kunde inte förklara just nu. Försök igen om en stund.", 503)
+        return self.json({"forklaring": txt})
+
     async def post(self, request: web.Request) -> web.Response:
         hass: HomeAssistant = request.app["hass"]
         ljud = None
@@ -5320,6 +5416,8 @@ class ExtraView(HomeAssistantView):
         foralder = _ar_foralder(hass, request)
         op = body.get("op")
         path = _dir(hass, barn)
+        if op == "matte_ai":
+            return await self._matte_ai(hass, barn, path, body)
         larm = False
         maende_oro = None
         async with hass.data[DOMAIN]["locks"][barn]:
@@ -5328,6 +5426,36 @@ class ExtraView(HomeAssistantView):
                 if op == "lattlast":
                     data["lattlast"] = bool(body.get("pa"))
                     ut = {"lattlast": data["lattlast"]}
+                elif op == "prob_ny":
+                    ut = problem.nytt(data, fraga.alder(data))
+                elif op == "prob_sok":
+                    ut = problem.kolla_sok(data, str(body.get("val") or ""))
+                elif op == "prob_tips":
+                    ut = problem.tips(data, int(body.get("n") or 0))
+                elif op == "prob_svar":
+                    ut = problem.svara(data, str(body.get("svar") or ""), str(body.get("strategi") or "")[:20], belona=not foralder)
+                elif op == "klocka_val":
+                    val = [str(k) for k in (body.get("val") or []) if str(k) in KLOCKA_APPAR]
+                    data["klocka_val"] = list(dict.fromkeys(val))[:6]
+                    ut = {"val": data["klocka_val"], "appar": KLOCKA_APPAR, "forhands": _klocka_forhands(data)}
+                elif op == "gange_start":
+                    ut = gangertabell.nytt_pass(data)
+                elif op == "gange_klar":
+                    ut = gangertabell.spara(data, body.get("svar") or [], spara_lador=not foralder)
+                elif op == "matte_uppst":
+                    ut = matte.runda_uppst(data, str(body.get("typ") or "plus"), body.get("niva"))
+                elif op == "matte_formel":
+                    ut = matte.runda_formel(data, str(body.get("id") or ""))
+                elif op == "matte_svar":
+                    ut = matte.svara(data, int(body.get("i") or 0), str(body.get("svar") or ""))
+                elif op == "matte_steg":
+                    ut = matte.visa_steg(data, int(body.get("i") or 0))
+                elif op == "matte_klar":
+                    ut = matte.klar(data, belona=not foralder)
+                elif op == "gange_steg":
+                    if not foralder:
+                        raise ValueError("Bara föräldrar kan byta steg.")
+                    ut = gangertabell.satt_steg(data, int(body.get("steg") or 1))
                 elif foralder:
                     raise ValueError("Det här gör barnet själv.")
                 elif op == "hjarn":

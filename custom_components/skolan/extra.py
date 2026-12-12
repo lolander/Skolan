@@ -5,7 +5,7 @@ from datetime import timedelta
 
 from homeassistant.util import dt as dt_util
 
-from . import meriter
+from . import meriter, plugg
 
 # ---------- Mattemonster: så många rätt som möjligt på 60 sekunder ----------
 MATTE_TYPER = {"gange": "Gångertabellen", "plus": "Plus och minus", "delat": "Delat med", "blandat": "Blandat"}
@@ -31,7 +31,7 @@ def matte_rekord(data: dict, typ: str, niva: int, poang: int) -> dict:
             p += P_MATTE_DAG
         if nytt and gammalt and meriter.ge(data, P_MATTE_REKORD, f"🔢 Nytt matterekord ({MATTE_TYPER[typ]}): {poang}!", f"matterek:{k}:{idag}", "⚡"):
             p += P_MATTE_REKORD
-        meriter.aktiv(data, idag)
+        plugg.rum_aktiv(data, idag)
     return {"nytt": nytt, "gammalt": gammalt, "p": p, "rekord": rek}
 
 
@@ -52,7 +52,7 @@ def lasflyt_spara(data: dict, bok: str, sida: str, ord_: int, sek: int, fil: str
     if ok:
         if meriter.ge(data, P_LASFLYT, f"📖 Läste högt: {wpm} ord/min", f"lasflyt:{idag}", "📖"):
             p = P_LASFLYT
-        meriter.aktiv(data, idag)
+        plugg.rum_aktiv(data, idag)
     return {"wpm": wpm, "ok": ok, "p": p, "basta": max((x["wpm"] for x in lista if x.get("ok")), default=0)}
 
 

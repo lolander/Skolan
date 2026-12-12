@@ -2739,7 +2739,8 @@ def handstil_klar(data: dict, typ: str, poang: int, text: str, extra: dict | Non
     elif ge(data, P_HANDSTIL_AI, f"✍️ Handstil bedömd ({poang} p)", f"handstil_ai:{idag}", "✍️"):
         p = P_HANDSTIL_AI
     if p or poang >= 60:
-        aktiv(data, idag)
+        from . import plugg  # (plugg importerar meriter – därför här)
+        plugg.rum_aktiv(data, idag)
         _rakna(data, "handstil")
     return p
 

@@ -10,7 +10,7 @@ import uuid
 
 from homeassistant.util import dt as dt_util
 
-from . import meriter, skrivkrav
+from . import meriter, plugg, skrivkrav
 
 # Nivåer för teckenövningen: varje nivå lägger till nya tecken.
 NIVAER = {
@@ -147,7 +147,7 @@ def spara_resultat(data: dict, typ: str, poang: int, omraden: dict, alder: int |
     elif typ == "forbattrad" and meriter.ge(data, P_FORBATTRA, "✍️ Förbättrade sin text", f"skrivbattre:{idag}", "✍️"):
         p = P_FORBATTRA
     if p or poang >= 60:
-        meriter.aktiv(data, idag)
+        plugg.rum_aktiv(data, idag)
     return p + skrivkrav.slapp(data)  # stjärnor som väntat på en skrivövning
 
 

@@ -126,6 +126,34 @@ const las_upp_lokalt = (text, kod, langsamt) => {
   return true;
 };
 
+// Mattehjälp: läs upp matte begripligt ("·" blir "gånger" osv.)
+const lasMatte = (text) => las_upp_lokalt(String(text || "")
+  .replace(/·/g, " gånger ").replace(/ \/ /g, " delat med ").replace(/−/g, " minus ").replace(/²/g, " i kvadrat").replace(/³/g, " i kub")
+  .replace(/π/g, "pi").replace(/=/g, " är lika med ").replace(/≈/g, " ungefär ").replace(/ρ/g, "densiteten").replace(/\^/g, " upphöjt till "), "sv-SE", false);
+
+// Figurer till formlerna (enkla SVG, tydliga för barn med dyslexi: färg + ord i bilden)
+const formelBild = (id) => {
+  const S = (inne, h = 150) => `<svg viewBox="0 0 260 ${h}" class="mh-bild" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="15">${inne}</svg>`;
+  const T = (x, y, t, f = "currentColor", extra = "") => `<text x="${x}" y="${y}" fill="${f}" text-anchor="middle" ${extra}>${t}</text>`;
+  switch (id) {
+    case "rekt_a": return S(`<rect x="50" y="20" width="160" height="90" fill="#bbdefb" stroke="#1565c0" stroke-width="3"/>${[...Array(7)].map((_, i) => `<line x1="${50 + (i + 1) * 20}" y1="20" x2="${50 + (i + 1) * 20}" y2="110" stroke="#1565c0" stroke-opacity=".25"/>`).join("")}${[...Array(3)].map((_, i) => `<line x1="50" y1="${20 + (i + 1) * 22.5}" x2="210" y2="${20 + (i + 1) * 22.5}" stroke="#1565c0" stroke-opacity=".25"/>`).join("")}${T(130, 135, "b (bas)", "#1565c0")}${T(25, 70, "h", "#c62828")}${T(130, 70, "rutor inuti = area", "#0d47a1", 'font-weight="bold"')}`);
+    case "rekt_o": return S(`<rect x="50" y="20" width="160" height="90" fill="none" stroke="#ef6c00" stroke-width="5" stroke-dasharray="10 5"/>${T(130, 135, "b", "#ef6c00")}${T(30, 70, "h", "#ef6c00")}${T(130, 70, "gå runt hela kanten", "#e65100")}`);
+    case "tri_a": return S(`<rect x="50" y="20" width="160" height="90" fill="none" stroke="#9e9e9e" stroke-dasharray="5 4"/><polygon points="50,110 210,110 130,20" fill="#c8e6c9" stroke="#2e7d32" stroke-width="3"/><line x1="130" y1="20" x2="130" y2="110" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/>${T(130, 135, "b (bas)", "#2e7d32")}${T(142, 70, "h", "#c62828")}${T(225, 30, "½ rektangel", "#616161", 'font-size="12"')}`);
+    case "cirkel_a": case "cirkel_o": return S(`<circle cx="130" cy="72" r="58" fill="${id === "cirkel_a" ? "#ffe0b2" : "none"}" stroke="#ef6c00" stroke-width="${id === "cirkel_a" ? 3 : 6}"/><line x1="130" y1="72" x2="188" y2="72" stroke="#c62828" stroke-width="3"/>${T(160, 66, "r", "#c62828")}${id === "cirkel_o" ? `<line x1="72" y1="100" x2="188" y2="100" stroke="#1565c0" stroke-width="2" stroke-dasharray="4 3"/>${T(130, 118, "d = 2r", "#1565c0")}` : ""}`);
+    case "ratblock": return S(`<polygon points="60,50 170,50 210,25 100,25" fill="#d1c4e9" stroke="#4527a0" stroke-width="2"/><polygon points="170,50 210,25 210,95 170,120" fill="#b39ddb" stroke="#4527a0" stroke-width="2"/><rect x="60" y="50" width="110" height="70" fill="#ede7f6" stroke="#4527a0" stroke-width="2"/>${T(115, 140, "l", "#4527a0")}${T(200, 120, "b", "#4527a0")}${T(45, 90, "h", "#c62828")}`);
+    case "cylinder": return S(`<ellipse cx="130" cy="30" rx="60" ry="15" fill="#b2dfdb" stroke="#00695c" stroke-width="2"/><path d="M70 30 V115 A60 15 0 0 0 190 115 V30" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/><line x1="130" y1="30" x2="190" y2="30" stroke="#c62828" stroke-width="3"/>${T(160, 48, "r", "#c62828")}${T(205, 78, "h", "#00695c")}${T(130, 80, "bottenyta · h", "#004d40")}`);
+    case "pyth": return S(`<polygon points="60,120 200,120 60,30" fill="#fff9c4" stroke="#f9a825" stroke-width="3"/><rect x="60" y="106" width="14" height="14" fill="none" stroke="#f9a825" stroke-width="2"/>${T(130, 140, "a (katet)", "#1565c0")}${T(35, 80, "b", "#2e7d32")}${T(150, 66, "c (hypotenusa)", "#c62828")}`);
+    case "ekv": return S(`<line x1="130" y1="40" x2="130" y2="120" stroke="currentColor" stroke-width="3"/><polygon points="120,120 140,120 130,105" fill="currentColor"/><line x1="40" y1="40" x2="220" y2="40" stroke="currentColor" stroke-width="3"/><rect x="45" y="12" width="70" height="26" rx="5" fill="#bbdefb" stroke="#1565c0"/>${T(80, 30, "3x + 2", "#0d47a1")}<rect x="145" y="12" width="70" height="26" rx="5" fill="#ffccbc" stroke="#d84315"/>${T(180, 30, "14", "#bf360c")}${T(130, 140, "gör samma sak på båda sidor", "currentColor", 'font-size="13"')}`);
+    case "linje": case "lutning": return S(`<line x1="20" y1="120" x2="240" y2="120" stroke="currentColor"/><line x1="70" y1="10" x2="70" y2="140" stroke="currentColor"/>${T(235, 135, "x")}${T(80, 18, "y")}<line x1="30" y1="135" x2="230" y2="15" stroke="#1565c0" stroke-width="3"/><circle cx="70" cy="111" r="4" fill="#c62828"/>${T(40, 106, "m", "#c62828")}<path d="M110 87 H160 V57" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="4 3"/>${T(135, 102, "1 steg x", "#2e7d32", 'font-size="12"')}${T(190, 75, "k steg y", "#2e7d32", 'font-size="12"')}`);
+    case "medel": return S(`${[[30, 90], [80, 40], [130, 70], [180, 100]].map(([x, h]) => `<rect x="${x}" y="${130 - h}" width="34" height="${h}" fill="#c5cae9" stroke="#283593"/>`).join("")}<line x1="20" y1="55" x2="230" y2="55" stroke="#c62828" stroke-width="3" stroke-dasharray="6 4"/>${T(215, 48, "medel", "#c62828", 'font-size="13"')}`);
+    case "proc_av": return S(`${[...Array(100)].map((_, i) => `<rect x="${55 + (i % 10) * 15}" y="${5 + Math.floor(i / 10) * 13}" width="13" height="11" fill="${i < 25 ? "#ef6c00" : "#ffe0b2"}"/>`).join("")}${T(130, 148, "25 av 100 rutor = 25 %", "#e65100", 'font-size="13"')}`, 152);
+    case "proc_andr": case "faktor": return S(`<rect x="15" y="60" width="90" height="40" fill="#c8e6c9" stroke="#2e7d32"/>${T(60, 85, "100 %")}<rect x="125" y="60" width="90" height="40" fill="#c8e6c9" stroke="#2e7d32"/><rect x="215" y="60" width="18" height="40" fill="#ffcc80" stroke="#ef6c00"/>${T(170, 85, "100 %")}${T(224, 50, "+20 %", "#ef6c00", 'font-size="12"')}${T(60, 125, "före")}${T(178, 125, "efter: · 1,20", "#2e7d32")}`);
+    case "tid_s": return S(`<line x1="20" y1="100" x2="240" y2="100" stroke="currentColor" stroke-width="3"/>${T(40, 90, "🚗", "currentColor", 'font-size="26"')}<path d="M60 70 H220" stroke="#1565c0" stroke-width="2" marker-end="url(#pil)"/><defs><marker id="pil" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1565c0"/></marker></defs>${T(140, 62, "s = sträcka", "#1565c0")}${T(140, 128, "v = fart · t = tid", "currentColor")}`);
+    case "sannol": return S(`${[...Array(10)].map((_, i) => `<circle cx="${40 + (i % 5) * 45}" cy="${40 + Math.floor(i / 5) * 45}" r="16" fill="${i < 3 ? "#e53935" : "#90a4ae"}"/>`).join("")}${T(130, 140, "3 röda av 10 → P = 3/10", "currentColor", 'font-size="13"')}`);
+    default: return "";
+  }
+};
+
 // Läser upp med Home Assistant Clouds röst. Trycker man igen på samma ord blir det långsammare.
 const las_upp = (text, sprak, hass) => {
   const kod = SPRAK_KOD[String(sprak || "").toLowerCase().trim()] || "en-GB";
@@ -1771,14 +1799,38 @@ class SkolanPanel extends HTMLElement {
       title = "🧠 Hjärngympa";
       back = v.spel && !v.spel.slut ? null : { name: "hem" };
       body = this._hjarnView();
+    } else if (v.name === "matterum") {
+      title = "🧮 Matterummet";
+      back = { name: "hem" };
+      body = this._matterumView();
+    } else if (v.name === "mattehjalp") {
+      title = v.flik === "formel" ? "📐 Formler" : v.flik === "fraga" ? "🤖 Fråga om matte" : "🧮 Uppställningar";
+      back = v.runda && !v.runda.slut ? null : { name: "matterum" };
+      body = this._laxaForst(v) || this._mattehjalpView();
+    } else if (v.name === "gange") {
+      title = "✖️ Gångertabellen";
+      back = v.spel && !v.spel.slut ? null : { name: "matterum" };
+      body = this._laxaForst(v) || this._gangeView();
     } else if (v.name === "matte") {
       title = "🔢 Mattemonster";
+      back = { name: "matterum" };
+      body = this._laxaForst(v) || this._matteView();
+    } else if (v.name === "problem") {
+      title = "🧩 Problemlösning";
+      back = { name: "matterum" };
+      body = this._laxaForst(v) || this._problemView();
+    } else if (v.name === "minklocka") {
+      title = s.kan_valja ? `⏰ ${esc(s.namn)}s klocka` : "⏰ Min klocka";
       back = { name: "hem" };
-      body = this._matteView();
+      body = this._minKlockaView();
+    } else if (v.name === "lasrum") {
+      title = "📚 Läs- och skrivrummet";
+      back = { name: "hem" };
+      body = this._lasrumView();
     } else if (v.name === "lasflyt") {
       title = "📖 Läsflyt";
-      back = { name: "hem" };
-      body = this._lasflytView();
+      back = { name: "lasrum" };
+      body = this._laxaForst(v) || this._lasflytView();
     } else if (v.name === "syskon") {
       title = "🤝 Förhör ditt syskon";
       back = { name: "hem" };
@@ -1797,12 +1849,12 @@ class SkolanPanel extends HTMLElement {
       body = this._backupView();
     } else if (v.name === "penna") {
       title = "🖊️ Pennuppdrag";
-      back = { name: v.fran || "hem" };
-      body = this._pennaView();
+      back = { name: v.fran || "lasrum" };
+      body = this._laxaForst(v) || this._pennaView();
     } else if (v.name === "skriva") {
       title = "✍️ Skrivverkstad";
-      back = { name: "hem" };
-      body = this._skrivaView();
+      back = { name: "lasrum" };
+      body = this._laxaForst(v) || this._skrivaView();
     } else if (v.name === "skrivovning") {
       title = v.typ === "tecken" ? "🔤 Punkt & tecken" : "📑 Stycken";
       back = { name: "skriva" };
@@ -1813,8 +1865,8 @@ class SkolanPanel extends HTMLElement {
       body = this._skrivFrittView();
     } else if (v.name === "handstil") {
       title = "✍️ Öva handstil";
-      back = { name: "skriva" };
-      body = this._handstilView();
+      back = { name: "lasrum" };
+      body = this._laxaForst(v) || this._handstilView();
     } else if (v.name === "djurstory") {
       title = `📖 ${v.art} Story`;
       back = { name: v.fran || "djurbutik" };
@@ -2782,6 +2834,237 @@ class SkolanPanel extends HTMLElement {
       <div class="actions"><button class="primary" id="mm-start">▶️ Starta</button></div>`;
   }
 
+  // ---------- Matterummet: all matte på ett ställe. Läxan först (Davids regel 2026-12-12) ----------
+  _laxaForst(v) {
+    const s = this._s;
+    if (s.kan_valja || v.ovaAnda || !s.dagens_lista?.rader?.length) return "";
+    return `<div class="card hjalp-kort center"><div style="font-size:42px">📚</div><b>Läxan först!</b>
+      <div class="small">Du har läxa kvar idag. Gör den först – sen är rummet ditt.</div></div>
+      ${this._dagensListaKort()}
+      <div class="actions"><button class="ghost" id="lf-anda">Jag gör läxan sen – öva ändå</button></div>
+      <div class="small muted center">Övar du nu räknas det inte som dagens plugg förrän läxan är gjord.</div>`;
+  }
+
+  _matterumView() {
+    const s = this._s, g = s.gange || {}, M = s.mattehjalp || {}, barn = !s.kan_valja;
+    const laxa = barn && s.dagens_lista?.rader?.length;
+    const kort = (mal, ikon, namn, text, extra = "") => `<button class="card mr-kort" data-meny='${esc(JSON.stringify(mal))}'><span class="mr-ikon">${ikon}</span><span><b>${namn}</b>${extra}<br><span class="small muted">${text}</span></span></button>`;
+    const uppNiva = Object.values(M.uppst || {}).map((x) => x.niva || 1);
+    return `${laxa ? `<div class="card skrivkrav"><b>📚 Läxan först!</b><div class="small">Du har läxa kvar idag. Gör den innan du övar här.</div></div>${this._dagensListaKort()}` : barn ? `<div class="small">✅ Inga läxor kvar idag – allt du gör här räknas som dagens plugg.</div>` : ""}
+      ${kort({ name: "gange" }, "✖️", "Gångertabellen", `Steg ${g.steg || 1}: ${esc(g.stegnamn || "")}`, g.totalt ? ` <span class="small muted">· ${g.kan || 0}/${g.totalt}</span>` : "")}
+      ${kort({ name: "mattehjalp", flik: "uppst" }, "🧮", "Uppställningar", "Plus, minus, gånger och delat – se hur man gör steg för steg", uppNiva.length ? ` <span class="small muted">· nivå ${Math.max(...uppNiva)}</span>` : "")}
+      ${kort({ name: "problem" }, "🧩", "Problemlösning", "Klurigt? Förstå – planera – lös – kontrollera, med tips på vägen", s.problem ? ` <span class="small muted">· nivå ${s.problem.niva}</span>` : "")}
+      ${kort({ name: "mattehjalp", flik: "formel" }, "📐", "Formler", "Area, procent, ekvationer, Pythagoras … med bilder och övningar")}
+      ${kort({ name: "mattehjalp", flik: "fraga" }, "🤖", "Fråga om matte", "Förstår du inte? AI:n förklarar med egna exempel")}
+      ${barn ? kort({ name: "matte" }, "🔢", "Mattemonster", "Så många rätt du hinner på 60 sekunder") : ""}
+      ${kort({ name: "intressen" }, "🧩", "Lästal", "Mattetal om det du gillar (under Det jag gillar)")}`;
+  }
+
+  // ---------- Problemlösning: förstå – planera – lös – kontrollera ----------
+  _problemView() {
+    const v = this._view, P = this._s.problem || {}, q = v.q, ST = P.strategier || {};
+    const stegRad = (n) => `<div class="pl-steg">${["Förstå", "Planera", "Lös", "Kontrollera"].map((t, i) => `<span class="${i + 1 === n ? "nu" : i + 1 < n ? "klar" : ""}">${i + 1 < n ? "✓" : i + 1} ${t}</span>`).join("")}</div>`;
+    const aiRuta = v.ai ? `<div class="card mh-ai">${v.ai.laddar ? `<span class="small">🤖 Tänker …</span>` : `<div style="white-space:pre-wrap">${esc(v.ai.text || "")}</div>`}<div class="actions">${v.ai.text ? `<button class="mini" id="pl-ai-las">🔊</button>` : ""}<button class="mini" id="pl-ai-stang">Stäng</button></div></div>` : "";
+    if (!q) {
+      const r = v.senast;
+      return `${r ? `<div class="card hjalp-kort center"><div class="score">${r.ok ? "🎉 Löst!" : "Bra försök!"}</div>${r.ny_niva ? `<div class="lar-beloning">Nivå ${r.ny_niva}</div>` : ""}${r.p ? `<div class="lar-beloning">+${r.p} ⭐</div>` : ""}${r.studier ? `<div class="small">🔥 Räknas som dagens plugg!</div>` : ""}</div>` : ""}
+        <div class="card"><b>🧩 Problemlösning</b> · nivå ${P.niva || 1} av 5
+          <div class="small">Lös ${P.mal || 3} problem idag för ⭐ (${P.idag || 0}/${P.mal || 3} klara). Använd tipsen om du kör fast – det är så man lär sig!</div>
+          <div class="actions"><button class="primary" id="pl-ny">▶️ Nytt problem</button></div></div>
+        <div class="card"><b>Så löser man problem</b><ol class="small"><li><b>Förstå:</b> Vad vet vi? Vad ska vi ta reda på?</li><li><b>Planera:</b> Välj en strategi.</li><li><b>Lös:</b> Räkna, steg för steg.</li><li><b>Kontrollera:</b> Är svaret rimligt?</li></ol>
+          ${Object.values(ST).map((x) => `<div class="small">${x.ikon} <b>${esc(x.namn)}</b> – ${esc(x.text)}</div>`).join("")}</div>`;
+    }
+    // problemtexten med klickbara tal
+    let ti = 0;
+    const text = esc(q.text).replace(/\d+([.,:]\d+)?/g, (m) => { const i = ti++; return `<span class="pl-tal ${v.markerade?.has(i) ? "pa" : ""}" data-pl-tal="${i}">${m}</span>`; });
+    const kort = `<div class="card pl-text"><div style="font-size:19px;line-height:1.6">${text}</div><div class="actions"><button class="mini" id="pl-las">🔊 Läs upp</button></div></div>`;
+    if (v.steg === 1) {
+      return `${stegRad(1)}${kort}<p class="small">👆 Tryck på talen som är viktiga – det är det vi vet.</p>
+        <div class="card"><b>Vad ska vi ta reda på?</b>${q.sok.map((x, i) => `<button class="row ${v.sokVal === x ? (v.sokOk ? "pl-ratt" : "pl-fel") : ""}" data-pl-sok="${i}">${esc(x)}</button>`).join("")}
+        ${v.sokVal && !v.sokOk ? `<div class="small">Inte riktigt – läs sista meningen i problemet igen. Där står frågan.</div>` : ""}</div>
+        <div class="actions"><button class="primary" id="pl-till2" ${v.sokOk ? "" : "disabled"}>Nästa: planera ➡️</button><button id="pl-ai">🤖 Hjälp mig förstå</button></div>${aiRuta}`;
+    }
+    if (v.steg === 2) {
+      return `${stegRad(2)}${kort}<div class="card"><b>Vilken strategi vill du prova?</b>${Object.entries(ST).map(([k, x]) => `<button class="row ${v.strategi === k ? "primary" : ""}" data-pl-strat="${k}"><span>${x.ikon} <b>${esc(x.namn)}</b><br><span class="small muted">${esc(x.text)}</span></span></button>`).join("")}</div>
+        <div class="actions"><button class="primary" id="pl-till3" ${v.strategi ? "" : "disabled"}>Nästa: lös ➡️</button><button id="pl-forslag">💡 Vilken passar?</button></div>${v.visaForslag ? `<div class="small">💡 Prova <b>${esc(ST[q.forslag]?.namn || "")}</b> på det här problemet.</div>` : ""}`;
+    }
+    if (v.steg === 3) {
+      const st = ST[v.strategi] || {};
+      return `${stegRad(3)}${kort}<div class="small">${st.ikon || ""} Din strategi: <b>${esc(st.namn || "")}</b> – ${esc(st.text || "")}</div>
+        <textarea id="pl-kladd" rows="3" style="width:100%;margin-top:8px" placeholder="Kladdpapper: räkna, rita med tecken, gör en tabell …">${esc(v.kladd || "")}</textarea>
+        ${(v.tips || []).map((t, i) => `<div class="card pl-tips">💡 Tips ${i + 1}: ${esc(t)}</div>`).join("")}
+        <div class="center" style="margin-top:8px"><input id="pl-svar" class="mh-in" inputmode="text" autocomplete="off" placeholder="Svar" value="${esc(v.svar || "")}"> ${esc(q.enhet || "")}</div>
+        ${v.felmsg ? `<div class="msg error center">${esc(v.felmsg)}</div>` : ""}
+        <div class="actions"><button class="primary" id="pl-svara">Svara</button><button id="pl-tips" ${(v.tips || []).length >= q.antal_tips ? "disabled" : ""}>💡 Tips (${(v.tips || []).length}/${q.antal_tips})</button><button id="pl-ai">🤖 Hjälp</button></div>${aiRuta}`;
+    }
+    const r = v.res || {};
+    return `${stegRad(4)}${kort}<div class="card hjalp-kort center"><div class="score">${r.ok ? "🎉 Rätt!" : "Här är lösningen"}</div><div>Svar: <b>${esc(r.facit || "")}</b></div></div>
+      <div class="card"><b>✅ Kontrollera:</b> ${esc(r.rimligt || "")}</div>
+      <div class="card mh-steg"><b>🪜 Lösningen steg för steg</b><ol>${(r.losning || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ol><button class="mini" id="pl-las-los">🔊 Läs upp</button></div>
+      ${r.forslag && r.strategi && r.forslag !== r.strategi ? `<div class="small">Du valde ${esc(ST[r.strategi]?.namn || "")}. ${esc(ST[r.forslag]?.namn || "")} brukar också funka bra här.</div>` : ""}
+      ${r.ny_niva ? `<div class="lar-beloning">${r.ok ? "🎉 Du gick upp till" : "Vi provar"} nivå ${r.ny_niva}!</div>` : ""}${r.p ? `<div class="lar-beloning">+${r.p} ⭐</div>` : `<div class="small muted">${r.losta_idag || 0}/${P.mal || 3} lösta idag</div>`}
+      <div class="actions"><button class="primary" id="pl-ny">▶️ Nästa problem</button><button id="pl-klar">Klar för idag</button></div>`;
+  }
+
+  // Barnet väljer vad Läxspelet visar på pixelklockan
+  _minKlockaView() {
+    const v = this._view, K = this._s.klocka || {};
+    v.val = v.val || [...(K.val || [])];
+    const A = K.appar || {}, F = K.forhands || {};
+    return `<p class="small">Välj vad din klocka ska visa från Läxspelet. Klockan visar dem i den ordning du väljer, tillsammans med tiden.</p>
+      <div class="card"><b>Det här visas</b>${v.val.length ? v.val.map((k, i) => `<div class="gt-steg nu"><span style="flex:1">${i + 1}. ${esc(A[k] || k)}<br><span class="small muted mk-pix">${esc(F[k] || "")}</span></span>
+        <button class="mini" data-mk-upp="${i}" ${i === 0 ? "disabled" : ""}>↑</button><button class="mini" data-mk-ner="${i}" ${i === v.val.length - 1 ? "disabled" : ""}>↓</button><button class="mini" data-mk-bort="${i}">✕</button></div>`).join("") : `<div class="small muted">Inget valt – klockan visar bara tiden.</div>`}</div>
+      <div class="card"><b>Lägg till</b>${Object.keys(A).filter((k) => !v.val.includes(k)).map((k) => `<div class="gt-steg"><span style="flex:1">${esc(A[k])}<br><span class="small muted mk-pix">${esc(F[k] || "")}</span></span><button class="mini primary" data-mk-ny="${k}">+ Lägg till</button></div>`).join("") || `<div class="small muted">Allt är valt.</div>`}</div>
+      <div class="actions"><button class="primary" id="mk-spara">💾 Spara</button></div>
+      <div class="small muted">Klockan uppdateras inom en minut. Saker som "Läxor" och "Nästa prov" syns bara när det finns något att visa.</div>`;
+  }
+
+  _lasrumView() {
+    const s = this._s, barn = !s.kan_valja, laxa = barn && s.dagens_lista?.rader?.length;
+    const kort = (mal, ikon, namn, text) => `<button class="card mr-kort" data-meny='${esc(JSON.stringify(mal))}'><span class="mr-ikon">${ikon}</span><span><b>${namn}</b><br><span class="small muted">${text}</span></span></button>`;
+    return `${laxa ? `<div class="card skrivkrav"><b>📚 Läxan först!</b><div class="small">Du har läxa kvar idag. Gör den innan du övar här.</div></div>${this._dagensListaKort()}` : barn ? `<div class="small">✅ Inga läxor kvar idag – allt du gör här räknas som dagens plugg.</div>` : ""}
+      ${this._skrivkravRad(s.skrivkrav)}
+      <h3>📖 Läsa</h3>
+      ${kort({ name: "lasflyt" }, "📖", "Läsflyt", "Läs en sida högt – se hur många ord per minut du läser")}
+      ${kort({ name: "intressen" }, "🧩", "Läs och svara", "Läs en kort text om det du gillar och svara på frågor")}
+      <button class="card mr-kort" id="lattlast-vaxla2"><span class="mr-ikon">🔤</span><span><b>Läsa-lätt-läge: ${s.lattlast ? "på ✅" : "av"}</b><br><span class="small muted">Större text, och tryck på texter så läses de upp</span></span></button>
+      <h3>✍️ Skriva</h3>
+      ${kort({ name: "penna" }, "🖊️", "Pennuppdrag", "Skriv för hand och fota – husdjuret ger dig ett uppdrag")}
+      ${kort({ name: "skriva" }, "✍️", "Skrivverkstad", "Punkt och tecken, stycken och fritt skrivande")}
+      ${kort({ name: "handstil" }, "✏️", "Handstil", "Öva fina bokstäver")}`;
+  }
+
+  // ---------- Mattehjälp: formler och uppställningar ----------
+  // Animerad uppställning: bygger upp rutnätet till och med bildruta i
+  _mhAnim(A, i) {
+    const F = A.frames.slice(0, i + 1), nu = A.frames[i] || {};
+    let grid;
+    if (A.typ === "delat") {
+      const kvot = {}; F.forEach((f) => { if (f.kvot) kvot[f.kvot.pos] = f.kvot.siffra; });
+      grid = `<div class="mh-anim-rad">${[...A.a].map((c, k) => `<span class="mh-c ${nu.kolv === k ? "akt" : ""}">${c}</span>`).join("")}<span class="mh-c">/</span>${[...A.b].map((c) => `<span class="mh-c">${c}</span>`).join("")}<span class="mh-c">=</span>
+        ${[...A.a].map((_, k) => kvot[k] ? `<span class="mh-c ny ${nu.kvot?.pos === k ? "akt" : ""}">${kvot[k]}</span>` : "").join("")}</div>`;
+    } else {
+      const svar = {}, minne = {}, vaxla = {}, delrader = [];
+      let summa = false, klart = null;
+      F.forEach((f) => {
+        if (f.skriv) [...f.skriv.siffra].reverse().forEach((c, j) => { svar[f.skriv.kol + j] = c; });
+        if (f.skriv2) svar[f.skriv2.kol] = f.skriv2.siffra;
+        if (f.minne) minne[f.minne.kol] = f.minne.siffra;
+        (f.vaxla || []).forEach((x) => { vaxla[x.kol] = x.siffra; });
+        if (f.rad) delrader.push(f.rad);
+        if (f.summa) summa = true;
+        if (f.visa_svar) klart = f.visa_svar;
+      });
+      const W = Math.max(...A.rader.map((r) => r.length), A.svar.length, ...delrader.map((r) => r.length)) + 1;
+      const rad = (txt, cls = "", fn = null) => { const t = txt.padStart(W, " "); return `<div class="mh-anim-rad ${cls}">${[...t].map((c, k) => { const kol = W - 1 - k; return fn ? fn(c, kol) : `<span class="mh-c ${nu.kol === kol && c.trim() ? "akt" : ""}">${c === " " ? "&nbsp;" : esc(c)}</span>`; }).join("")}</div>`; };
+      const minneRad = `<div class="mh-anim-rad mh-minne">${[...Array(W)].map((_, k) => { const kol = W - 1 - k; return `<span class="mh-c">${minne[kol] || vaxla[kol] || "&nbsp;"}</span>`; }).join("")}</div>`;
+      const topp = rad(A.rader[0], "", (c, kol) => `<span class="mh-c ${nu.kol === kol ? "akt" : ""} ${vaxla[kol] && c.trim() ? "struken" : ""}">${c === " " ? "&nbsp;" : esc(c)}</span>`);
+      const svarRad = klart || summa ? rad(klart || A.svar, "mh-svar-rad ny") : `<div class="mh-anim-rad mh-svar-rad">${[...Array(W)].map((_, k) => { const kol = W - 1 - k; return `<span class="mh-c ${nu.kol === kol ? "akt" : ""} ${svar[kol] ? "ny" : ""}">${svar[kol] || "&nbsp;"}</span>`; }).join("")}</div>`;
+      grid = `${minneRad}${topp}${rad(A.rader[1])}<div class="mh-linje"></div>${delrader.length ? delrader.map((d) => rad(d, "ny")).join("") + (summa ? `<div class="mh-linje"></div>` : "") : ""}${delrader.length && !summa && !klart ? "" : svarRad}`;
+    }
+    return `<div class="card mh-animkort"><div class="mh-anim">${grid}</div>
+      <div class="mh-anim-text">${esc(nu.text || "")}</div>
+      <div class="actions"><button class="mini" data-mh-a="forst">⏮</button><button class="mini" data-mh-a="bak">◀</button><button class="mini primary" data-mh-a="spela">${this._view.animSpelar ? "⏸ Paus" : "▶️ Spela"}</button><button class="mini" data-mh-a="fram">▶</button><button class="mini" data-mh-a="las">🔊</button></div>
+      <div class="small muted center">Steg ${i + 1} av ${A.frames.length}</div></div>`;
+  }
+
+  _mattehjalpView() {
+    const v = this._view, M = this._s.mattehjalp || {}, R = v.runda;
+    v.flik = v.flik || "uppst"; v.nivaF = v.nivaF || M.standard || "mellan";
+    const aiRuta = v.ai ? `<div class="card mh-ai">${v.ai.laddar ? `<span class="small">🤖 Tänker …</span>` : `<div style="white-space:pre-wrap">${esc(v.ai.text || "")}</div>`}<div class="actions">${v.ai.text ? `<button class="mini" id="mh-ai-las">🔊 Läs upp</button>` : ""}<button class="mini" id="mh-ai-stang">Stäng</button></div></div>` : "";
+    if (R && !R.slut) {
+      const u = R.uppg[R.i], sv = R.svar[R.i] || {};
+      const fraga = R.slag === "uppst"
+        ? (u.typ === "delat" ? `<div class="mh-upp"><div>${esc(u.text.replace(" / ", " / "))}</div></div>`
+          : `<div class="mh-upp"><div>${esc(u.text.split(" ")[0])}</div><div>${esc(u.text.split(" ")[1])} ${esc(u.text.split(" ")[2])}</div><div class="mh-linje"></div></div>`)
+        : `<div class="card"><b>${esc(R.namn)}</b> <span class="small muted">${esc(R.formel)}</span>${formelBild(R.id)}<div style="font-size:18px;margin-top:8px">${esc(u.fraga)} <button class="mini" id="mh-las-fraga" title="Läs upp">🔊</button></div></div>`;
+      return `<div class="small center">Uppgift ${R.i + 1} av ${R.uppg.length} · ✅ ${R.svar.filter((x) => x?.forsta).length}</div>${fraga}
+        <div class="center"><input id="mh-svar" inputmode="decimal" autocomplete="off" class="mh-in" value="${esc(sv.inmat || "")}" placeholder="Svar"> ${R.slag === "formel" && u.enhet ? `<span>${esc(u.enhet)}</span>` : ""}</div>
+        ${sv.msg ? `<div class="msg ${sv.ok ? "ok" : "err"} center">${esc(sv.msg)}</div>` : ""}
+        ${sv.anim ? this._mhAnim(sv.anim, v.animI || 0) : ""}
+        ${sv.steg?.length ? `<details class="card mh-steg"><summary><b>📝 Stegen som text</b></summary><ol>${sv.steg.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><button class="mini" id="mh-las-steg">🔊 Läs upp</button></details>` : ""}
+        <div class="actions">${sv.klar ? `<button class="primary" id="mh-nasta">${R.i + 1 < R.uppg.length ? "Nästa ➡️" : "Klar ✅"}</button>` : `<button class="primary" id="mh-svara">Svara</button>${R.slag === "uppst" ? `<button id="mh-visa">🪜 Visa hur</button>` : ""}`}
+          <button id="mh-ai-hjalp">🤖 Förklara</button></div>${aiRuta}`;
+    }
+    const res = R?.res;
+    const top = res ? `<div class="card hjalp-kort center"><div class="score">${res.ratt} av ${res.antal} rätt</div>
+      ${res.ny_niva ? `<div class="lar-beloning">🎉 Ny nivå: ${res.ny_niva}!</div>` : ""}${res.p ? `<div class="lar-beloning">+${res.p} ⭐</div>` : res.ratt < 4 ? `<div class="small">4 rätt ger ⭐ (en gång per dag)</div>` : ""}
+      ${res.studier ? `<div class="small">🔥 Räknas som dagens plugg!</div>` : res.laxa_forst ? `<div class="small">📚 Du har läxa idag – gör den också, så räknas dagen.</div>` : ""}</div>` : "";
+    const flikar = `<div class="fraga-forslag"><button class="mini ${v.flik === "uppst" ? "primary" : ""}" data-mh-flik="uppst">🧮 Uppställningar</button><button class="mini ${v.flik === "formel" ? "primary" : ""}" data-mh-flik="formel">📐 Formler</button><button class="mini ${v.flik === "fraga" ? "primary" : ""}" data-mh-flik="fraga">🤖 Fråga om matte</button></div>`;
+    let inne = "";
+    if (v.flik === "uppst") {
+      v.typ = v.typ || "plus";
+      const niva = (M.uppst?.[v.typ]?.niva) || 1;
+      inne = `<div class="fraga-forslag">${Object.entries(M.typer || {}).map(([k, t]) => `<button class="mini ${v.typ === k ? "primary" : ""}" data-mh-typ="${k}">${esc(t)}</button>`).join("")}</div>
+        <div class="card"><b>${esc(M.typer?.[v.typ] || "")}</b> · din nivå: ${niva}
+          ${(M.niva_text?.[v.typ] || []).map((t, i) => `<div class="gt-steg ${i + 1 < niva ? "klar" : i + 1 === niva ? "nu" : ""}">${i + 1 < niva ? "✅" : i + 1 === niva ? "👉" : "🔒"} Nivå ${i + 1}: ${esc(t)} ${i + 1 <= niva ? `<button class="mini" data-mh-start="${i + 1}">▶️ Öva</button>` : ""}</div>`).join("")}
+          <div class="small muted">5 uppgifter. Alla rätt på din nivå = nästa nivå låses upp. Fastnar du: tryck 🪜 Visa hur.</div>
+          <div class="actions"><button class="mini" data-mh-ai="uppst">🤖 Förklara ${esc((M.typer?.[v.typ] || "").toLowerCase())} med uppställning</button><a class="mini-lank" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("uppställning " + (M.typer?.[v.typ] || "") + " matte")}">🎬 Film</a></div></div>`;
+    } else if (v.flik === "formel") {
+      const fl = (M.formler || []).filter((f) => f.niva === v.nivaF);
+      const omr = [...new Set(fl.map((f) => f.omrade))];
+      inne = `<div class="fraga-forslag"><button class="mini ${v.nivaF === "mellan" ? "primary" : ""}" data-mh-niva="mellan">Mellanstadiet</button><button class="mini ${v.nivaF === "hog" ? "primary" : ""}" data-mh-niva="hog">Högstadiet</button></div>
+        ${omr.map((o) => `<h3>${esc(o)}</h3>${fl.filter((f) => f.omrade === o).map((f) => `<div class="card mh-formel"><b>${esc(f.namn)}</b>${f.klarat ? ` <span class="small muted">✅ ${f.klarat} rätt</span>` : ""}
+          <div class="mh-f">${esc(f.formel)}</div>${formelBild(f.id)}<div class="small">${esc(f.kort)}</div>
+          <div class="actions"><button class="mini primary" data-mh-formel="${f.id}">✏️ Öva (5)</button><button class="mini" data-mh-ai-f="${f.id}">🤖 Förklara</button><button class="mini" data-mh-las="${esc(f.namn + ". " + f.formel + ". " + f.kort)}">🔊</button><a class="mini-lank" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("matte " + f.namn + " förklaring")}">🎬 Film</a></div></div>`).join("")}`).join("")}`;
+    } else {
+      inne = `<div class="card"><b>🤖 Fråga om matte</b><div class="small">Skriv vad du inte förstår, t.ex. "hur räknar man procent?" eller "vad är en ekvation?". AI:n förklarar med egna exempel – den löser inte din läxa åt dig.</div>
+        <textarea id="mh-fraga" rows="3" style="width:100%;margin-top:6px">${esc(v.fritext || "")}</textarea><div class="actions"><button class="primary" id="mh-fraga-skicka">Fråga</button></div></div>`;
+    }
+    return `${top}${M.laxa_finns ? `<p class="small">📚 Du har läxa idag – gör den först. Mattehjälpen räknas som plugg de dagar du inte har läxa.</p>` : ""}${flikar}${inne}${aiRuta}`;
+  }
+
+  // ---------- Gångertabellen steg för steg ----------
+  _gangeRutnat(lador, markera, visaSvar) {
+    const f = lador || {}, m = new Set(markera || []);
+    const nyck = (a, b) => (a <= b ? `${a}x${b}` : `${b}x${a}`);
+    const farg = (l) => ["#ef9a9a", "#ffcc80", "#fff59d", "#c5e1a5", "#81c784", "#43a047"][Math.min(5, l)];
+    let h = `<table class="gt-tab"><tr><th>·</th>${[...Array(10)].map((_, i) => `<th>${i + 1}</th>`).join("")}</tr>`;
+    for (let a = 1; a <= 10; a++) {
+      h += `<tr><th>${a}</th>`;
+      for (let b = 1; b <= 10; b++) {
+        const k = nyck(a, b), med = m.has(k);
+        h += visaSvar ? `<td class="${med ? "med" : ""}">${med ? a * b : ""}</td>`
+          : `<td style="${k in f ? `background:${farg(f[k])}` : ""}" class="${med ? "med" : "av"}"></td>`;
+      }
+      h += "</tr>";
+    }
+    return h + "</table>";
+  }
+
+  _gangeView() {
+    const v = this._view, g = this._s.gange || {}, barn = !this._s.kan_valja;
+    const sp = v.spel;
+    if (sp && !sp.slut) {
+      const q = sp.fragor[sp.i], start = sp.qStart || Date.now(), gangt = (Date.now() - start) / 1000;
+      return `<div class="center gt-spel">
+        <div class="small">Steg ${sp.steg} · uppgift ${sp.i + 1} av ${sp.fragor.length} · ✅ ${sp.svar.filter((x) => x.ok).length}</div>
+        <div class="gt-bar"><i style="animation-duration:${sp.tid}s;animation-delay:-${Math.min(gangt, sp.tid)}s"></i></div>
+        <div class="rek-fraga ${sp.flash || ""}">${sp.visa ? esc(sp.visa) : `${esc(q.text)} = <span class="gt-in">${esc(sp.inmat || "")}<span class="gt-mark">|</span></span>`}</div>
+        <div class="gt-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button data-gt-n="${n}">${n}</button>`).join("")}<button data-gt-n="del">⌫</button><button data-gt-n="0">0</button><button data-gt-n="ok" class="primary">OK</button></div>
+        ${sp.hjalp?.length ? `<div class="actions"><button class="mini" id="gt-hjalp">📋 Hjälptabell</button></div>${sp.visaHjalp ? this._gangeRutnat(null, sp.hjalp, true) : ""}` : ""}
+        <div class="small muted">Räkna inte – svara det du kan utantill. Inom ${sp.tid} s räknas som att du kan den.</div></div>`;
+    }
+    const r = sp?.res;
+    const stegLista = (g.alla_steg || []).map((x) => `<div class="gt-steg ${x.nr < g.steg ? "klar" : x.nr === g.steg ? "nu" : ""}">${x.nr < g.steg ? "✅" : x.nr === g.steg ? "👉" : "🔒"} <b>Steg ${x.nr}</b> ${esc(x.namn)}
+      ${!barn ? `<button class="mini" data-gt-steg="${x.nr}" ${x.nr === g.steg ? "disabled" : ""}>Välj</button>` : ""}</div>`).join("");
+    return `${r ? `<div class="card hjalp-kort center"><div class="score">${r.ratt} av ${r.antal} rätt</div>
+        <div class="small">⚡ ${r.i_tid} kunde du direkt${r.tittade ? ` · 📋 ${r.tittade} tittade` : ""}</div>
+        ${r.nytt_steg ? `<div class="lar-beloning">🎉 Nu är du på steg ${r.nytt_steg.nr}: ${esc(r.nytt_steg.namn)}!</div>` : ""}
+        ${r.p ? `<div class="lar-beloning">+${r.p} ⭐</div>` : r.ratt < 15 ? `<div class="small">15 rätt ger ⭐ (en gång per dag)</div>` : ""}
+        ${r.studier ? `<div class="small">🔥 Räknas som dagens plugg!</div>` : r.laxa_forst ? `<div class="small">📚 Du har läxa idag – gör den också, så räknas dagen.</div>` : ""}
+        ${r.tid < r.tid_fore ? `<div class="small">⏱️ Bra! Nästa gång har du ${r.tid} s per uppgift.</div>` : ""}
+        ${r.fel?.length ? `<div class="small" style="margin-top:6px"><b>Öva extra på:</b> ${r.fel.map(esc).join(" · ")}</div>` : ""}</div>` : ""}
+      <div class="card"><b>Steg ${g.steg || 1}: ${esc(g.stegnamn || "")}</b>
+        <div class="small">Du kan ${g.kan || 0} av ${g.totalt || 0} i det här steget · ${g.tid || 6} s per uppgift</div>
+        <div class="gt-prog"><i style="width:${g.totalt ? Math.round((100 * (g.kan || 0)) / g.totalt) : 0}%"></i></div>
+        <div class="actions"><button class="primary" id="gt-start">▶️ ${g.idag ? "Ett pass till" : "Dagens pass"} (20 uppgifter)</button></div></div>
+      <p class="small">${g.laxa_finns ? "📚 Du har läxa idag, så gör den först – gångertabellen räknas som plugg de dagar du inte har läxa." : "✅ Ingen läxa idag: ett godkänt pass (15 rätt) räknas som dagens plugg."}</p>
+      <p class="small">Som på skolans blad: du ska inte räkna ut svaret, du ska kunna det utantill. Är du osäker kan du titta i hjälptabellen (då räknas den inte som kan). Ju bättre du blir, desto kortare tid får du – och när steget sitter går du vidare.</p>
+      <div class="card"><b>Så bra kan du tabellen</b><div class="small muted">Rött = öva mer · grönt = sitter</div>${this._gangeRutnat(g.fakta, g.stegfakta, false)}</div>
+      <div class="card"><b>Stegen</b>${!barn ? `<div class="small muted">Välj samma steg som i skolan.</div>` : ""}${stegLista}</div>`;
+  }
+
   // Skrivkravet: utan skrivövning på några dagar väntar stjärnorna från hjärngympa och intressen
   _skrivkravRad(k) {
     if (!k || k.ok || this._s.kan_valja) return "";
@@ -3719,24 +4002,25 @@ class SkolanPanel extends HTMLElement {
     const grupp = (rubrik, rader) => (rader.filter(Boolean).length ? `<div class="meny-grupp">${rubrik}</div>${rader.filter(Boolean).join("")}` : "");
     return `<div class="meny-bak" id="meny-bak"></div><div class="fs-meny huvud-meny">
       ${l({ name: "hem" }, "🏠", "Startsidan")}
-      ${grupp("Plugga", [
+      ${grupp(`Läxor – gör dem först${s.dagens_lista?.rader?.length ? ` (${s.dagens_lista.rader.length})` : " ✅"}`, [
+        l({ name: "hem" }, "📋", barn ? "Min läxlista idag" : "Läxlistan idag"),
+        barn && l({ name: "laxa", steg: "amne" }, "📥", "Lägg in läxa"),
         d && l({ name: "hjalp" }, "📚", `Plugga med ${esc(d.namn)}`),
         l({ name: "svaga" }, "🔁", "Svaga punkter"),
         barn && l({ name: "fokus" }, "⏱️", "Fokusläge"),
-        l({ name: "lektioner" }, "🗓️", s.kan_valja ? "Schema" : "Mitt schema"),
-        barn && l({ name: "laxa", steg: "amne" }, "📥", "Lägg in läxa"),
         barn && (s.syskonlista || (Array.isArray(s.syskon) ? s.syskon : [])).length && l({ name: "syskon" }, "🤝", "Förhör ditt syskon"),
-        l({ name: "lasflyt" }, "📖", "Läsflyt"),
-        barn && l({ name: "matte" }, "🔢", "Mattemonster"),
+        l({ name: "lektioner" }, "🗓️", s.kan_valja ? "Schema" : "Mitt schema"),
+      ])}
+      ${grupp("Rummen", [
+        l({ name: "matterum" }, "🧮", `Matterummet${barn && s.gange && !s.gange.idag ? " 🆕" : ""}`),
+        l({ name: "lasrum" }, "📚", "Läs- och skrivrummet"),
+      ])}
+      ${grupp("Mer", [
         l({ name: "hjarn" }, "🧠", `Hjärngympa${barn && s.hjarn && !s.hjarn.klar ? " 🆕" : ""}`),
         l({ name: "intressen" }, "💡", barn ? "Det jag gillar" : "Det barnet gillar"),
         l({ name: "utveckling" }, "📈", barn ? "Min utveckling" : "Utveckling"),
+        !f && l({ name: "minklocka" }, "⏰", barn ? "Min klocka" : "Barnets klocka"),
         !barn && l({ name: "larare" }, "👩‍🏫", "Till läraren"),
-      ])}
-      ${grupp("Skriva", [
-        l({ name: "penna" }, "🖊️", "Pennuppdrag"),
-        l({ name: "skriva" }, "✍️", "Skrivverkstad"),
-        l({ name: "handstil" }, "✏️", "Handstil"),
       ])}
       ${grupp("Spelet", d ? [
         l({ name: "karta" }, "🗺️", "Äventyrskartan"),
@@ -8231,7 +8515,7 @@ class SkolanPanel extends HTMLElement {
         ${
           titta
             ? o.tittar && !o.visat
-              ? `<div class="muted small">Titta noga på ordet</div><div class="word">${esc(fraga)}</div>
+              ? `<div class="muted small">Titta noga på ordet</div><div class="word nocopy" oncopy="return false" oncontextmenu="return false">${esc(fraga)}</div>
                  <button class="primary" id="gom">🙈 Göm och skriv</button>`
               : `<div class="muted small">Skriv ordet du just såg</div><div class="word gomt">🙈</div>`
             : diktamen
@@ -9249,12 +9533,14 @@ class SkolanPanel extends HTMLElement {
       on("#bk-nu", async () => { const s = await this._bk("installningar", inst()); if (!s) return; const x = await this._bk("nu"); if (x) { v.d.inst = x.inst; this._render(); } });
     }
     on("#huvudmeny", () => { this._meny = !this._meny; this._render(); });
-    on("#lattlast-vaxla", async () => {
+    const lattlastVaxla = async () => {
       this._meny = false;
       try { const res = await this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, op: "lattlast", pa: !this._s.lattlast }) });
         if (res.ok) { this._s.lattlast = (await res.json()).lattlast; this._msg = { type: "ok", text: this._s.lattlast ? "🔤 Läsa-lätt-läge är på: större text, och tryck på en pratbubbla eller ett uppdrag så läses det upp." : "Läsa-lätt-läge är av." }; } } catch (e) { /* ok */ }
       this._render();
-    });
+    };
+    on("#lattlast-vaxla", lattlastVaxla);
+    on("#lattlast-vaxla2", lattlastVaxla);
     this.shadowRoot.host.classList.toggle("lattlast", !!this._s?.lattlast);
     if (this._s?.lattlast && "speechSynthesis" in window) {
       r.querySelectorAll(".lar-bubbla, .penna-uppdrag, .pd-text, .msg, .story-text p, .hjalp-kort > p").forEach((el) => el.addEventListener("click", () => {
@@ -9302,6 +9588,181 @@ class SkolanPanel extends HTMLElement {
         this._render();
         setTimeout(() => { sp.flash = null; sp.q = this._matteFraga(v.typ, v.niva); this._render(); }, ratt ? 150 : 600);
       }));
+    }
+    on("#lf-anda", () => { v.ovaAnda = true; this._render(); });
+    if (v.name === "problem") {
+      const api = async (body) => { const res = await this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, ...body }) }); if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || "Något gick fel."); return res.json(); };
+      on("#pl-ny", async () => { try { v.q = await api({ op: "prob_ny" }); Object.assign(v, { steg: 1, sokVal: null, sokOk: false, markerade: new Set(), strategi: null, tips: [], svar: "", kladd: "", felmsg: "", res: null, ai: null, visaForslag: false }); } catch (e) { this._msg = { type: "error", text: e.message }; } this._render(); });
+      on("#pl-klar", async () => { v.senast = v.res; v.q = null; await this._load(this._s.barn); this._render(); });
+      on("#pl-las", () => lasMatte(v.q?.text));
+      on("#pl-las-los", () => lasMatte((v.res?.losning || []).join(". ")));
+      r.querySelectorAll("[data-pl-tal]").forEach((b) => b.addEventListener("click", () => { const i = Number(b.dataset.plTal); v.markerade.has(i) ? v.markerade.delete(i) : v.markerade.add(i); this._render(); }));
+      r.querySelectorAll("[data-pl-sok]").forEach((b) => b.addEventListener("click", async () => { const val = v.q.sok[Number(b.dataset.plSok)]; try { const x = await api({ op: "prob_sok", val }); v.sokVal = val; v.sokOk = x.ok; } catch (e) { /* ok */ } this._render(); }));
+      on("#pl-till2", () => { v.steg = 2; v.ai = null; this._render(); });
+      r.querySelectorAll("[data-pl-strat]").forEach((b) => b.addEventListener("click", () => { v.strategi = b.dataset.plStrat; this._render(); }));
+      on("#pl-forslag", () => { v.visaForslag = true; this._render(); });
+      on("#pl-till3", () => { v.steg = 3; this._render(); setTimeout(() => this.shadowRoot?.querySelector("#pl-svar")?.focus(), 50); });
+      const spara = () => { v.kladd = $("#pl-kladd")?.value ?? v.kladd; v.svar = $("#pl-svar")?.value ?? v.svar; };
+      on("#pl-tips", async () => { spara(); try { v.tips = (await api({ op: "prob_tips", n: (v.tips || []).length })).tips; } catch (e) { /* ok */ } this._render(); });
+      on("#pl-ai", async () => { spara(); v.ai = { laddar: true }; this._render(); try { v.ai = { text: (await api({ op: "matte_ai", vad: "problem", ref: v.q?.text || "" })).forklaring }; } catch (e) { v.ai = { text: e.message }; } this._render(); });
+      on("#pl-ai-stang", () => { v.ai = null; this._render(); });
+      on("#pl-ai-las", () => lasMatte(v.ai?.text));
+      const svara = async () => {
+        spara(); if (!String(v.svar || "").trim()) return;
+        try {
+          const x = await api({ op: "prob_svar", svar: v.svar, strategi: v.strategi || "" });
+          if (!x.klar) { v.felmsg = `Inte riktigt (försök ${x.forsok} av 3). Tänk: ${x.rimligt || "är svaret rimligt?"}`; }
+          else {
+            v.res = x; v.steg = 4; v.felmsg = "";
+            if (x.p || (x.ok && x.ny_niva)) this._fx({ text: x.ny_niva && x.ok ? `🧩 NIVÅ ${x.ny_niva}!` : "🧩 PROBLEMLÖSARE!", sub: x.p ? `+${x.p} ⭐` : "", emojis: ["🧩", "⭐", "💡"], antal: 22, farg: "#8e24aa" });
+          }
+        } catch (e) { v.felmsg = e.message; }
+        this._render();
+      };
+      on("#pl-svara", svara);
+      $("#pl-svar")?.addEventListener("keydown", (e) => { if (e.key === "Enter") svara(); });
+    }
+    if (v.name === "minklocka") {
+      const flytta = (i, d) => { const a = v.val; [a[i], a[i + d]] = [a[i + d], a[i]]; this._render(); };
+      r.querySelectorAll("[data-mk-upp]").forEach((b) => b.addEventListener("click", () => flytta(Number(b.dataset.mkUpp), -1)));
+      r.querySelectorAll("[data-mk-ner]").forEach((b) => b.addEventListener("click", () => flytta(Number(b.dataset.mkNer), 1)));
+      r.querySelectorAll("[data-mk-bort]").forEach((b) => b.addEventListener("click", () => { v.val.splice(Number(b.dataset.mkBort), 1); this._render(); }));
+      r.querySelectorAll("[data-mk-ny]").forEach((b) => b.addEventListener("click", () => { v.val.push(b.dataset.mkNy); this._render(); }));
+      on("#mk-spara", async () => {
+        try {
+          const res = await this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, op: "klocka_val", val: v.val }) });
+          if (!res.ok) throw new Error();
+          this._s.klocka = await res.json(); v.val = [...this._s.klocka.val]; this._msg = { type: "ok", text: "Sparat! ⏰ Klockan uppdateras inom en minut." };
+        } catch (e) { this._msg = { type: "error", text: "Kunde inte spara." }; }
+        this._render();
+      });
+    }
+    // Mattehjälp
+    if (v.name === "mattehjalp") {
+      const api = async (body) => { const res = await this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, ...body }) }); if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || "Något gick fel."); return res.json(); };
+      const fragaAi = async (vad, ref, fraga = "") => {
+        v.ai = { laddar: true }; this._render();
+        try { v.ai = { text: (await api({ op: "matte_ai", vad, ref, fraga })).forklaring }; } catch (e) { v.ai = { text: e.message }; }
+        this._render();
+      };
+      r.querySelectorAll("[data-mh-flik]").forEach((b) => b.addEventListener("click", () => { v.flik = b.dataset.mhFlik; v.ai = null; v.runda = null; this._render(); }));
+      r.querySelectorAll("[data-mh-typ]").forEach((b) => b.addEventListener("click", () => { v.typ = b.dataset.mhTyp; v.runda = null; this._render(); }));
+      r.querySelectorAll("[data-mh-niva]").forEach((b) => b.addEventListener("click", () => { v.nivaF = b.dataset.mhNiva; this._render(); }));
+      r.querySelectorAll("[data-mh-ai]").forEach((b) => b.addEventListener("click", () => fragaAi("uppst", v.typ)));
+      r.querySelectorAll("[data-mh-ai-f]").forEach((b) => b.addEventListener("click", () => fragaAi("formel", b.dataset.mhAiF)));
+      on("#mh-ai-stang", () => { v.ai = null; speechSynthesis?.cancel?.(); this._render(); });
+      on("#mh-ai-las", () => lasMatte(v.ai?.text));
+      r.querySelectorAll("[data-mh-las]").forEach((b) => b.addEventListener("click", () => lasMatte(b.dataset.mhLas)));
+      on("#mh-fraga-skicka", () => { v.fritext = $("#mh-fraga")?.value || ""; if (v.fritext.trim()) fragaAi("fritt", "", v.fritext); });
+      const starta = async (body, slag) => {
+        try { const d = await api(body); v.runda = { ...d, slag, i: 0, svar: [] }; v.ai = null; } catch (e) { this._msg = { type: "err", text: e.message }; }
+        this._render(); setTimeout(() => this.shadowRoot?.querySelector("#mh-svar")?.focus(), 50);
+      };
+      r.querySelectorAll("[data-mh-start]").forEach((b) => b.addEventListener("click", () => starta({ op: "matte_uppst", typ: v.typ, niva: Number(b.dataset.mhStart) }, "uppst")));
+      r.querySelectorAll("[data-mh-formel]").forEach((b) => b.addEventListener("click", () => starta({ op: "matte_formel", id: b.dataset.mhFormel }, "formel")));
+      const R = v.runda;
+      if (R && !R.slut) {
+        const sv = (R.svar[R.i] = R.svar[R.i] || {});
+        const inp = $("#mh-svar");
+        if (inp) inp.addEventListener("input", () => { sv.inmat = inp.value; });
+        const svara = async () => {
+          sv.inmat = $("#mh-svar")?.value || ""; if (!sv.inmat.trim()) return;
+          try {
+            const x = await api({ op: "matte_svar", i: R.i, svar: sv.inmat });
+            if (sv.forsta === undefined) sv.forsta = x.ok && !sv.tittat;
+            sv.ok = x.ok; sv.steg = x.steg?.length ? x.steg : sv.steg;
+            if (x.anim && !sv.anim) { sv.anim = x.anim; v.animI = 0; setTimeout(() => startaAnim(), 50); }
+            sv.msg = x.ok ? "✅ Rätt!" : x.facit ? `Rätt svar: ${x.facit}` : "❌ Inte riktigt – försök igen!";
+            sv.klar = x.ok || !!x.facit;
+          } catch (e) { sv.msg = e.message; }
+          this._render();
+        };
+        on("#mh-svara", svara);
+        if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") svara(); });
+        on("#mh-visa", async () => { try { const x = await api({ op: "matte_steg", i: R.i }); sv.steg = x.steg; sv.anim = x.anim; v.animI = 0; sv.tittat = true; if (sv.forsta === undefined) sv.forsta = false; } catch (e) { /* ok */ } this._render(); if (sv.anim) startaAnim(); });
+        on("#mh-las-steg", () => lasMatte((sv.steg || []).join(". ")));
+        on("#mh-las-fraga", () => lasMatte(R.uppg[R.i]?.fraga));
+        // animationen: en bildruta i taget, läses upp; nästa när rösten är klar (eller efter 4 s)
+        const visaRuta = () => { const f = sv.anim?.frames[v.animI || 0]; if (f?.text) lasMatte(f.text); this._render(); };
+        const startaAnim = () => {
+          clearTimeout(this._mhAnimT); v.animSpelar = true; visaRuta();
+          const tick = () => {
+            if (!v.animSpelar || this._view !== v || !sv.anim) return;
+            if (window.speechSynthesis?.speaking) { this._mhAnimT = setTimeout(tick, 400); return; }
+            if ((v.animI || 0) + 1 >= sv.anim.frames.length) { v.animSpelar = false; this._render(); return; }
+            this._mhAnimT = setTimeout(() => { if (!v.animSpelar) return; v.animI = (v.animI || 0) + 1; visaRuta(); this._mhAnimT = setTimeout(tick, 900); }, 900);
+          };
+          this._mhAnimT = setTimeout(tick, 1200);
+        };
+        r.querySelectorAll("[data-mh-a]").forEach((b) => b.addEventListener("click", () => {
+          const n = sv.anim?.frames.length || 1, a = b.dataset.mhA;
+          if (a === "spela") { if (v.animSpelar) { v.animSpelar = false; speechSynthesis?.cancel?.(); this._render(); } else { if ((v.animI || 0) + 1 >= n) v.animI = 0; startaAnim(); } return; }
+          v.animSpelar = false; speechSynthesis?.cancel?.();
+          if (a === "forst") v.animI = 0; else if (a === "bak") v.animI = Math.max(0, (v.animI || 0) - 1); else if (a === "fram") v.animI = Math.min(n - 1, (v.animI || 0) + 1);
+          if (a === "las") { lasMatte(sv.anim?.frames[v.animI || 0]?.text); return; }
+          visaRuta();
+        }));
+        on("#mh-ai-hjalp", () => fragaAi(R.slag, R.slag === "uppst" ? R.typ : R.id));
+        on("#mh-nasta", async () => {
+          v.ai = null; v.animSpelar = false; v.animI = 0; speechSynthesis?.cancel?.();
+          if (R.i + 1 < R.uppg.length) { R.i++; this._render(); setTimeout(() => this.shadowRoot?.querySelector("#mh-svar")?.focus(), 50); return; }
+          R.slut = true;
+          try {
+            R.res = await api({ op: "matte_klar" });
+            if (R.res.p || R.res.ny_niva) this._fx({ text: R.res.ny_niva ? `🧮 NIVÅ ${R.res.ny_niva}!` : "📐 BRA JOBBAT!", sub: `${R.res.ratt} rätt${R.res.p ? ` · +${R.res.p} ⭐` : ""}`, emojis: ["📐", "⭐", "🧮"], antal: 22, farg: "#26a69a" });
+            await this._load(this._s.barn);
+          } catch (e) { /* ok */ }
+          this._render();
+        });
+      }
+    }
+    // Gångertabellen
+    if (v.name === "gange") {
+      const api = async (body) => { const res = await this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, ...body }) }); if (!res.ok) throw new Error(await res.text()); return res.json(); };
+      r.querySelectorAll("[data-gt-steg]").forEach((b) => b.addEventListener("click", async () => { try { this._s.gange = await api({ op: "gange_steg", steg: Number(b.dataset.gtSteg) }); } catch (e) { /* ok */ } v.spel = null; this._render(); }));
+      on("#gt-start", async () => {
+        try { const p = await api({ op: "gange_start" }); v.spel = { ...p, i: 0, svar: [], inmat: "", qStart: Date.now() }; } catch (e) { this._msg = { type: "err", text: "Kunde inte starta." }; }
+        this._render();
+      });
+      const sp = v.spel;
+      if (sp && !sp.slut) {
+        const svara = () => {
+          if (sp.flash || sp.visa || !sp.inmat) return;
+          const q = sp.fragor[sp.i], facit = q.typ === "gange" ? q.a * q.b : q.a, ok = Number(sp.inmat) === facit;
+          sp.svar.push({ a: q.a, b: q.b, typ: q.typ, svar: sp.inmat, ms: Date.now() - sp.qStart, hjalp: !!sp.tittat, ok });
+          sp.flash = ok ? "ratt-flash" : "fel-flash";
+          if (!ok) sp.visa = q.typ === "gange" ? `${q.text} = ${facit}` : `${q.text} = ${facit}`;
+          this._render();
+          setTimeout(async () => {
+            sp.flash = null; sp.visa = null; sp.inmat = ""; sp.tittat = false; sp.visaHjalp = false;
+            if (sp.i + 1 >= sp.fragor.length) {
+              sp.slut = true;
+              try {
+                sp.res = await api({ op: "gange_klar", svar: sp.svar.map(({ ok: _o, ...x }) => x) });
+                if (sp.res.p || sp.res.nytt_steg) this._fx({ text: sp.res.nytt_steg ? `✖️ STEG ${sp.res.nytt_steg.nr}!` : "✖️ BRA JOBBAT!", sub: `${sp.res.ratt} rätt${sp.res.p ? ` · +${sp.res.p} ⭐` : ""}`, emojis: ["✖️", "⭐", "🎉"], antal: 26, konfetti: !!sp.res.nytt_steg, farg: "#7e57c2" });
+                await this._load(this._s.barn);
+              } catch (e) { /* ok */ }
+            } else { sp.i++; sp.qStart = Date.now(); }
+            this._render();
+          }, ok ? 250 : 1400);
+        };
+        const tryck = (n) => {
+          if (sp.flash || sp.visa) return;
+          if (n === "del") sp.inmat = (sp.inmat || "").slice(0, -1);
+          else if (n === "ok") return svara();
+          else if ((sp.inmat || "").length < 3) sp.inmat = (sp.inmat || "") + n;
+          const q = sp.fragor[sp.i], facit = String(q.typ === "gange" ? q.a * q.b : q.a);
+          if (sp.inmat.length >= facit.length) return svara();
+          this._render();
+        };
+        r.querySelectorAll("[data-gt-n]").forEach((b) => b.addEventListener("click", () => tryck(b.dataset.gtN)));
+        on("#gt-hjalp", () => { sp.visaHjalp = !sp.visaHjalp; if (sp.visaHjalp) sp.tittat = true; this._render(); });
+        if (!this._gtKeys) {
+          this._gtKeys = (e) => { const vv = this._view; if (vv?.name !== "gange" || !vv.spel || vv.spel.slut) return; if (/^[0-9]$/.test(e.key)) vv._tryck?.(e.key); else if (e.key === "Backspace") vv._tryck?.("del"); else if (e.key === "Enter") vv._tryck?.("ok"); };
+          window.addEventListener("keydown", this._gtKeys);
+        }
+        v._tryck = tryck;
+      }
     }
     // Till läraren
     if (v.name === "larare") {
@@ -10315,6 +10776,14 @@ class SkolanPanel extends HTMLElement {
     $("#svar")?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") check();
     });
+    // Titta, göm och skriv: ordet ska skrivas ur minnet, så kopiera/klistra in är avstängt.
+    if (v.ova?.kvar?.[0]?.fran === -2) {
+      const svarRuta = $("#svar");
+      const stopp = (e) => e.preventDefault();
+      svarRuta?.addEventListener("paste", stopp);
+      svarRuta?.addEventListener("drop", stopp);
+      svarRuta?.addEventListener("beforeinput", (e) => { if (/Paste|Drop|Replacement/.test(e.inputType || "")) e.preventDefault(); });
+    }
     on("#visa", () => {
       v.ova.visat = "visa";
       v.ova.skrev = "";
@@ -10567,6 +11036,7 @@ const CSS = `
   .prov-form #pr-komm { font-size:16px; padding:8px; }
   .pf-betyg { font-size:18px; font-weight:700; }
   .word.gomt { opacity:.5; }
+  .word.nocopy { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
   .tips-rad { font-size:26px; letter-spacing:4px; font-weight:700; font-family:monospace; margin:6px 0; color:#ffb300; word-break:break-all; }
   .fh-omprov { background:rgba(224,96,58,.15); border-radius:10px; padding:8px 12px; font-weight:600; }
   .forhor-nytt { display:block; width:100%; text-align:left; border:none; border-radius:16px; padding:16px; margin-bottom:14px; cursor:pointer;
@@ -10833,6 +11303,38 @@ const CSS = `
   :host(.lattlast) .lar-bubbla, :host(.lattlast) .penna-uppdrag, :host(.lattlast) .pd-text, :host(.lattlast) .hjalp-kort > p { cursor:pointer; }
   :host(.lattlast) .lar-bubbla::after { content:" 🔊"; font-size:.8em; opacity:.6; }
   .mm-monster { font-size:64px; margin:4px 0; }
+  .mh-upp { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:34px; font-weight:700; text-align:right; width:max-content; min-width:160px; margin:10px auto; line-height:1.25; }
+  .mh-linje { border-top:3px solid currentColor; margin-top:4px; }
+  .mh-in { font-size:28px; width:180px; text-align:center; padding:8px; border-radius:12px; }
+  .mh-f { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:20px; margin:6px 0; }
+  .mh-steg ol { margin:6px 0 0 18px; padding:0; } .mh-steg li { margin:3px 0; }
+  .mh-ai { border-left:4px solid #26a69a; }
+  .mr-kort { display:flex; gap:12px; align-items:center; width:100%; text-align:left; cursor:pointer; border:none; font:inherit; color:inherit; }
+  .pl-steg { display:flex; gap:4px; margin:4px 0 10px; flex-wrap:wrap; } .pl-steg span { flex:1; text-align:center; font-size:13px; padding:5px 2px; border-radius:8px; background:rgba(127,127,127,.15); }
+  .pl-steg span.nu { background:#8e24aa; color:#fff; font-weight:700; } .pl-steg span.klar { background:#c8e6c9; color:#1b5e20; }
+  .pl-tal { padding:0 4px; border-radius:6px; border-bottom:2px dashed #8e24aa; cursor:pointer; font-weight:700; } .pl-tal.pa { background:#ffeb3b; color:#000; border-bottom-color:transparent; }
+  .pl-ratt { background:#c8e6c9 !important; } .pl-fel { background:#ffcdd2 !important; } .pl-tips { border-left:4px solid #ffb300; }
+  .mk-pix { font-family:ui-monospace,Menlo,Consolas,monospace; background:#111; color:#ffd54f; padding:1px 6px; border-radius:4px; display:inline-block; margin-top:2px; }
+  .mr-ikon { font-size:34px; min-width:44px; text-align:center; }
+  .mh-bild { width:100%; max-width:300px; display:block; margin:6px auto; }
+  .mh-anim { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:32px; font-weight:700; width:max-content; margin:6px auto; }
+  .mh-anim-rad { display:flex; justify-content:flex-end; } .mh-c { display:inline-block; width:1.05em; text-align:center; border-radius:6px; transition:background .3s; }
+  .mh-c.akt { background:#fff59d; color:#000; } .mh-c.ny { color:#2e7d32; } .mh-c.struken { text-decoration:line-through; text-decoration-color:#c62828; opacity:.6; }
+  .mh-minne .mh-c { font-size:17px; color:#c62828; height:1.1em; } .mh-svar-rad .mh-c { min-height:1.2em; }
+  .mh-anim-text { font-size:18px; line-height:1.5; text-align:center; min-height:3em; margin:6px 4px; }
+  :host(.lattlast) .mh-anim-text { font-size:21px; letter-spacing:.03em; }
+  .mini-lank { font-size:13px; padding:4px 10px; border-radius:8px; border:1px solid rgba(127,127,127,.4); text-decoration:none; color:inherit; }
+  .gt-bar { height:8px; border-radius:4px; background:rgba(127,127,127,.2); overflow:hidden; margin:8px 0; }
+  .gt-bar i { display:block; height:100%; background:#7e57c2; animation-name:gtBar; animation-timing-function:linear; animation-fill-mode:forwards; }
+  @keyframes gtBar { from { width:100%; } to { width:0%; background:#e57373; } }
+  .gt-in { color:#7e57c2; min-width:1.5em; display:inline-block; text-align:left; } .gt-mark { opacity:.4; animation:gtBlink 1s steps(1) infinite; }
+  @keyframes gtBlink { 50% { opacity:0; } }
+  .gt-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:320px; margin:0 auto; }
+  .gt-pad button { font-size:26px; font-weight:700; padding:14px 0; border-radius:14px; }
+  .gt-tab { border-collapse:collapse; margin:8px auto; font-size:13px; } .gt-tab th { padding:3px 5px; color:var(--secondary-text-color); font-weight:600; }
+  .gt-tab td { width:26px; height:24px; text-align:center; border:1px solid rgba(127,127,127,.25); } .gt-tab td.av { opacity:.35; } .gt-tab td.med { font-weight:700; }
+  .gt-prog { height:10px; border-radius:5px; background:rgba(127,127,127,.2); overflow:hidden; margin:6px 0; } .gt-prog i { display:block; height:100%; background:#43a047; }
+  .gt-steg { padding:6px 0; border-bottom:1px solid rgba(127,127,127,.15); display:flex; gap:6px; align-items:center; flex-wrap:wrap; } .gt-steg.nu { font-weight:600; } .gt-steg:not(.klar):not(.nu) { opacity:.6; }
   .lf-bild { width:100%; max-height:70vh; object-fit:contain; border-radius:10px; margin:8px 0; background:#fff; }
   .maende-kort { min-height:0; border-left:6px solid #fbc02d; cursor:default; }
   .maende-val { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }

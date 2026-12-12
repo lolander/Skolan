@@ -10,7 +10,7 @@ import uuid
 
 from homeassistant.util import dt as dt_util
 
-from . import meriter, skrivkrav
+from . import meriter, plugg, skrivkrav
 
 STEG = {
     1: {"namn": "1–2 meningar", "mal": 15, "info": "en eller två hela meningar"},
@@ -155,7 +155,7 @@ def lamna_in(data: dict, bedomning: dict, fil: str, hash_: str) -> dict:
             if meriter.kista_ge(data, kista, "🖊️ Pennuppdrag", f"pennakista:{akt.get('id') or hash_}"):
                 extra["kista"] = kista
         bedomning["extra"] = extra
-        meriter.aktiv(data, idag)
+        plugg.rum_aktiv(data, idag)
         if poang and akt.get("steg", steg) == p.get("steg", 1):  # bara uppdrag som ger ⭐ räknas, så att stegen tar några dagar
             p["klara_pa_steg"] = p.get("klara_pa_steg", 0) + 1
             if p["klara_pa_steg"] >= GODKANDA_PER_STEG and p.get("steg", 1) < max(STEG):

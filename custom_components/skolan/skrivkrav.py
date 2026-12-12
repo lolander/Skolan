@@ -10,7 +10,7 @@ from datetime import date
 
 from homeassistant.util import dt as dt_util
 
-from . import meriter
+from . import meriter, plugg
 
 SKRIV_DAGAR = 4
 
@@ -40,7 +40,7 @@ def belona(data: dict, poang: int, orsak: str, nyckel: str, ikon: str) -> tuple[
     """Ge stjärnor och räkna dagen för sviten, eller spara dem tills barnet har skrivit. Returnerar (givet, väntar)."""
     idag = dt_util.now().date().isoformat()
     if ok(data):
-        meriter.aktiv(data, idag)
+        plugg.rum_aktiv(data, idag)
         return (poang if meriter.ge(data, poang, orsak, nyckel, ikon) else 0), False
     v = _vantar(data)
     if nyckel not in meriter._m(data)["nycklar"] and not any(x["nyckel"] == nyckel for x in v):
