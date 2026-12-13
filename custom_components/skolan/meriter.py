@@ -1862,17 +1862,28 @@ def _klara_niva(data: dict, k: dict) -> None:
     st = 3 if tid <= mal else 2 if tid <= mal * 1.6 else 1
     k["stjarnor"][str(n)] = max(st, k["stjarnor"].get(str(n), 0))
     ge(data, st * P_NIVA_STJARNA, f"🗺️ Nivå {n} klar! {'⭐' * st}", f"niva:{n}", "🗺️")
+    belon = [{"typ": "niva", "niva": n, "stjarnor": st, "p": st * P_NIVA_STJARNA}]  # visas i belöningsscenen
     if info["boss"]:
         extra = HANDELSE_BOSS_EXTRA if vecko_handelse()["id"] == "boss" else 0
         ge(data, P_VARLDSBOSS + extra, f"👾 Du besegrade {info['namn']}!" + (" (Bossveckan +25 ⭐)" if extra else ""), f"varldsboss:{n}", "👾")
+        belon.append({"typ": "boss", "namn": info["namn"], "ikon": info.get("ikon", "👾"), "p": P_VARLDSBOSS + extra})
         d = _m(data).get("djur")
         if d and info["sak"]["id"] not in d.setdefault("agt", []):
             d["agt"].append(info["sak"]["id"])
+            belon.append({"typ": "sak", "namn": info["sak"]["namn"], "ikon": info["sak"]["ikon"]})
         _rakna(data, "bossar")
-        _kort_ge(data, f"{info['varld']['id']}:9")  # bossens eget kort
+        kid = f"{info['varld']['id']}:9"  # bossens eget kort
+        belon.append({"typ": "kort", "ny": kid not in _m(data).get("kort", {}), **{x: _kort_info(kid)[x] for x in ("ikon", "namn", "sallsynt")}})
+        _kort_ge(data, kid)
     elif random.random() < KORT_MONSTER_CHANS:  # ett besegrat monster tappar ibland sitt kort
-        _kort_ge(data, f"{info['varld']['id']}:{(n - 1) % NIVA_PER_VARLD}")
+        kid = f"{info['varld']['id']}:{(n - 1) % NIVA_PER_VARLD}"
+        belon.append({"typ": "kort", "ny": kid not in _m(data).get("kort", {}), **{x: _kort_info(kid)[x] for x in ("ikon", "namn", "sallsynt")}})
+        _kort_ge(data, kid)
     _rakna(data, "nivaer")
+    nv = niva_info(n + 1)
+    if nv["varld"]["id"] != info["varld"]["id"]:
+        belon.append({"typ": "varld", "namn": nv["varld"]["namn"], "ikon": nv["varld"].get("ikon", "🗺️")})
+    k["nya_belon"] = (k.get("nya_belon", []) + belon)[-12:]
     k.setdefault("klara", []).append({"niva": n, "stjarnor": st, "tid": dt_util.now().isoformat(timespec="minutes")})
     del k["klara"][:-20]
     k["niva"] = n + 1
@@ -2832,8 +2843,12 @@ def hjalpare(data: dict) -> list[dict]:
     return ut[: max(0, lag_max(data) - 1)]
 
 
-def attack(data: dict, at_id: str) -> dict:
-    """Husdjuret anfaller nivåns monster. Kostar energi, ger extra skada."""
+ANFALL_KRAFT = {"perfekt": 1.5, "bra": 1.2}  # barnet tryckte i rätt ögonblick när attacken laddades (appens kraftmätare)
+
+
+def attack(data: dict, at_id: str, kraft: str = "") -> dict:
+    """Husdjuret anfaller nivåns monster. Kostar energi, ger extra skada.
+    kraft: "perfekt" eller "bra" om barnet stoppade kraftmätaren rätt (perfekt = +50 %, bra = +20 %)."""
     m = _m(data)
     if not m.get("djur"):
         raise ValueError("Du behöver ett husdjur först.")
@@ -2873,6 +2888,9 @@ def attack(data: dict, at_id: str) -> dict:
     if at_id == "a_meteor":  # slumpa hur många meteorer som slår ner
         meteorer = random.randint(METEOR_MIN, METEOR_MAX)
         skada = max(1, round(skada / METEOR_SNITT * meteorer))
+    kraft = kraft if kraft in ANFALL_KRAFT else ""
+    if kraft:
+        skada = max(skada + 1, round(skada * ANFALL_KRAFT[kraft]))
     hjalp = [{**x, "skada": max(1, round(skada * HJALP_ANDEL))} for x in hjalpare(data)]
     hp_fore, kvar_fore = k["hp"], max(0, k["hp"] - k["skada"])
     k["energi"] -= at["energi"]
@@ -2880,8 +2898,11 @@ def attack(data: dict, at_id: str) -> dict:
         k["super"] = vecka
     if at.get("per_dag"):
         k.setdefault("per_dag", {})[at_id] = idag
-    k["senaste"] = {"id": at_id, "skada": skada, "svag": svag, "niva": n, "tid": dt_util.now().isoformat(timespec="seconds"), "meteorer": meteorer}
+    k["senaste"] = {"id": at_id, "skada": skada, "svag": svag, "niva": n, "tid": dt_util.now().isoformat(timespec="seconds"), "meteorer": meteorer, "kraft": kraft}
+    k.pop("nya_belon", None)  # bara belöningar från just den här attacken
     _rakna(data, "attacker")
+    _intresse(data, f"attack:{'boss' if mon.get('boss') else 'karta'}")
+    _intresse(data, f"kraft:{kraft or 'ingen'}")
     _karta_skada(data, skada)
     for x in hjalp:  # kompisarna från de andra våningarna slår också (om monstret lever)
         if k["niva"] > n:
@@ -2922,6 +2943,7 @@ def attack(data: dict, at_id: str) -> dict:
     if skydd["tillbaka"]:  # taggar eller spegel skadar monstret
         _karta_skada(data, skydd["tillbaka"])
     klar2 = k["niva"] > n
+    k["senaste"]["belon"] = k.pop("nya_belon", [])
     k["senaste"].update({"klar": klar or klar2, "mot": mot, "miss": miss, "liv_fore": liv_fore, "liv": k["liv"], "liv_max": liv_max,
                          "skydd": skydd["skydd"], "tillbaka": skydd["tillbaka"], "skold": sk["id"] if sk else "", "laka": laka,
                          "mot_at": {x: mot_at[x] for x in ("id", "ikon", "namn", "typ")} if mot_at else None, "mot_lak": mot_lak, "mot_meteorer": mot_met})
@@ -2945,6 +2967,46 @@ def attack(data: dict, at_id: str) -> dict:
                                                "miss": miss, "liv_fore": liv_fore, "liv_max": liv_max,
                                                "skydd": skydd["skydd"], "tillbaka": skydd["tillbaka"], "skold": sk["id"] if sk else ""}])[-5:]
     return k["senaste"]
+
+
+INTRESSE_DAGAR = 90  # så länge mätvärdena sparas
+
+
+def _intresse(data: dict, nyckel: str, n: int = 1, ms: int = 0) -> None:
+    """Mätvärden för intresse (per barn och dag): vad barnen gör, tittar klart på och hoppar över i striderna.
+    Används för att se vad som är roligt så att spelet kan utvecklas åt rätt håll. Ingen påverkan på spelet."""
+    import re as _re
+    nyckel = _re.sub(r"[^a-z0-9_:]", "", str(nyckel).lower())[:40]
+    if not nyckel:
+        return
+    dag = dt_util.now().date().isoformat()
+    alla = data.setdefault("intresse", {})
+    d = alla.setdefault(dag, {})
+    if nyckel not in d and len(d) >= 150:
+        return
+    x = d.setdefault(nyckel, [0, 0])  # [antal, millisekunder]
+    x[0] += int(n)
+    x[1] += max(0, min(600000, int(ms or 0)))
+    for gammal in sorted(alla)[:-INTRESSE_DAGAR]:
+        del alla[gammal]
+
+
+def intresse(data: dict, handelser: list) -> dict:
+    """Appen skickar en bunt händelser: [{"k": "film_sedd:boss", "ms": 5200}, ...] (högst 40 per anrop)."""
+    for h in list(handelser)[:40] if isinstance(handelser, list) else []:
+        if isinstance(h, dict):
+            _intresse(data, h.get("k") or "", 1, int(h.get("ms") or 0))
+    return {"ok": True}
+
+
+def intresse_rapport(data: dict, dagar: int = 30) -> dict:
+    """Summerat över de senaste dagarna, för föräldrar och utveckling."""
+    alla = data.get("intresse", {})
+    sum_: dict = {}
+    for dag in sorted(alla)[-dagar:]:
+        for k, (n, ms) in alla[dag].items():
+            s = sum_.setdefault(k, [0, 0]); s[0] += n; s[1] += ms
+    return {"dagar": len(sorted(alla)[-dagar:]), "summa": sum_}
 
 
 DUCKA_LAGEN = ("tid", "fraga")  # tid = tryck i rätt ögonblick (standard), fraga = svara rätt på en snabb fråga
@@ -3017,6 +3079,7 @@ def ducka(data: dict, resultat: str = "", svar: str | None = None) -> dict:
     sen.update({"duckat": res, "liv": k["liv"], "mot_efter": mot - tillbaka})
     if tillbaka:
         _rakna(data, "duckningar")
+    _intresse(data, f"ducka:{d.get('lage', 'tid')}:{res}")
     return {"resultat": res, "tillbaka": tillbaka, "liv": k["liv"], "liv_max": mx, "svar": d.get("svar") if d.get("lage") == "fraga" else None}
 
 

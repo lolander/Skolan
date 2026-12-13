@@ -531,6 +531,7 @@ const STRID_CSS = `
 #skolan-strid .p.bubbla { animation-name:pBubbla; } #skolan-strid .p.gnista { animation-name:pGnista; }
 #skolan-strid .glod { width:220px; height:220px; margin:-110px; border-radius:50%; background:radial-gradient(var(--g), transparent 65%); animation:fxGlod calc(1s*var(--f)) ease-out calc(1.05s*var(--f)) forwards; }
 #skolan-strid .bolt { width:70px; height:260px; margin:-230px 0 0 -35px; fill:none; stroke:#fffde7; stroke-width:7; stroke-linejoin:round; filter:drop-shadow(0 0 8px #ffeb3b) drop-shadow(0 0 18px #fff176); animation:fxBolt calc(.5s*var(--f)) steps(2) calc(1.15s*var(--f)) 2 forwards; }
+#skolan-strid .fiende .blixtsken { display:none; }
 #skolan-strid .blixtsken { position:fixed !important; inset:0; left:0 !important; top:0 !important; background:#fff; animation:fxSken calc(.5s*var(--f)) steps(2) calc(1.15s*var(--f)) 2; }
 #skolan-strid .vag { width:420px; height:160px; margin:-60px 0 0 -40px; border-radius:50% 50% 0 0; background:linear-gradient(#b3e5fc, #0288d1 60%, transparent); filter:blur(1px); animation:fxVag calc(.9s*var(--f)) ease-in calc(1.05s*var(--f)) forwards; }
 #skolan-strid .frost { width:200px; height:200px; margin:-100px; border-radius:30%; background:radial-gradient(rgba(225,245,254,.9), rgba(129,212,250,.3) 60%, transparent 70%); animation:fxFrost calc(1s*var(--f)) ease-out calc(1.5s*var(--f)) forwards; }
@@ -615,35 +616,35 @@ const STRID_CSS = `
 #skolan-strid .df-val button { all:unset; cursor:pointer; padding:12px 6px; border-radius:10px; background:#3949ab; border:2px solid #c5cae9; font:800 17px system-ui; color:#fff; text-align:center; touch-action:manipulation; }
 #skolan-strid .df-val button.vald { background:#c62828; } #skolan-strid .df-val button.ratt { background:#2e7d32; border-color:#a5d6a7; }
 /* ---------- FILMLÄGE (2026-12-13): kamera, kuliss, filmband, projektiler, stora siffror ---------- */
-#skolan-strid .kuliss { position:absolute; inset:0; overflow:hidden; pointer-events:none; animation:kKuliss calc(4s*var(--f)) ease-out both; }
-#skolan-strid .kuliss::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, color-mix(in srgb, var(--varld) 70%, #000) 0%, color-mix(in srgb, var(--varld) 30%, #000) 55%, #050510 100%); opacity:.85; }
-#skolan-strid .k-hav::before { background:linear-gradient(180deg,#4fc3f7 0%,#0277bd 30%,#01386b 65%,#020b1f 100%); }
-#skolan-strid .k-skog::before { background:linear-gradient(180deg,#1b5e20 0%,#0d3b12 50%,#04140a 100%); }
-#skolan-strid .k-vulkan::before { background:linear-gradient(180deg,#3e0d00 0%,#bf360c 45%,#2b0a03 100%); }
-#skolan-strid .k-trask::before { background:linear-gradient(180deg,#1a1040 0%,#311b92 45%,#0b0620 100%); }
-#skolan-strid .k-slott::before { background:linear-gradient(180deg,#0d1b2a 0%,#263238 50%,#05080c 100%); }
-#skolan-strid .k-tid::before { background:linear-gradient(180deg,#004d40 0%,#00695c 40%,#001a16 100%); }
-#skolan-strid .k-fabrik::before { background:linear-gradient(180deg,#263238 0%,#455a64 45%,#0b1014 100%); }
-#skolan-strid .k-berg::before { background:linear-gradient(180deg,#5d7b99 0%,#4e342e 60%,#120b08 100%); }
-#skolan-strid .k-arena::before { background:linear-gradient(180deg,#1a237e 0%,#283593 40%,#070b2a 100%); }
-#skolan-strid .krad { position:absolute; left:-4%; right:-4%; display:flex; justify-content:space-between; line-height:1; }
-#skolan-strid .ksvg { position:absolute; left:0; right:0; bottom:36%; width:100%; height:34%; }
-#skolan-strid .kmane { position:absolute; right:10%; top:9%; font-size:64px; filter:drop-shadow(0 0 24px #fff8e1); }
-#skolan-strid .kslott { position:absolute; left:8%; bottom:38%; font-size:150px; filter:brightness(.25) saturate(.2); }
-#skolan-strid .kstralar { position:absolute; inset:0; background:repeating-linear-gradient(100deg, rgba(255,255,255,.10) 0 30px, transparent 30px 90px); mask:linear-gradient(#000, transparent 70%); -webkit-mask:linear-gradient(#000, transparent 70%); animation:kStralar 7s ease-in-out infinite alternate; }
-#skolan-strid .kdimma { position:absolute; left:-20%; right:-20%; bottom:30%; height:18%; background:radial-gradient(ellipse at center, rgba(200,200,255,.25), transparent 70%); animation:kDimma 9s ease-in-out infinite alternate; }
-#skolan-strid .kdimma.d2 { bottom:40%; opacity:.6; animation-duration:13s; animation-direction:alternate-reverse; }
-#skolan-strid .klava { position:absolute; left:0; right:0; bottom:30%; height:10%; background:radial-gradient(ellipse at 50% 100%, rgba(255,109,0,.6), transparent 70%); animation:kPuls 2.4s ease-in-out infinite alternate; }
-#skolan-strid .kljus { position:absolute; left:10%; top:-10%; width:30%; height:80%; background:linear-gradient(rgba(255,255,255,.22), transparent); clip-path:polygon(40% 0,60% 0,100% 100%,0 100%); transform-origin:top; animation:kSvep 5s ease-in-out infinite alternate; }
-#skolan-strid .kljus.h { left:60%; animation-direction:alternate-reverse; }
-#skolan-strid .kkugg { position:absolute; filter:brightness(.35); animation:kSnurr 12s linear infinite; }
-#skolan-strid .kkugg.bak { animation-direction:reverse; }
-#skolan-strid .kklocka { position:absolute; opacity:.35; animation:kSnurr var(--t) linear infinite; }
-#skolan-strid .kp { position:absolute; font-style:normal; font-size:var(--s); color:#fff; opacity:0; animation:var(--namn,kFlyta) var(--t) linear var(--d) infinite; }
-#skolan-strid .kp.flyta { --namn:kFlyta; color:#fff59d; } #skolan-strid .kp.stiga { --namn:kStiga; color:#e1f5fe; }
-#skolan-strid .kp.falla { --namn:kFalla; } #skolan-strid .kp.glod { --namn:kStiga; color:#ffab40; }
-#skolan-strid .kp.gnistra { --namn:kFlyta; color:#ffee58; } #skolan-strid .kp.simma { --namn:kSimma; opacity:.6; filter:brightness(.6); }
-#skolan-strid .kp.fladdra { --namn:kFladdra; filter:brightness(.4); }
+:is(#skolan-strid,#skolan-lagfilm) .kuliss { position:absolute; inset:0; overflow:hidden; pointer-events:none; animation:kKuliss calc(4s*var(--f)) ease-out both; }
+:is(#skolan-strid,#skolan-lagfilm) .kuliss::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, color-mix(in srgb, var(--varld) 70%, #000) 0%, color-mix(in srgb, var(--varld) 30%, #000) 55%, #050510 100%); opacity:.85; }
+:is(#skolan-strid,#skolan-lagfilm) .k-hav::before { background:linear-gradient(180deg,#4fc3f7 0%,#0277bd 30%,#01386b 65%,#020b1f 100%); }
+:is(#skolan-strid,#skolan-lagfilm) .k-skog::before { background:linear-gradient(180deg,#1b5e20 0%,#0d3b12 50%,#04140a 100%); }
+:is(#skolan-strid,#skolan-lagfilm) .k-vulkan::before { background:linear-gradient(180deg,#3e0d00 0%,#bf360c 45%,#2b0a03 100%); }
+:is(#skolan-strid,#skolan-lagfilm) .k-trask::before { background:linear-gradient(180deg,#1a1040 0%,#311b92 45%,#0b0620 100%); }
+:is(#skolan-strid,#skolan-lagfilm) .k-slott::before { background:linear-gradient(180deg,#0d1b2a 0%,#263238 50%,#05080c 100%); }
+:is(#skolan-strid,#skolan-lagfilm) .k-tid::before { background:linear-gradient(180deg,#004d40 0%,#00695c 40%,#001a16 100%); }
+:is(#skolan-strid,#skolan-lagfilm) .k-fabrik::before { background:linear-gradient(180deg,#263238 0%,#455a64 45%,#0b1014 100%); }
+:is(#skolan-strid,#skolan-lagfilm) .k-berg::before { background:linear-gradient(180deg,#5d7b99 0%,#4e342e 60%,#120b08 100%); }
+:is(#skolan-strid,#skolan-lagfilm) .k-arena::before { background:linear-gradient(180deg,#1a237e 0%,#283593 40%,#070b2a 100%); }
+:is(#skolan-strid,#skolan-lagfilm) .krad { position:absolute; left:-4%; right:-4%; display:flex; justify-content:space-between; line-height:1; }
+:is(#skolan-strid,#skolan-lagfilm) .ksvg { position:absolute; left:0; right:0; bottom:36%; width:100%; height:34%; }
+:is(#skolan-strid,#skolan-lagfilm) .kmane { position:absolute; right:10%; top:9%; font-size:64px; filter:drop-shadow(0 0 24px #fff8e1); }
+:is(#skolan-strid,#skolan-lagfilm) .kslott { position:absolute; left:8%; bottom:38%; font-size:150px; filter:brightness(.25) saturate(.2); }
+:is(#skolan-strid,#skolan-lagfilm) .kstralar { position:absolute; inset:0; background:repeating-linear-gradient(100deg, rgba(255,255,255,.10) 0 30px, transparent 30px 90px); mask:linear-gradient(#000, transparent 70%); -webkit-mask:linear-gradient(#000, transparent 70%); animation:kStralar 7s ease-in-out infinite alternate; }
+:is(#skolan-strid,#skolan-lagfilm) .kdimma { position:absolute; left:-20%; right:-20%; bottom:30%; height:18%; background:radial-gradient(ellipse at center, rgba(200,200,255,.25), transparent 70%); animation:kDimma 9s ease-in-out infinite alternate; }
+:is(#skolan-strid,#skolan-lagfilm) .kdimma.d2 { bottom:40%; opacity:.6; animation-duration:13s; animation-direction:alternate-reverse; }
+:is(#skolan-strid,#skolan-lagfilm) .klava { position:absolute; left:0; right:0; bottom:30%; height:10%; background:radial-gradient(ellipse at 50% 100%, rgba(255,109,0,.6), transparent 70%); animation:kPuls 2.4s ease-in-out infinite alternate; }
+:is(#skolan-strid,#skolan-lagfilm) .kljus { position:absolute; left:10%; top:-10%; width:30%; height:80%; background:linear-gradient(rgba(255,255,255,.22), transparent); clip-path:polygon(40% 0,60% 0,100% 100%,0 100%); transform-origin:top; animation:kSvep 5s ease-in-out infinite alternate; }
+:is(#skolan-strid,#skolan-lagfilm) .kljus.h { left:60%; animation-direction:alternate-reverse; }
+:is(#skolan-strid,#skolan-lagfilm) .kkugg { position:absolute; filter:brightness(.35); animation:kSnurr 12s linear infinite; }
+:is(#skolan-strid,#skolan-lagfilm) .kkugg.bak { animation-direction:reverse; }
+:is(#skolan-strid,#skolan-lagfilm) .kklocka { position:absolute; opacity:.35; animation:kSnurr var(--t) linear infinite; }
+:is(#skolan-strid,#skolan-lagfilm) .kp { position:absolute; font-style:normal; font-size:var(--s); color:#fff; opacity:0; animation:var(--namn,kFlyta) var(--t) linear var(--d) infinite; }
+:is(#skolan-strid,#skolan-lagfilm) .kp.flyta { --namn:kFlyta; color:#fff59d; } :is(#skolan-strid,#skolan-lagfilm) .kp.stiga { --namn:kStiga; color:#e1f5fe; }
+:is(#skolan-strid,#skolan-lagfilm) .kp.falla { --namn:kFalla; } :is(#skolan-strid,#skolan-lagfilm) .kp.glod { --namn:kStiga; color:#ffab40; }
+:is(#skolan-strid,#skolan-lagfilm) .kp.gnistra { --namn:kFlyta; color:#ffee58; } :is(#skolan-strid,#skolan-lagfilm) .kp.simma { --namn:kSimma; opacity:.6; filter:brightness(.6); }
+:is(#skolan-strid,#skolan-lagfilm) .kp.fladdra { --namn:kFladdra; filter:brightness(.4); }
 @keyframes kFlyta { 0% { opacity:0; transform:translate(0,0); } 30%,70% { opacity:.9; } 100% { opacity:0; transform:translate(20px,-40px); } }
 @keyframes kStiga { 0% { opacity:0; transform:translateY(40px); } 20% { opacity:.8; } 100% { opacity:0; transform:translateY(-160px); } }
 @keyframes kFalla { 0% { opacity:0; transform:translate(0,-60px); } 20% { opacity:.9; } 100% { opacity:0; transform:translate(-30px,140px); } }
@@ -684,6 +685,7 @@ const STRID_CSS = `
 #skolan-strid .projektil { position:absolute; left:72%; top:56%; font-size:58px; z-index:4; opacity:0; pointer-events:none; filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px var(--pg,#ffeb3b)); animation:kFlyg calc(.32s*var(--f)) cubic-bezier(.5,0,.9,.6) calc(.78s*var(--f)) forwards; }
 #skolan-strid .projektil.t-eld { --pg:#ff6d00; } #skolan-strid .projektil.t-vatten { --pg:#29b6f6; } #skolan-strid .projektil.t-is { --pg:#80deea; }
 #skolan-strid .projektil.t-natur { --pg:#66bb6a; } #skolan-strid .projektil.t-blixt { --pg:#ffee58; } #skolan-strid .projektil.t-kraft { --pg:#ff8a65; }
+#skolan-strid.sfx-egen .projektil:not(.mot-p), #skolan-strid.sfx-egenmot .projektil.mot-p { display:none; }
 #skolan-strid .projektil.mot-p { --pg:#ff5252; animation-name:kFlygMot; animation-delay:calc(2.88s*var(--f)); }
 @keyframes kFlyg { 0% { opacity:0; transform:translate(-50%,-50%) scale(.5) rotate(0); } 15% { opacity:1; } 90% { opacity:1; } 100% { opacity:0; left:26%; top:44%; transform:translate(-50%,-50%) scale(1.5) rotate(-360deg); } }
 @keyframes kFlygMot { 0% { left:26%; top:44%; opacity:0; transform:translate(-50%,-50%) scale(.6); } 15% { opacity:1; } 90% { opacity:1; } 100% { left:76%; top:58%; opacity:0; transform:translate(-50%,-50%) scale(1.4) rotate(360deg); } }
@@ -793,6 +795,650 @@ function evoStjarnor(steg) {
 
 const TYP_TEXT = { eld: "🔥 Eld", natur: "🍃 Natur", blixt: "⚡ Blixt", vatten: "🌊 Vatten", is: "❄️ Is", kraft: "💥 Kraft" };
 
+// Ljudeffekter med Web Audio: filtrerat brus + toner, så att eld brusar, is splittras och åskan mullrar (inga ljudfiler).
+let sfxBrusBuf = null;
+function sfxLjud(ac, ut, slag, nar = 0) {
+  try {
+    const t0 = ac.currentTime + nar;
+    if (!sfxBrusBuf || sfxBrusBuf.sampleRate !== ac.sampleRate) {
+      sfxBrusBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+      const x = sfxBrusBuf.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1;
+    }
+    const env = (g, s, a, d, top = 1) => { g.gain.setValueAtTime(0.0001, t0 + s); g.gain.exponentialRampToValueAtTime(top, t0 + s + a); g.gain.exponentialRampToValueAtTime(0.0001, t0 + s + a + d); };
+    // brus genom ett filter som sveper från f0 till f1
+    const brus = (s, a, d, typ, f0, f1, q = 1, top = 1) => {
+      const k = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      k.buffer = sfxBrusBuf; k.loop = true; f.type = typ; f.Q.value = q;
+      f.frequency.setValueAtTime(f0, t0 + s); f.frequency.exponentialRampToValueAtTime(f1, t0 + s + a + d);
+      env(g, s, a, d, top); k.connect(f).connect(g).connect(ut); k.start(t0 + s, Math.random()); k.stop(t0 + s + a + d + 0.05);
+    };
+    const ton = (s, a, d, form, f0, f1, top = 1) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = form; o.frequency.setValueAtTime(f0, t0 + s); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t0 + s + a + d);
+      env(g, s, a, d, top); o.connect(g).connect(ut); o.start(t0 + s); o.stop(t0 + s + a + d + 0.05);
+    };
+    const duns = (s = 0, top = 1.4) => { ton(s, 0.005, 0.28, "sine", 160, 38, top); brus(s, 0.002, 0.08, "lowpass", 2500, 400, 0.7, 0.8); };
+    ({
+      sus: () => brus(0, 0.16, 0.22, "bandpass", 350, 2400, 1.2, 0.9),                     // något far förbi
+      ladda: () => { ton(0, 0.4, 0.05, "sawtooth", 90, 520, 0.25); brus(0, 0.42, 0.06, "bandpass", 300, 3000, 4, 0.5); },
+      smack: () => { duns(0, 1.2); brus(0, 0.002, 0.06, "highpass", 1500, 1500, 0.7, 0.6); },
+      eld: () => { duns(); brus(0, 0.02, 0.7, "lowpass", 3500, 250, 0.8, 1.2);                // explosion som brusar ut
+        for (let i = 0; i < 9; i++) brus(0.15 + Math.random() * 0.8, 0.002, 0.025, "highpass", 3000, 3000, 1, 0.5); }, // sprak
+      is: () => { duns(0, 0.9); for (let i = 0; i < 7; i++) { const s = Math.random() * 0.25; brus(s, 0.002, 0.07, "highpass", 4500, 6000, 2, 0.8); ton(s, 0.002, 0.35, "triangle", 1800 + Math.random() * 2400, null, 0.25); } },
+      blixt: () => { brus(0, 0.002, 0.09, "highpass", 1200, 800, 0.5, 1.6);                  // smäll
+        brus(0.05, 0.08, 1.3, "lowpass", 600, 60, 0.9, 1.1); ton(0, 0.002, 0.25, "sawtooth", 1600, 80, 0.3); },  // mullrande åska
+      vatten: () => { duns(0, 0.8); brus(0, 0.01, 0.5, "bandpass", 1400, 250, 1.5, 1.2); [0.05, 0.14, 0.22].forEach((s, i) => ton(s, 0.005, 0.12, "sine", 280 + i * 90, 900 + i * 200, 0.4)); },
+      natur: () => { duns(0, 0.8); brus(0, 0.08, 0.6, "bandpass", 2500, 1200, 2, 0.9); [0, 0.07, 0.14].forEach((s, i) => ton(s, 0.005, 0.3, "triangle", 1320 + i * 330, null, 0.18)); },
+      kraft: () => { duns(0, 1.6); ton(0, 0.005, 0.5, "sawtooth", 110, 35, 0.5); brus(0, 0.01, 0.45, "lowpass", 1800, 120, 0.8, 1.1); },
+      krit: () => { ton(0, 0.005, 0.4, "square", 880, 1760, 0.25); ton(0.08, 0.005, 0.5, "triangle", 1760, null, 0.35); brus(0, 0.3, 0.1, "bandpass", 500, 5000, 3, 0.4); },
+      vral: () => { brus(0, 0.12, 0.9, "lowpass", 500, 180, 6, 1.5); ton(0, 0.1, 0.85, "sawtooth", 95, 60, 0.6); ton(0.02, 0.1, 0.8, "sawtooth", 71, 45, 0.5); },
+      miss: () => { brus(0, 0.08, 0.2, "bandpass", 800, 3200, 2, 0.7); ton(0, 0.005, 0.18, "triangle", 600, 1200, 0.4); },
+      ding: () => { ton(0, 0.003, 0.5, "triangle", 1568, null, 0.6); ton(0, 0.003, 0.35, "sine", 3136, null, 0.25); },
+      ding2: () => { ton(0, 0.003, 0.5, "triangle", 1760, null, 0.6); ton(0, 0.003, 0.35, "sine", 3520, null, 0.25); },
+      ding3: () => { ton(0, 0.003, 0.7, "triangle", 2093, null, 0.7); ton(0.06, 0.003, 0.6, "sine", 4186, null, 0.3); },
+      tick: () => ton(0, 0.002, 0.03, "square", 2400, null, 0.15),
+      kista: () => { brus(0, 0.05, 0.3, "bandpass", 300, 1500, 2, 0.8); [0, 0.08, 0.16, 0.24, 0.32].forEach((s, i) => ton(0.1 + s, 0.003, 0.35, "triangle", [1047, 1319, 1568, 2093, 2637][i], null, 0.35)); },
+      fanfar: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => { ton(i * 0.12, 0.005, i === 5 ? 0.7 : 0.11, "square", f, null, 0.35); ton(i * 0.12, 0.005, i === 5 ? 0.7 : 0.11, "triangle", f / 2, null, 0.3); }),
+      boing: () => { ton(0, 0.005, 0.25, "sine", 300, 900, 0.7); ton(0.12, 0.005, 0.3, "triangle", 1320, null, 0.2); },
+      laddning: () => ton(0, 0.02, 1.4, "sawtooth", 160, 640, 0.12),
+    }[slag] || (() => {}))();
+  } catch (_) { /* inget ljud */ }
+}
+
+// ---------- Stridseffekter: en liten partikelmotor på canvas (jämna 60 bilder/s, glöd, gnistor, rök, blixtar),
+// husdjurens egna rörelser och tillstånd på den som träffas. Delas av kartstriden (_strid) och boss-/lagfilmen (_lagFilm).
+// Bara utseende, ändrar inga regler.
+const SFX_CSS = `
+.sfx-lager{position:absolute;inset:0;pointer-events:none;z-index:4}
+.sfx-canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.sfx-status{position:absolute;pointer-events:none;z-index:3}
+.sfx-e{position:absolute;font-style:normal;line-height:1;pointer-events:none;left:0;top:0;will-change:transform,opacity}
+.sfx-isblock{position:absolute;inset:2%;border-radius:20%;background:linear-gradient(135deg,rgba(225,245,254,.8),rgba(129,212,250,.45) 45%,rgba(179,229,252,.75));
+  border:3px solid rgba(255,255,255,.95);box-shadow:inset 0 0 24px #fff,0 0 20px #4fc3f7;will-change:transform,opacity}
+.sfx-isblock::before{content:"";position:absolute;left:12%;top:8%;width:20%;height:58%;border-radius:40%;background:linear-gradient(rgba(255,255,255,.95),transparent);transform:rotate(18deg)}
+.sfx-fryst{filter:saturate(.25) hue-rotate(170deg) brightness(1.3) !important}
+.sfx-brand{filter:sepia(.6) saturate(2.4) hue-rotate(-25deg) brightness(.95) !important}
+.sfx-sot{filter:brightness(.5) saturate(.3) !important}
+.sfx-blot{filter:saturate(1.4) brightness(.9) !important}
+.sfx-insnard{filter:saturate(1.3) !important}
+.sfx-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sfx-ranka{fill:none;stroke:#2e7d32;stroke-width:6;stroke-linecap:round}
+.sfx-ranka.lj{stroke:#81c784;stroke-width:2.5}
+.sfx-mork{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(60,0,0,.15) 10%,rgba(20,0,0,.88) 75%);opacity:0;pointer-events:none;z-index:2;will-change:opacity}
+.sfx-bubbla{position:absolute;padding:6px 14px;border-radius:18px;background:#fff;color:#b71c1c;font:900 24px system-ui;border:3px solid #000;transform:translate(-50%,-50%);white-space:nowrap;z-index:6;pointer-events:none;will-change:transform,opacity}
+.sfx-bubbla::after{content:"";position:absolute;left:30%;bottom:-14px;border:8px solid transparent;border-top:10px solid #000}
+.sfx-kritisk{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:900 44px system-ui;color:#ffd54f;-webkit-text-stroke:3px #000;paint-order:stroke fill;
+  text-shadow:0 0 26px #ff6d00;white-space:nowrap;z-index:7;pointer-events:none;text-align:center;will-change:transform,opacity}
+.sfx-kritisk small{display:block;font-size:18px;color:#fff;-webkit-text-stroke:2px #000}
+.sfx-kritisk.band{top:3.5vh;font-size:26px;-webkit-text-stroke:2px #000}
+.sfx-kritisk.band small{display:inline;font-size:14px;margin-left:8px}
+.sfx-kritisk.uppe{top:calc(8vh + 62px);font-size:30px}
+.sfx-kritisk.uppe small{display:inline;font-size:14px;margin-left:8px}
+#skolan-strid .ducktext{top:auto;bottom:calc(4% + 105px);font-size:24px}
+#skolan-lagfilm div.lf-ruta{top:auto;bottom:0;height:7vh;display:flex;align-items:center;justify-content:center;transform:translateX(-50%);border:0;border-radius:0;
+  background:none;padding:0 10px;width:max-content;max-width:96vw;font:800 15px system-ui;text-shadow:1px 1px 0 #000}
+#skolan-lagfilm div.lf-ruta.de{color:#ff8a80} #skolan-lagfilm div.lf-ruta.lag{color:#b9f6ca}
+.sfx-arg{filter:drop-shadow(0 0 14px #ff1744) saturate(1.6)}
+.sfx-arg-ikon{position:absolute;right:4%;top:18%;font-size:26px;pointer-events:none;animation:sfxPuls .6s ease-in-out infinite alternate}
+@keyframes sfxPuls{from{transform:scale(.8)}to{transform:scale(1.25)}}
+`;
+const sfxR = (a, b) => a + Math.random() * (b - a);
+const sfxEase = { in: (t) => t * t, ut: (t) => 1 - (1 - t) * (1 - t), inut: (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2) };
+const SFX_FARG = {  // [kärna, mitt, kant] per typ
+  eld: ["#fff3b0", "#ffab00", "#ff3d00"], natur: ["#f1ffd6", "#9ccc65", "#2e7d32"], blixt: ["#ffffff", "#fff59d", "#ffd600"],
+  vatten: ["#e1f5fe", "#4fc3f7", "#0277bd"], is: ["#ffffff", "#b3e5fc", "#4fc3f7"], kraft: ["#ffffff", "#ea80fc", "#7c4dff"],
+};
+const sfxSpriteCache = new Map();
+const sfxHex = (f) => (/^#[0-9a-f]{3}$/i.test(f) ? "#" + [...f.slice(1)].map((c) => c + c).join("") : f.slice(0, 7));  // #fff → #ffffff, tar bort alfa
+// Förritade glödbollar och emojier (drawImage är billigt, gradienter varje bildruta är dyrt).
+function sfxGlod(farg) {
+  farg = sfxHex(farg);
+  const k = "g" + farg; if (sfxSpriteCache.has(k)) return sfxSpriteCache.get(k);
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.18, farg); r.addColorStop(0.5, farg + "88"); r.addColorStop(1, farg + "00");
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64); sfxSpriteCache.set(k, c); return c;
+}
+function sfxMjuk(farg) {  // mjuk boll utan vit kärna (rök, dimma)
+  const k = "m" + farg; if (sfxSpriteCache.has(k)) return sfxSpriteCache.get(k);
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, farg); r.addColorStop(1, sfxHex(farg) + "00");
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64); sfxSpriteCache.set(k, c); return c;
+}
+function sfxEmoji(t) {
+  const k = "e" + t; if (sfxSpriteCache.has(k)) return sfxSpriteCache.get(k);
+  const c = document.createElement("canvas"); c.width = c.height = 96;
+  const g = c.getContext("2d"); g.font = "72px system-ui,'Apple Color Emoji','Noto Color Emoji'"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(t, 48, 54); sfxSpriteCache.set(k, c); return c;
+}
+
+function sfxBokstav(t, farg) {  // färgad bokstav med svart kant
+  const k = "b" + t + farg; if (sfxSpriteCache.has(k)) return sfxSpriteCache.get(k);
+  const c = document.createElement("canvas"); c.width = c.height = 96;
+  const g = c.getContext("2d"); g.font = "900 70px system-ui"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 10; g.strokeStyle = "#1b1b1b"; g.lineJoin = "round"; g.strokeText(t, 48, 52); g.fillStyle = farg; g.fillText(t, 48, 52);
+  sfxSpriteCache.set(k, c); return c;
+}
+
+class SfxMotor {
+  constructor(lager) {
+    this.lager = lager;
+    this.c = document.createElement("canvas"); this.c.className = "sfx-canvas";
+    this.c.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4";  // gäller även där SFX_CSS inte finns
+    lager.appendChild(this.c);
+    this.g = this.c.getContext("2d");
+    this.p = []; this.emit = []; this.blixtar = []; this.stralar = []; this.ringar = [];
+    this.skala = 1; this.paus = false; this.tid = 0; this.senast = 0; this.igang = false;
+    this.storlek();
+  }
+  storlek() {
+    const w = this.lager.offsetWidth || 400, h = this.lager.offsetHeight || 700, dpr = Math.min(1.5, window.devicePixelRatio || 1);  // glöd behöver ingen full upplösning, sparar mycket på telefoner
+    this.W = w; this.H = h; this.c.width = Math.round(w * dpr); this.c.height = Math.round(h * dpr);
+    this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  pt(p) { return { x: (p.x / 100) * this.W, y: (p.y / 100) * this.H }; }
+  // Mitten och storleken på ett element, i lagrets koordinater (fungerar även när kameran zoomar).
+  mitt(el) {
+    const L = this.lager.getBoundingClientRect(), r = el.getBoundingClientRect(), s = L.width / (this.lager.offsetWidth || L.width || 1);
+    return { x: (r.left + r.width / 2 - L.left) / s, y: (r.top + r.height / 2 - L.top) / s, w: r.width / s, h: r.height / s };
+  }
+  starta() {
+    if (this.igang) return;
+    this.igang = true; this.senast = performance.now();
+    const loop = (nu) => {
+      if (!this.c.isConnected) { this.igang = false; return; }
+      let dt = Math.min(50, nu - this.senast); this.senast = nu;
+      if (this.paus) dt = 0;
+      dt *= this.skala;
+      this.steg(dt / 1000);
+      this.rita();
+      if (this.p.length || this.emit.length || this.blixtar.length || this.stralar.length || this.ringar.length) requestAnimationFrame(loop);
+      else { this.igang = false; this.g.clearRect(0, 0, this.W, this.H); }
+    };
+    requestAnimationFrame(loop);
+  }
+  // Partikel: x,y,vx,vy (px/s), ay, drag, liv (s), r, rTill, sprite, add (glöd), rot, vr, alfa, form ("skarva", "lov", "droppe")
+  add(o) {
+    if (this.p.length > 420 && o.tona !== false && Math.random() < 0.6) return;  // tak så att telefonen hänger med
+    this.p.push({ ny: true, vx: 0, vy: 0, ay: 0, drag: 0, alder: 0, r: 10, rTill: null, rot: 0, vr: 0, alfa: 1, add: true, ...o }); this.starta(); }
+  // Utsändare: fn(f, dt) varje bildruta i ms millisekunder (f = 0..1). Väntar fördröjning först.
+  under(ms, fn, fordroj = 0) { this.emit.push({ ms: ms / 1000, d: fordroj / 1000, t: 0, fn }); this.starta(); }
+  ring(x, y, farg, r1, ms = 500, bredd = 8) { this.ringar.push({ x, y, farg, r1, liv: ms / 1000, t: 0, bredd }); this.starta(); }
+  blixt(x1, y1, x2, y2, ms = 140, bredd = 5) { this.blixtar.push({ v: this.blixtVag(x1, y1, x2, y2, 0), liv: ms / 1000, t: 0, bredd }); this.starta(); }
+  blixtVag(x1, y1, x2, y2, djup) {  // förgrenad blixt (mittpunktsförskjutning)
+    let pts = [[x1, y1], [x2, y2]], disp = Math.hypot(x2 - x1, y2 - y1) / 4;
+    for (let i = 0; i < 5; i++) {
+      const ny = [];
+      for (let j = 0; j < pts.length - 1; j++) {
+        const [ax, ay] = pts[j], [bx, by] = pts[j + 1];
+        ny.push(pts[j], [(ax + bx) / 2 + sfxR(-disp, disp), (ay + by) / 2 + sfxR(-disp, disp) * 0.4]);
+      }
+      ny.push(pts[pts.length - 1]); pts = ny; disp /= 2;
+    }
+    const grenar = [];
+    if (djup < 1) for (let i = 0; i < 2; i++) {
+      const s = pts[Math.floor(sfxR(0.2, 0.7) * pts.length)];
+      grenar.push(this.blixtVag(s[0], s[1], s[0] + sfxR(-60, 60), s[1] + sfxR(30, 90), djup + 1));
+    }
+    return { pts, grenar };
+  }
+  stråle(ax, ay, bx, by, farger, ms, bredd) { this.stralar.push({ ax, ay, bx, by, farger, liv: ms / 1000, t: 0, bredd }); this.starta(); }
+  steg(dt) {
+    this.tid += dt;
+    for (const e of this.emit) {
+      if (e.d > 0) { e.d -= dt; continue; }
+      e.t += dt; e.fn(Math.min(1, e.t / e.ms), dt);
+    }
+    this.emit = this.emit.filter((e) => e.t < e.ms);
+    for (const p of this.p) {
+      if (p.ny) { p.ny = false; continue; }  // ny i den här bildrutan: rita den minst en gång
+      p.alder += dt;
+      const k = 1 - p.drag * dt;
+      p.vx *= k; p.vy = p.vy * k + p.ay * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      if (p.golv != null && p.y > p.golv) { p.y = p.golv; p.vy *= -0.35; p.vx *= 0.6; if (p.studs) p.studs(p); p.studs = null; }
+    }
+    this.p = this.p.filter((p) => p.alder < p.liv);
+    for (const l of [this.blixtar, this.stralar, this.ringar]) for (const x of l) x.t += dt;
+    this.blixtar = this.blixtar.filter((x) => x.t < x.liv);
+    this.stralar = this.stralar.filter((x) => x.t < x.liv);
+    this.ringar = this.ringar.filter((x) => x.t < x.liv);
+  }
+  rita() {
+    const g = this.g;
+    g.clearRect(0, 0, this.W, this.H);
+    for (const r of this.ringar) {  // chockvågor
+      const f = r.t / r.liv, e = sfxEase.ut(f);
+      g.globalCompositeOperation = "lighter"; g.globalAlpha = (1 - f) * 0.9;
+      g.strokeStyle = r.farg; g.lineWidth = r.bredd * (1 - f) + 1;
+      g.beginPath(); g.arc(r.x, r.y, 4 + r.r1 * e, 0, Math.PI * 2); g.stroke();
+    }
+    for (const s of this.stralar) {  // strålar: bred glöd + vit kärna, fladdrar
+      const f = s.t / s.liv, in_ = Math.min(1, f / 0.25), ut = f > 0.7 ? 1 - (f - 0.7) / 0.3 : 1;
+      const bx = s.ax + (s.bx - s.ax) * in_, by = s.ay + (s.by - s.ay) * in_;
+      const b = s.bredd * ut * (0.85 + Math.sin(this.tid * 60) * 0.15);
+      const gr = g.createLinearGradient(s.ax, s.ay, s.bx, s.by);
+      s.farger.forEach((c, i) => gr.addColorStop(i / Math.max(1, s.farger.length - 1), c));
+      g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+      g.globalAlpha = 0.35; g.strokeStyle = gr; g.lineWidth = b * 2.2; g.beginPath(); g.moveTo(s.ax, s.ay); g.lineTo(bx, by); g.stroke();
+      g.globalAlpha = 0.9; g.lineWidth = b; g.stroke();
+      g.globalAlpha = 1; g.strokeStyle = "#fff"; g.lineWidth = b * 0.3; g.stroke();
+    }
+    for (const p of this.p) {
+      const f = p.alder / p.liv, r = p.rTill == null ? p.r : p.r + (p.rTill - p.r) * f;
+      const a = p.alfa * (p.tona === false ? 1 : f < 0.15 && p.inTona ? f / 0.15 : 1 - Math.max(0, (f - (p.tonaFran ?? 0.4)) / (1 - (p.tonaFran ?? 0.4))));
+      if (a <= 0 || r <= 0) continue;
+      g.globalCompositeOperation = p.add ? "lighter" : "source-over"; g.globalAlpha = Math.min(1, a);
+      const spr = typeof p.sprite === "function" ? p.sprite(f) : p.sprite;
+      if (p.form === "skarva") {  // isskärva
+        g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
+        g.fillStyle = "rgba(225,245,254,.9)"; g.strokeStyle = "#fff"; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(0, -r); g.lineTo(r * 0.45, r * 0.6); g.lineTo(-r * 0.4, r * 0.4); g.closePath(); g.fill(); g.stroke(); g.restore();
+      } else if (p.form === "lov") {  // löv/kronblad
+        g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, 0.55 + 0.45 * Math.sin(p.alder * 9 + p.fas));
+        g.fillStyle = p.farg; g.beginPath(); g.ellipse(0, 0, r, r * 0.45, 0, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = "rgba(0,0,0,.25)"; g.lineWidth = 1; g.beginPath(); g.moveTo(-r, 0); g.lineTo(r, 0); g.stroke(); g.restore();
+      } else if (p.form === "droppe") {
+        const v = Math.atan2(p.vy, p.vx) - Math.PI / 2;
+        g.save(); g.translate(p.x, p.y); g.rotate(v); g.fillStyle = p.farg || "#4fc3f7";
+        g.beginPath(); g.ellipse(0, 0, r * 0.5, r * (1 + Math.min(2, Math.hypot(p.vx, p.vy) / 300)), 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "rgba(255,255,255,.7)"; g.beginPath(); g.arc(-r * 0.15, -r * 0.3, r * 0.18, 0, Math.PI * 2); g.fill(); g.restore();
+      } else if (p.form === "gnista") {  // streck i rörelseriktningen
+        g.strokeStyle = p.farg || "#fff8e1"; g.lineWidth = r; g.lineCap = "round";
+        g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 0.03, p.y - p.vy * 0.03); g.stroke();
+      } else if (spr && p.spegel) {
+        g.save(); g.translate(p.x, p.y); g.scale(-1, 1); g.drawImage(spr, -p.bw / 2, -p.bh / 2, p.bw, p.bh); g.restore();
+      } else if (spr && p.bw) {
+        g.drawImage(spr, p.x - p.bw / 2, p.y - p.bh / 2, p.bw, p.bh);
+      } else if (spr) {
+        if (p.rot) { g.save(); g.translate(p.x, p.y); g.rotate(p.rot); if (p.sy) g.scale(1, p.sy(p)); g.drawImage(spr, -r, -r, r * 2, r * 2); g.restore(); }
+        else g.drawImage(spr, p.x - r, p.y - r, r * 2, r * 2);
+      }
+    }
+    for (const b of this.blixtar) {  // blixtar: glöd + vit kärna, blinkar
+      const f = b.t / b.liv, a = f < 0.3 ? 1 : f < 0.5 ? 0.3 : f < 0.7 ? 1 : 1 - (f - 0.7) / 0.3;
+      g.globalCompositeOperation = "lighter"; g.lineJoin = "round"; g.lineCap = "round";
+      const drag = (v, br) => {
+        g.beginPath(); v.pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+        g.globalAlpha = a * 0.35; g.strokeStyle = "#fff176"; g.lineWidth = br * 4; g.stroke();
+        g.globalAlpha = a * 0.8; g.strokeStyle = "#ffee58"; g.lineWidth = br * 1.8; g.stroke();
+        g.globalAlpha = a; g.strokeStyle = "#fff"; g.lineWidth = br * 0.7; g.stroke();
+        v.grenar.forEach((x) => drag(x, br * 0.5));
+      };
+      drag(b.v, b.bredd);
+    }
+    g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+  }
+
+  // ----- byggstenar -----
+  glodboll(x, y, typ, r, liv, extra = {}) { const F = SFX_FARG[typ] || SFX_FARG.kraft; this.add({ x, y, r, liv, sprite: sfxGlod(F[1]), ...extra }); }
+  explosion(x, y, typ, stor = false) {
+    const F = SFX_FARG[typ] || SFX_FARG.kraft, n = stor ? 70 : 45;
+    this.add({ x, y, r: stor ? 320 : 240, rTill: stor ? 420 : 300, liv: 0.35, sprite: sfxGlod(F[2]), alfa: stor ? 0.55 : 0.4, tonaFran: 0 });  // scenen lyses upp
+    this.ring(x, y, F[1], stor ? 170 : 120, 520, stor ? 12 : 8);
+    this.ring(x, y, "#ffffff", stor ? 90 : 60, 300, 5);
+    this.add({ x, y, r: stor ? 80 : 55, rTill: stor ? 120 : 85, liv: 0.2, sprite: sfxGlod(F[0]), tonaFran: 0, alfa: 0.65 });
+    for (let i = 0; i < n; i++) {
+      const v = sfxR(0, Math.PI * 2), s = sfxR(120, stor ? 620 : 460);
+      this.add({ x, y, vx: Math.cos(v) * s, vy: Math.sin(v) * s, drag: 3.2, ay: typ === "eld" ? -80 : 160, r: sfxR(6, 16), rTill: 1, liv: sfxR(0.45, 0.9), sprite: sfxGlod(F[i % 3 === 0 ? 0 : i % 3 === 1 ? 1 : 2]) });
+    }
+    for (let i = 0; i < 24; i++) {
+      const v = sfxR(0, Math.PI * 2), s = sfxR(300, 800);
+      this.add({ x, y, vx: Math.cos(v) * s, vy: Math.sin(v) * s, drag: 2.5, ay: 500, r: sfxR(1.5, 3.5), liv: sfxR(0.3, 0.7), form: "gnista", farg: F[0] });
+    }
+    if (typ === "eld" || typ === "kraft") for (let i = 0; i < 10; i++)
+      this.add({ x: x + sfxR(-30, 30), y: y + sfxR(-20, 20), vx: sfxR(-40, 40), vy: sfxR(-90, -40), drag: 1, r: sfxR(16, 26), rTill: 60, liv: sfxR(0.9, 1.4), sprite: sfxMjuk("#424242aa"), add: false, alfa: 0.55, inTona: true, tonaFran: 0.3 });
+    if (typ === "is") for (let i = 0; i < 22; i++) {
+      const v = sfxR(0, Math.PI * 2), s = sfxR(150, 520);
+      this.add({ x, y, vx: Math.cos(v) * s, vy: Math.sin(v) * s - 120, ay: 900, drag: 0.8, r: sfxR(6, 14), liv: sfxR(0.6, 1.1), form: "skarva", rot: sfxR(0, 6), vr: sfxR(-14, 14), add: false });
+    }
+    if (typ === "natur") for (let i = 0; i < 26; i++) {
+      const v = sfxR(0, Math.PI * 2), s = sfxR(120, 420);
+      this.add({ x, y, vx: Math.cos(v) * s, vy: Math.sin(v) * s, ay: 120, drag: 2.2, r: sfxR(7, 12), liv: sfxR(0.8, 1.4), form: "lov", farg: ["#66bb6a", "#9ccc65", "#2e7d32", "#c5e1a5"][i % 4], rot: sfxR(0, 6), vr: sfxR(-8, 8), fas: sfxR(0, 6), add: false });
+    }
+    if (typ === "vatten") for (let i = 0; i < 34; i++) {
+      const v = sfxR(Math.PI * 1.05, Math.PI * 1.95), s = sfxR(200, 560);
+      this.add({ x, y, vx: Math.cos(v) * s, vy: Math.sin(v) * s, ay: 1300, r: sfxR(3, 7), liv: sfxR(0.6, 1), form: "droppe", add: false });
+    }
+    if (typ === "blixt") for (let i = 0; i < 5; i++) { const v = sfxR(0, Math.PI * 2), l = sfxR(50, 110); this.blixt(x, y, x + Math.cos(v) * l, y + Math.sin(v) * l, 160, 2.5); }
+  }
+  // Flyger längs en båge från a till b under d ms och lämnar ett spår. Returnerar inget; träffen sker efter d ms.
+  projektil(a, b, typ, d, o = {}) {
+    const F = SFX_FARG[typ] || SFX_FARG.kraft, bage = o.bage ?? -0.25, L = Math.hypot(b.x - a.x, b.y - a.y);
+    const nx = -(b.y - a.y) / (L || 1), ny = (b.x - a.x) / (L || 1);
+    const pos = (f) => { const e = sfxEase.in(f) * 0.6 + f * 0.4, s = Math.sin(e * Math.PI) * L * bage; return { x: a.x + (b.x - a.x) * e + nx * s, y: a.y + (b.y - a.y) * e + ny * s }; };
+    let forra = pos(0);
+    this.under(d, (f) => {
+      const p = pos(f), r = (o.r || 26) * (0.7 + f * 0.6);
+      // flera delsteg per bildruta så att spåret blir sammanhängande även när det går fort
+      const n = Math.max(1, Math.ceil(Math.hypot(p.x - forra.x, p.y - forra.y) / 6));
+      for (let i = 1; i <= n; i++) {
+        const x = forra.x + ((p.x - forra.x) * i) / n, y = forra.y + ((p.y - forra.y) * i) / n;
+        this.add({ x, y, vx: sfxR(-30, 30), vy: sfxR(-30, 30) + (typ === "eld" ? -60 : 0), r: r * sfxR(0.45, 0.8), rTill: 1, liv: sfxR(0.25, 0.45), sprite: sfxGlod(F[i % 2 ? 1 : 2]) });
+      }
+      if (typ === "eld" && Math.random() < 0.5) this.add({ x: p.x, y: p.y, vx: sfxR(-20, 20), vy: -40, r: 10, rTill: 30, liv: 0.8, sprite: sfxMjuk("#3e2723aa"), add: false, alfa: 0.4, inTona: true });
+      if (Math.random() < 0.6) this.add({ x: p.x, y: p.y, vx: sfxR(-160, 160), vy: sfxR(-160, 160), drag: 2, ay: 300, r: 2, liv: 0.4, form: "gnista", farg: F[0] });
+      this.add({ x: p.x, y: p.y, r: r * 1.6, liv: 0.001, sprite: sfxGlod(F[0]), tona: false });  // huvudet
+      if (o.emoji) this.add({ x: p.x, y: p.y, r: r * 0.9, liv: 0.001, sprite: sfxEmoji(o.emoji), add: false, tona: false, rot: f * 8 });
+      forra = p;
+    });
+  }
+
+  konfetti(n = 90, x = null, y = null) {  // regnar från toppen, eller sprutar från en punkt
+    const F = ["#ff5252", "#ffd740", "#69f0ae", "#40c4ff", "#e040fb", "#ffab40", "#ffffff"];
+    for (let i = 0; i < n; i++) {
+      const fran = x == null, v = sfxR(-Math.PI * 0.95, -Math.PI * 0.05), s = sfxR(250, 700);
+      this.add({ x: fran ? sfxR(0, this.W) : x, y: fran ? sfxR(-60, -10) : y, vx: fran ? sfxR(-40, 40) : Math.cos(v) * s, vy: fran ? sfxR(60, 220) : Math.sin(v) * s,
+        ay: fran ? 60 : 650, drag: fran ? 0.4 : 1.2, r: sfxR(5, 9), liv: sfxR(2.2, 3.4), form: "lov", farg: F[i % F.length], rot: sfxR(0, 6), vr: sfxR(-9, 9), fas: sfxR(0, 6), add: false, tonaFran: 0.8 });
+    }
+  }
+  glitter(x, y, farg = "#ffd740", n = 22) {  // liten gnistrande smäll (stjärnor, knappar)
+    this.add({ x, y, r: 34, rTill: 70, liv: 0.3, sprite: sfxGlod(farg), alfa: 0.8, tonaFran: 0 });
+    this.ring(x, y, farg, 60, 380, 5);
+    for (let i = 0; i < n; i++) { const v = sfxR(0, 6.3), s = sfxR(120, 380); this.add({ x, y, vx: Math.cos(v) * s, vy: Math.sin(v) * s, drag: 3, ay: 200, r: sfxR(1.5, 3), liv: sfxR(0.35, 0.7), form: "gnista", farg: "#fffde7" }); }
+  }
+  hjartan(x, y, n = 7) {
+    const t = ["❤️", "💕", "💖", "✨", "💗"];
+    for (let i = 0; i < n; i++) this.add({ x: x + sfxR(-30, 30), y: y + sfxR(-10, 10), vx: sfxR(-60, 60), vy: sfxR(-220, -120), ay: -20, drag: 0.8, r: sfxR(10, 18), liv: sfxR(1, 1.6), sprite: sfxEmoji(t[i % t.length]), add: false, inTona: true, tonaFran: 0.5, rot: sfxR(-0.3, 0.3) });
+  }
+  // Världsbossarnas egna superattacker (bara utseende). Returnerar ms tills träffen.
+  bossSuper(id, a0, m0, d = 750) {
+    const a = this.pt(a0), m = this.pt(m0);
+    if (id === "glosor") {  // bokstäver virvlar ut ur glosmonstret
+      const B = "ABCDEFGHIJKLMNOPRSTUVÅÄÖ";
+      for (let i = 0; i < 34; i++) {
+        const spr = sfxBokstav(B[i % B.length], ["#ffeb3b", "#69f0ae", "#40c4ff", "#ff80ab", "#ffffff"][i % 5]), fas = sfxR(0, 6.3), rad = sfxR(40, 110), fd = sfxR(0, 0.3);
+        this.under(d + 200, (f) => {
+          const lf = Math.max(0, Math.min(1, (f - fd) / (1 - fd))), e = sfxEase.inut(lf), w = Math.sin(e * 10 + fas) * rad * (1 - e);
+          this.add({ x: a.x + (m.x - a.x) * e + w, y: a.y + (m.y - a.y) * e + Math.cos(e * 10 + fas) * rad * 0.4 * (1 - e), r: 13, liv: 0.001, sprite: spr, add: false, tona: false, rot: e * 6 + fas });
+          if (Math.random() < 0.3) this.add({ x: a.x + (m.x - a.x) * e, y: a.y + (m.y - a.y) * e, r: 14, rTill: 2, liv: 0.4, sprite: sfxGlod("#9ccc65") });
+        });
+      }
+      return d;
+    }
+    if (id === "black") {  // en mörk bläckvåg, sedan bläckstänk över skärmen
+      this.under(d, (f) => {
+        const e = sfxEase.in(f), x = a.x + (m.x - a.x) * e, y = a.y + (m.y - a.y) * e;
+        for (let i = 0; i < 5; i++) this.add({ x: x + sfxR(-60, 60), y: y + sfxR(-30, 30), vx: sfxR(-50, 50), vy: sfxR(-60, 60), r: sfxR(18, 34), rTill: 50, liv: 0.6, sprite: sfxMjuk("#1a0033dd"), add: false, alfa: 0.85 });
+      });
+      this.under(1, () => { for (let i = 0; i < 7; i++) this.add({ x: sfxR(0, this.W), y: sfxR(0, this.H), r: sfxR(40, 80), rTill: sfxR(70, 110), liv: 1.4, sprite: sfxMjuk("#120024f0"), add: false, alfa: 0.9, tonaFran: 0.6 }); }, d);
+      return d;
+    }
+    if (id === "stenras") {  // stenar rasar ner, studsar och dammar
+      for (let i = 0; i < 9; i++) {
+        const x = m.x + sfxR(-90, 90);
+        this.under(1, () => this.add({ x, y: -40, vx: sfxR(-30, 30), vy: sfxR(200, 400), ay: 1800, r: sfxR(18, 30), liv: 1.6, sprite: sfxEmoji("🪨"), add: false, rot: sfxR(0, 6), vr: sfxR(-6, 6), golv: m.y + sfxR(10, 40), tonaFran: 0.8,
+          studs: (p) => { for (let j = 0; j < 6; j++) this.add({ x: p.x, y: p.y, vx: sfxR(-120, 120), vy: sfxR(-80, -20), drag: 2, r: sfxR(10, 18), rTill: 34, liv: 0.9, sprite: sfxMjuk("#8d6e63aa"), add: false, alfa: 0.6 }); } }), (i * d) / 10);
+      }
+      return d;
+    }
+    if (id === "somn") {  // sövande lila dimma och Zzz
+      this.under(d + 400, (f) => {
+        const e = Math.min(1, f * 1.3), x = a.x + (m.x - a.x) * e, y = a.y + (m.y - a.y) * e;
+        for (let i = 0; i < 3; i++) this.add({ x: x + sfxR(-50, 50), y: y + sfxR(-30, 30), vx: sfxR(-30, 30), vy: sfxR(-30, 10), r: sfxR(20, 36), rTill: 60, liv: 1.1, sprite: sfxMjuk("#9575cd99"), alfa: 0.45, inTona: true, add: false });
+        if (Math.random() < 0.2) this.add({ x: x + sfxR(-40, 40), y, vx: sfxR(-10, 10), vy: -60, r: 12, rTill: 20, liv: 1.2, sprite: sfxEmoji("💤"), add: false, inTona: true });
+      });
+      return d;
+    }
+    if (id === "laser") {  // röda ögon laddar, sedan en laserstråle som sveper
+      this.under(d * 0.6, (f) => { for (const dx of [-14, 14]) this.add({ x: a.x + dx, y: a.y - 10, r: 8 + f * 18, liv: 0.001, sprite: sfxGlod("#ff1744"), tona: false }); });
+      this.under(1, () => { this.stråle(a.x - 14, a.y - 10, m.x - 20, m.y, ["#ffffff", "#ff5252", "#d50000"], 600, 16); this.stråle(a.x + 14, a.y - 10, m.x + 20, m.y, ["#ffffff", "#ff5252", "#d50000"], 600, 16); }, d * 0.6);
+      this.under(600, () => { for (let i = 0; i < 3; i++) this.add({ x: m.x + sfxR(-30, 30), y: m.y + sfxR(-20, 20), vx: sfxR(-300, 300), vy: sfxR(-400, 0), ay: 900, r: 2.2, liv: 0.5, form: "gnista", farg: "#ffab91" }); }, d * 0.6);
+      return d * 0.6 + 120;
+    }
+    if (id === "eldsflod") {  // eldsprut ur gapet
+      this.under(d + 300, () => {
+        for (let i = 0; i < 7; i++) {
+          const v = Math.atan2(m.y - a.y, m.x - a.x) + sfxR(-0.22, 0.22), s = sfxR(500, 800);
+          this.add({ x: a.x, y: a.y + 10, vx: Math.cos(v) * s, vy: Math.sin(v) * s, drag: 0.8, r: sfxR(10, 20), rTill: 34, liv: sfxR(0.45, 0.7), sprite: (g) => sfxGlod(g < 0.3 ? "#fff59d" : g < 0.6 ? "#ff9100" : "#dd2c00") });
+        }
+      });
+      return d * 0.55;
+    }
+    if (id === "spoken") {  // spöken virvlar runt och kastar sig över målet
+      for (let i = 0; i < 7; i++) {
+        const fas = (i / 7) * 6.3, spr = sfxEmoji("👻");
+        this.under(d + 300, (f) => {
+          const e = sfxEase.in(Math.min(1, f * 1.15)), rad = 120 * (1 - e), v = fas + f * 9;
+          this.add({ x: m.x + Math.cos(v) * rad + (a.x - m.x) * (1 - e) * 0.6, y: m.y + Math.sin(v) * rad * 0.5 + (a.y - m.y) * (1 - e) * 0.6, r: 20, liv: 0.001, sprite: spr, add: false, tona: false, alfa: 0.55 + 0.4 * Math.sin(f * 30 + i) });
+        });
+      }
+      return d + 150;
+    }
+    if (id === "tid") {  // en tidsvirvel med klockor runt målet
+      this.under(d + 400, (f) => {
+        for (let i = 0; i < 4; i++) { const v = f * 14 + i * 1.57, rad = 110 * (1 - f * 0.7); this.add({ x: m.x + Math.cos(v) * rad, y: m.y + Math.sin(v) * rad * 0.5, r: sfxR(5, 9), rTill: 1, liv: 0.4, sprite: sfxGlod(i % 2 ? "#4fc3f7" : "#e1f5fe") }); }
+        if (Math.random() < 0.15) { const v = sfxR(0, 6.3); this.add({ x: m.x + Math.cos(v) * 90, y: m.y + Math.sin(v) * 45, vx: -Math.cos(v) * 90, vy: -Math.sin(v) * 45, r: 14, liv: 0.8, sprite: sfxEmoji("⏰"), add: false, rot: 0.01, vr: 6 }); }
+      });
+      return d;
+    }
+    return this.attack({ typ: "kraft" }, a0, m0, d);
+  }
+  // Spökbilder efter en figur som rusar fram (svg = husdjurets ritning). Följer elementet i ms millisekunder.
+  spoke(el, svg, ms, spegel = false) {
+    if (!el || !svg) return;
+    const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    let n = 0;
+    this.under(ms, () => {
+      if (n++ % 2) return;
+      const M = this.mitt(el);
+      this.add({ x: M.x, y: M.y, bw: M.w, bh: M.h, liv: 0.22, sprite: img, add: false, alfa: 0.4, tonaFran: 0, spegel });
+      for (let i = 0; i < 2; i++) this.add({ x: M.x + sfxR(-M.w / 2, M.w / 2), y: M.y + sfxR(-M.h / 2, M.h / 2), vx: sfxR(-40, 40), vy: sfxR(-40, 40), r: 1.6, liv: 0.25, form: "gnista", farg: "#ffffffaa" });
+    });
+  }
+  // Egen animation per attack, från a till m (procent). d = restid i ms. Returnerar ms tills träffen.
+  attack(at, a0, m0, d = 480) {
+    const a = this.pt(a0), m = this.pt(m0), typ = at?.typ || "kraft";
+    const KANDA = ["a_blad", "a_blomma", "a_blixt", "a_aska", "a_vag", "a_strale", "a_regnbage", "a_super", "a_istapp", "a_lava", "a_meteor", "a_is", "a_bok"];
+    let id = at?.id || "";
+    if (!KANDA.includes(id)) id = { natur: "a_blad", vatten: "a_vag", is: "a_is", blixt: "a_blixt" }[typ] || id;
+    const F = SFX_FARG[typ] || SFX_FARG.kraft;
+    if (id === "a_blad" || id === "a_blomma") {  // virvelvind: löv i spiral längs vägen, sedan en virvel runt målet
+      const farg = id === "a_blad" ? ["#66bb6a", "#9ccc65", "#2e7d32", "#aed581"] : ["#f8bbd0", "#f48fb1", "#fff59d", "#ffffff"];
+      const blad = Array.from({ length: 46 }, (_, i) => ({ fas: sfxR(0, 6.3), rad: sfxR(18, 60), forsk: sfxR(0, 0.35), r: sfxR(6, 11), farg: farg[i % 4], vr: sfxR(-10, 10) }));
+      const L = Math.hypot(m.x - a.x, m.y - a.y), nx = -(m.y - a.y) / (L || 1), ny = (m.x - a.x) / (L || 1);
+      const tot = d + 700;
+      this.under(tot, (f) => {
+        const t = f * tot;
+        for (const b of blad) {
+          const lf = Math.max(0, Math.min(1, (t / d - b.forsk) / (1 - b.forsk)));
+          let x, y;
+          if (lf < 1) { const e = sfxEase.inut(lf), w = Math.sin(e * 14 + b.fas) * b.rad * (1 - e * 0.5); x = a.x + (m.x - a.x) * e + nx * w; y = a.y + (m.y - a.y) * e + ny * w; }
+          else { const v = b.fas + (t - d) / 90, rr = b.rad * 1.2 * (1 - Math.min(1, (t - d) / 700) * 0.6); x = m.x + Math.cos(v) * rr; y = m.y + Math.sin(v) * rr * 0.45 - (t - d) / 25; }
+          this.add({ x, y, r: b.r, liv: 0.001, form: "lov", farg: b.farg, rot: t / 1000 * b.vr, fas: b.fas, add: false, tona: false, alfa: f > 0.92 ? (1 - f) / 0.08 : 1 });
+        }
+        if (Math.random() < 0.7) this.add({ x: a.x + (m.x - a.x) * Math.min(1, t / d), y: a.y + (m.y - a.y) * Math.min(1, t / d), vx: sfxR(-80, 80), vy: sfxR(-80, 80), r: 24, rTill: 50, liv: 0.5, sprite: sfxMjuk(F[1] + "55"), alfa: 0.6 });
+      });
+      return d;
+    }
+    if (id === "a_blixt" || id === "a_aska") {
+      if (id === "a_aska") {  // åskmoln samlas ovanför målet
+        this.under(d + 500, (f) => { if (Math.random() < 0.8) this.add({ x: m.x + sfxR(-80, 80), y: m.y - 150 + sfxR(-20, 20), vx: sfxR(-30, 30), r: sfxR(24, 40), rTill: 55, liv: 0.9, sprite: sfxMjuk("#37474fcc"), add: false, alfa: 0.75, inTona: true }); });
+      }
+      const n = id === "a_aska" ? 3 : 1;
+      // laddning: gnistor dras ihop vid anfallaren
+      this.under(d * 0.6, () => { const v = sfxR(0, 6.3); this.add({ x: a.x + Math.cos(v) * 70, y: a.y + Math.sin(v) * 70, vx: -Math.cos(v) * 220, vy: -Math.sin(v) * 220, r: 2.5, liv: 0.3, form: "gnista", farg: "#fff59d" }); });
+      for (let i = 0; i < n; i++) {
+        this.under(1, () => {
+          const x = m.x + (n > 1 ? (i - 1) * 40 : 0);
+          this.blixt(x + sfxR(-40, 40), id === "a_aska" ? m.y - 150 : -20, x, m.y, 260, 6);
+          this.blixt(x + sfxR(-60, 60), id === "a_aska" ? m.y - 150 : -20, x, m.y, 200, 3);
+        }, d - 60 + i * 150);
+      }
+      return d;
+    }
+    if (id === "a_strale" || id === "a_regnbage" || id === "a_super") {
+      const farger = id === "a_regnbage" ? ["#f44336", "#ff9800", "#ffeb3b", "#4caf50", "#2196f3", "#9c27b0"] : id === "a_super" ? ["#ffffff", "#ea80fc", "#7c4dff"] : ["#e1f5fe", "#4fc3f7", "#0277bd"];
+      const ladd = id === "a_super" ? d * 0.6 : d * 0.25;
+      this.under(ladd, (f) => {  // laddar upp en boll
+        this.add({ x: a.x, y: a.y, r: 20 + f * 40, liv: 0.001, sprite: sfxGlod(F[1]), tona: false });
+        const v = sfxR(0, 6.3); this.add({ x: a.x + Math.cos(v) * 80, y: a.y + Math.sin(v) * 80, vx: -Math.cos(v) * 260, vy: -Math.sin(v) * 260, r: 6, liv: 0.3, sprite: sfxGlod(F[0]) });
+      });
+      this.under(1, () => this.stråle(a.x, a.y, m.x, m.y, farger, 750, id === "a_super" ? 46 : 30), ladd);
+      this.under(700, () => {  // partiklar längs strålen
+        const f = Math.random(); this.add({ x: a.x + (m.x - a.x) * f, y: a.y + (m.y - a.y) * f, vx: sfxR(-60, 60), vy: sfxR(-60, 60), r: sfxR(4, 9), rTill: 1, liv: 0.35, sprite: sfxGlod(farger[Math.floor(Math.random() * farger.length)]) });
+        if (id === "a_strale") this.add({ x: m.x, y: m.y, vx: sfxR(-300, 300), vy: sfxR(-500, -150), ay: 1300, r: sfxR(3, 6), liv: 0.6, form: "droppe", add: false });
+      }, ladd + 150);
+      return ladd + 180;
+    }
+    if (id === "a_vag") {  // en våg byggs upp och sveper över målet
+      this.under(d + 150, (f) => {
+        const e = sfxEase.in(f), x = a.x + (m.x - a.x) * e, y = a.y + (m.y - a.y) * e, h = 40 + e * 70;
+        for (let i = 0; i < 6; i++) {
+          const s = sfxR(-1, 1);
+          this.add({ x: x + s * 50, y: y + Math.abs(s) * 30 - h * (1 - Math.abs(s)), vx: (m.x - a.x) * 0.4, vy: sfxR(-120, 0), ay: 700, r: sfxR(10, 20), rTill: 4, liv: 0.45, sprite: sfxGlod(i % 3 ? "#29b6f6" : "#e1f5fe") });
+        }
+        if (Math.random() < 0.8) this.add({ x: x + sfxR(-40, 40), y: y - h, vx: sfxR(-100, 100), vy: sfxR(-200, -60), ay: 1100, r: sfxR(3, 6), liv: 0.7, form: "droppe", add: false });
+      });
+      return d + 100;
+    }
+    if (id === "a_istapp" || id === "a_lava" || id === "a_meteor") {  // faller ovanifrån
+      const n = id === "a_lava" ? 6 : 5, t2 = id === "a_meteor" ? "eld" : typ;
+      for (let i = 0; i < n; i++) {
+        const mx = m.x + sfxR(-50, 50), my = m.y + sfxR(-25, 25), start = { x: mx - (id === "a_istapp" ? 0 : 220), y: -60 };
+        this.under(1, () => {
+          this.projektil(start, { x: mx, y: my }, t2, d * 0.7, { bage: 0, r: id === "a_meteor" ? 30 : 18, emoji: id === "a_istapp" ? "🧊" : id === "a_meteor" ? "☄️" : null });
+          this.under(1, () => this.explosion(mx, my, t2, false), d * 0.7);
+        }, (i * d) / (n + 1));
+      }
+      return d;
+    }
+    if (id === "a_is") {  // snöstorm
+      this.under(d + 200, (f) => {
+        for (let i = 0; i < 5; i++) {
+          const v = Math.atan2(m.y - a.y, m.x - a.x) + sfxR(-0.35, 0.35), s = sfxR(500, 900);
+          this.add({ x: a.x + sfxR(-20, 20), y: a.y + sfxR(-20, 20), vx: Math.cos(v) * s, vy: Math.sin(v) * s, r: sfxR(3, 7), liv: 0.6, sprite: sfxGlod(i % 2 ? "#e1f5fe" : "#81d4fa") });
+        }
+        if (Math.random() < 0.5) this.add({ x: a.x, y: a.y + sfxR(-40, 40), vx: (m.x - a.x) * 2.2, vy: (m.y - a.y) * 2.2, r: 1.5, liv: 0.4, form: "gnista", farg: "#ffffff" });
+      });
+      return d;
+    }
+    if (id === "a_bok") {  // böcker flaxar fram som fåglar
+      const bok = ["📚", "📖", "📕", "📗", "📘"];
+      for (let i = 0; i < 8; i++) {
+        const sv = sfxR(-90, 90), L = Math.hypot(m.x - a.x, m.y - a.y), nx = -(m.y - a.y) / (L || 1), ny = (m.x - a.x) / (L || 1), spr = sfxEmoji(bok[i % 5]);
+        this.under(d, (f) => {
+          const e = sfxEase.inut(f), w = Math.sin(e * Math.PI) * sv;
+          this.add({ x: a.x + (m.x - a.x) * e + nx * w, y: a.y + (m.y - a.y) * e + ny * w, r: 18, liv: 0.001, sprite: spr, add: false, tona: false, rot: 0.0001, sy: () => 0.45 + 0.55 * Math.abs(Math.sin(f * 30 + i)) });
+        }, i * 45);
+      }
+      return d + 300;
+    }
+    // eld, kraft och allt annat: en glödande boll med spår
+    this.projektil(a, m, typ, d, { r: typ === "eld" ? 28 : 24, emoji: typ === "eld" ? null : at?.ikon });
+    return d;
+  }
+
+  // Tillstånd på den som träffas: host = positionerad behållare, kropp = figuren. Canvas för partiklar, DOM för isblock och rankor.
+  status(host, kropp, typ, ms = 1500) {
+    if (!host || !kropp) return;
+    const M = this.mitt(kropp), x0 = M.x - M.w / 2, y0 = M.y - M.h / 2;
+    const lag = document.createElement("div");
+    lag.className = "sfx-status";
+    Object.assign(lag.style, { left: `${kropp.offsetLeft}px`, top: `${kropp.offsetTop}px`, width: `${kropp.offsetWidth}px`, height: `${kropp.offsetHeight}px` });
+    host.appendChild(lag);
+    const sl = (k) => kropp.classList.add(k), av = (k) => kropp.classList.remove(k);
+    setTimeout(() => lag.remove(), ms + 900);
+    if (typ === "is") {  // fryser fast i ett isblock, frostdimma, sedan splittras det
+      sl("sfx-fryst");
+      const b = document.createElement("div"); b.className = "sfx-isblock"; lag.appendChild(b);
+      b.animate([{ transform: "scale(.3)", opacity: 0 }, { transform: "scale(1.08)", opacity: 1, offset: 0.5 }, { transform: "scale(1)", opacity: 1 }], { duration: 260, fill: "forwards", easing: "ease-out" });
+      this.under(ms - 300, () => {
+        if (Math.random() < 0.5) this.add({ x: x0 + sfxR(0, M.w), y: y0 + M.h * sfxR(0.6, 1), vx: sfxR(-20, 20), vy: sfxR(-25, -5), r: sfxR(14, 24), rTill: 34, liv: 1, sprite: sfxMjuk("#e1f5fe66"), inTona: true });
+        if (Math.random() < 0.25) this.add({ x: x0 + sfxR(0, M.w), y: y0 + sfxR(0, M.h), r: sfxR(4, 8), liv: 0.35, sprite: sfxGlod("#ffffff") });
+      });
+      setTimeout(() => { b.remove(); av("sfx-fryst"); for (let i = 0; i < 2; i++) this.explosion(x0 + sfxR(0.3, 0.7) * M.w, y0 + sfxR(0.3, 0.7) * M.h, "is", false); }, ms - 300);
+    } else if (typ === "eld") {  // brinner med riktiga lågor, sedan sotig med rök
+      sl("sfx-brand");
+      this.under(ms, (f) => {
+        for (let i = 0; i < 4; i++) {
+          const x = x0 + M.w * sfxR(0.1, 0.9), y = y0 + M.h * sfxR(0.35, 1);
+          this.add({ x, y, vx: sfxR(-15, 15), vy: sfxR(-140, -70), r: sfxR(10, 18) * (1 - f * 0.4), rTill: 2, liv: sfxR(0.4, 0.75), sprite: (g) => sfxGlod(g < 0.3 ? "#ffd54f" : g < 0.6 ? "#ff9100" : "#dd2c00") });
+        }
+        if (Math.random() < 0.3) this.add({ x: x0 + M.w * sfxR(0.1, 0.9), y: y0 + M.h * 0.6, vx: sfxR(-60, 60), vy: sfxR(-260, -120), ay: 80, r: 1.8, liv: 0.8, form: "gnista", farg: "#ffcc80" });
+      });
+      setTimeout(() => {
+        av("sfx-brand"); sl("sfx-sot");
+        for (let i = 0; i < 14; i++) this.add({ x: x0 + M.w * sfxR(0.1, 0.9), y: y0 + M.h * sfxR(0.3, 0.8), vx: sfxR(-25, 25), vy: sfxR(-80, -40), r: sfxR(12, 20), rTill: 46, liv: sfxR(1, 1.6), sprite: sfxMjuk("#455a64bb"), add: false, alfa: 0.6, inTona: true, tonaFran: 0.3 });
+        setTimeout(() => av("sfx-sot"), 700);
+      }, ms);
+    } else if (typ === "blixt") {  // elchock: små blixtar runt figuren, gnistor, flimmer
+      kropp.animate(Array.from({ length: 12 }, (_, i) => ({ filter: i % 2 ? "brightness(2.2) contrast(1.4)" : "brightness(1)", transform: `translate(${sfxR(-3, 3)}px,${sfxR(-2, 2)}px)` })), { duration: 720 });
+      this.under(ms * 0.7, () => {
+        if (Math.random() < 0.35) { const v = sfxR(0, 6.3), r = M.w * 0.5; this.blixt(M.x + Math.cos(v) * r * 0.3, M.y + Math.sin(v) * r * 0.3, M.x + Math.cos(v) * r, M.y + Math.sin(v) * r, 110, 2); }
+        if (Math.random() < 0.5) this.add({ x: M.x + sfxR(-M.w / 2, M.w / 2), y: M.y + sfxR(-M.h / 2, M.h / 2), vx: sfxR(-200, 200), vy: sfxR(-200, 50), ay: 600, r: 1.8, liv: 0.35, form: "gnista", farg: "#fff59d" });
+      });
+    } else if (typ === "vatten") {  // genomblöt: droppar rinner av och studsar mot marken
+      sl("sfx-blot");
+      const golv = y0 + M.h * 1.02;
+      this.under(ms, () => {
+        if (Math.random() < 0.6) this.add({ x: x0 + M.w * sfxR(0.15, 0.85), y: y0 + M.h * sfxR(0.2, 0.7), vy: sfxR(0, 40), ay: 900, r: sfxR(3, 5), liv: 1.2, form: "droppe", add: false, golv, tonaFran: 0.7 });
+      });
+      kropp.animate([{ transform: "translateX(-3px)" }, { transform: "translateX(3px)" }], { duration: 180, iterations: Math.max(1, Math.floor(ms / 180)), direction: "alternate", composite: "add" });
+      setTimeout(() => av("sfx-blot"), ms);
+    } else if (typ === "natur") {  // rankor lindar sig runt, löv
+      sl("sfx-insnard");
+      const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      s.setAttribute("class", "sfx-svg"); s.setAttribute("viewBox", "0 0 100 100"); s.setAttribute("preserveAspectRatio", "none");
+      s.innerHTML = [0, 1, 2].map((i) => {
+        const y = 25 + i * 25, d = `M -8 ${y + 10} C 20 ${y - 30}, 40 ${y + 40}, 60 ${y - 5} S 100 ${y + 25}, 108 ${y - 10}`;
+        return `<path class="sfx-ranka" d="${d}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><path class="sfx-ranka lj" d="${d}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>`;
+      }).join("");
+      lag.appendChild(s);
+      s.querySelectorAll("path").forEach((p, i) => p.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 420, delay: Math.floor(i / 2) * 110, fill: "forwards", easing: "ease-out" }));
+      this.under(ms, () => { if (Math.random() < 0.3) this.add({ x: x0 + M.w * sfxR(0, 1), y: y0 + M.h * sfxR(0.1, 0.9), vx: sfxR(-30, 30), vy: sfxR(10, 40), r: sfxR(5, 8), liv: 1, form: "lov", farg: ["#66bb6a", "#9ccc65"][Math.floor(Math.random() * 2)], rot: sfxR(0, 6), vr: sfxR(-4, 4), fas: sfxR(0, 6), add: false, inTona: true }); });
+      setTimeout(() => { s.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }); av("sfx-insnard"); }, ms);
+    } else if (typ === "somn") {  // somnar: lutar sig, Zzz stiger, vaknar med ett ryck
+      kropp.animate([{ transform: "rotate(0)", filter: "brightness(1)" }, { transform: "rotate(16deg) translateY(4%)", filter: "brightness(.7) saturate(.6)", offset: 0.2 },
+        { transform: "rotate(14deg) translateY(4%)", filter: "brightness(.7) saturate(.6)", offset: 0.85 }, { transform: "rotate(0) translateY(-8%)", filter: "brightness(1.2)", offset: 0.93 }, { transform: "none", filter: "none" }], { duration: ms + 300, composite: "replace" });
+      this.under(ms * 0.85, () => { if (Math.random() < 0.08) this.add({ x: M.x + M.w * 0.25, y: y0 + M.h * 0.2, vx: sfxR(10, 40), vy: -50, r: 10, rTill: 22, liv: 1.3, sprite: sfxEmoji("💤"), add: false, inTona: true }); });
+      setTimeout(() => this.add({ x: M.x, y: y0, vy: -40, r: 22, liv: 0.7, sprite: sfxEmoji("❗"), add: false, tonaFran: 0.6 }), ms * 0.88);
+    } else {  // kraft: yr, stjärnor snurrar runt huvudet
+      const st = sfxEmoji("⭐"), sn = sfxEmoji("💫");
+      this.under(ms, (f) => {
+        for (let i = 0; i < 3; i++) {
+          const v = f * Math.PI * 6 + (i * Math.PI * 2) / 3, z = Math.sin(v);
+          this.add({ x: M.x + Math.cos(v) * M.w * 0.32, y: y0 + M.h * 0.08 + z * 10, r: 11 + z * 3, liv: 0.001, sprite: i === 1 ? sn : st, add: false, tona: false, alfa: f > 0.85 ? (1 - f) / 0.15 : 1 });
+        }
+      });
+      kropp.animate([{ transform: "rotate(0)" }, { transform: "rotate(-6deg)" }, { transform: "rotate(6deg)" }, { transform: "rotate(0)" }], { duration: 600, iterations: 2, composite: "add", easing: "ease-in-out" });
+    }
+  }
+}
+
+// Varje art anfaller på sitt sätt. Slutar alltid på (dx, dy) med scale(1.15) så att återgången blir mjuk.
+const SFX_ARTER = {
+  hopp: ["🐶", "🐱", "🦊", "🐰", "🐸", "🐯", "🦁", "🐭", "🐹", "🐕", "🦝", "🐵", "🐣", "🦄", "🐮"],
+  flyg: ["🐉", "🐲", "🦉", "🚀", "👻", "☁️", "👽", "❤️"],
+  rull: ["🐢", "🍩", "🪨", "🧦", "🥔", "🍉", "🍕", "🍌", "🍓", "🍞", "🦷", "🥑", "🍫", "🎃"],
+  slingra: ["🐙", "🐍", "🍦", "🍭", "🌭", "🕯️", "🌵", "🍄"],
+  tung: ["🐼", "🐻", "🐨", "🐷", "🦖", "🤖", "⛄", "🐧"],
+};
+function sfxArtSatt(art) { return Object.keys(SFX_ARTER).find((k) => SFX_ARTER[k].includes(art)) || "hopp"; }
+function sfxArtAnfall(art, dx, dy, bas = "translate(-50%,-50%)") {
+  const till = (fx, fy, extra = "") => `${bas} translate(${(dx * fx).toFixed(2)}vw,${(dy * fy).toFixed(2)}vh) ${extra}`;
+  const satt = sfxArtSatt(art);
+  const kf = {
+    hopp: [{ transform: till(0, 0) }, { transform: till(-0.1, -0.1, "scale(1.15,.8)"), offset: 0.3, easing: "ease-out" }, { transform: `${till(0.55, 0.55)} translateY(-11vh) rotate(-12deg) scale(.95,1.12)`, offset: 0.65, easing: "ease-in" }, { transform: till(1, 1, "scale(1.15)") }],
+    flyg: [{ transform: till(0, 0) }, { transform: `${till(-0.15, -0.15)} translateY(-13vh) rotate(-20deg)`, offset: 0.4, easing: "ease-in-out" }, { transform: `${till(0.3, 0.3)} translateY(-17vh) rotate(-35deg) scale(1.1)`, offset: 0.6, easing: "ease-in" }, { transform: till(1, 1, "scale(1.15)") }],
+    rull: [{ transform: till(0, 0) }, { transform: till(-0.15, -0.15, "rotate(-70deg) scale(.95)"), offset: 0.3, easing: "ease-in" }, { transform: till(1, 1, "rotate(720deg) scale(1.15)") }],
+    slingra: [{ transform: till(0, 0) }, { transform: till(0, 0, "scale(1.25,.7)"), offset: 0.25, easing: "ease-out" }, { transform: till(0.7, 0.7, "scale(.75,1.4) rotate(-14deg)"), offset: 0.55 }, { transform: till(0.9, 0.9, "scale(1.3,.8) rotate(10deg) skewX(-12deg)"), offset: 0.75 }, { transform: till(1, 1, "scale(1.15)") }],
+    tung: [{ transform: till(0, 0) }, { transform: `${till(0.2, 0.2)} translateY(-12vh) scale(1.05)`, offset: 0.55, easing: "ease-out" }, { transform: till(1, 1, "scale(1.3,.75)"), offset: 0.85, easing: "ease-in" }, { transform: till(1, 1, "scale(1.15)") }],
+  }[satt];
+  return { kf, satt };
+}
+// Små rörelser som läggs ovanpå (composite add) i kartstriden, där figuren redan har en egen rörelse.
+function sfxArtKrydda(art) {
+  return {
+    hopp: [{ transform: "translateY(0)" }, { transform: "translateY(-9vh) rotate(-10deg)", offset: 0.45, easing: "ease-in" }, { transform: "translateY(0) scale(1.1,.9)", offset: 0.8 }, { transform: "none" }],
+    flyg: [{ transform: "none" }, { transform: "translateY(-12vh) rotate(-25deg)", offset: 0.5, easing: "ease-in" }, { transform: "translateY(2vh) rotate(15deg)", offset: 0.85 }, { transform: "none" }],
+    rull: [{ transform: "rotate(0)" }, { transform: "rotate(-360deg)" }],
+    slingra: [{ transform: "none" }, { transform: "scale(1.25,.7)", offset: 0.3 }, { transform: "scale(.8,1.35) rotate(12deg)", offset: 0.6 }, { transform: "scale(1.1,.9) rotate(-8deg)", offset: 0.85 }, { transform: "none" }],
+    tung: [{ transform: "none" }, { transform: "translateY(-10vh)", offset: 0.5, easing: "ease-out" }, { transform: "translateY(0) scale(1.25,.75)", offset: 0.8, easing: "ease-in" }, { transform: "none" }],
+  }[sfxArtSatt(art)];
+}
+
 function ritaDjur(art, humor, steg, x = {}) {
   const u = DJUR_UTSEENDE[art] || DJUR_UTSEENDE["🐶"];
   const K = u.kropp, M = u.mage, linje = "#3e2723";
@@ -813,6 +1459,15 @@ function ritaDjur(art, humor, steg, x = {}) {
       f += `<circle cx="${cx - ox}" cy="${oy}" r="7" fill="${linje}"/><circle cx="${cx + ox}" cy="${oy}" r="7" fill="${linje}"/>`;
       f += `<circle cx="${cx - ox + 2.5}" cy="${oy - 2.5}" r="2.5" fill="#fff"/><circle cx="${cx + ox + 2.5}" cy="${oy - 2.5}" r="2.5" fill="#fff"/>`;
       f += `<path d="M${cx - 9} ${mY - 2} q9 9 18 0" stroke="${linje}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    } else if (humor === "arg") {  // bestämd, i striden
+      f += `<circle cx="${cx - ox}" cy="${oy + 2}" r="7" fill="${linje}"/><circle cx="${cx + ox}" cy="${oy + 2}" r="7" fill="${linje}"/>`;
+      f += `<circle cx="${cx - ox + 2.5}" cy="${oy}" r="2.5" fill="#fff"/><circle cx="${cx + ox + 2.5}" cy="${oy}" r="2.5" fill="#fff"/>`;
+      f += `<path d="M${cx - ox - 11} ${oy - 14} l16 7 M${cx + ox + 11} ${oy - 14} l-16 7" stroke="${linje}" stroke-width="4.5" stroke-linecap="round"/>`;
+      f += `<path d="M${cx - 11} ${mY} h22 v5 q-11 5 -22 0 z" fill="#fff" stroke="${linje}" stroke-width="3" stroke-linejoin="round"/>`;
+    } else if (humor === "aj") {  // träffad: hopknipna ögon och öppen mun
+      f += `<path d="M${cx - ox - 8} ${oy - 6} l13 6 l-13 6 M${cx + ox + 8} ${oy - 6} l-13 6 l13 6" stroke="${linje}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+      f += `<ellipse cx="${cx}" cy="${mY + 3}" rx="9" ry="11" fill="#5d1f1f"/><ellipse cx="${cx}" cy="${mY + 8}" rx="5" ry="4" fill="#ef5350"/>`;
+      f += `<path d="M${cx + r * 0.55} ${oy - 18} q4 8 0 12 q-4 -4 0 -12" fill="#81d4fa"/>`;
     } else if (humor === "hungrig") {
       f += `<circle cx="${cx - ox}" cy="${oy + 1}" r="8" fill="${linje}"/><circle cx="${cx + ox}" cy="${oy + 1}" r="8" fill="${linje}"/>`;
       f += `<circle cx="${cx - ox + 3}" cy="${oy - 2}" r="3" fill="#fff"/><circle cx="${cx + ox + 3}" cy="${oy - 2}" r="3" fill="#fff"/>`;
@@ -1341,10 +1996,24 @@ const VARLD_BERATTELSE = {
   tid: ["Vid Tidshavet går klockorna åt alla håll. Den som skjuter upp sina läxor fastnar i tidsvirvlarna.", "Tidshajen äter upp all din tid. Gör läxan i tid så går den hungrig!"],
 };
 
+// Världsbossarnas superattacker (utseende och namn i bossfilmen).
+const BOSS_SUPER = {
+  skog: { super: "glosor", ikon: "📚", namn: "Glosvirvel", typ: "natur" }, hav: { super: "black", ikon: "🌊", namn: "Bläckvåg", typ: "vatten" },
+  berg: { super: "stenras", ikon: "🪨", namn: "Stenras", typ: "kraft" }, trask: { super: "somn", ikon: "💤", namn: "Sövande dimma", typ: "somn" },
+  fabrik: { super: "laser", ikon: "🔴", namn: "Laserögon", typ: "blixt" }, vulkan: { super: "eldsflod", ikon: "🔥", namn: "Eldsflod", typ: "eld" },
+  slott: { super: "spoken", ikon: "👻", namn: "Spökstorm", typ: "kraft" }, tid: { super: "tid", ikon: "⏳", namn: "Tidsvirvel", typ: "vatten" },
+};
+
 class SkolanPanel extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
+    // Husdjuret lever: klappa det så blir det glatt.
+    this.shadowRoot.addEventListener("pointerdown", (e) => {
+      const sc = e.composedPath?.().find((x) => x.classList?.contains?.("djur-scen"));
+      if (sc) this._klappa(sc);
+    });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) { this._vyByte(null); this._intrFlush(); } });
     this._s = null; // svar från servern
     this._view = { name: "hem" };
     this._msg = null;
@@ -1477,6 +2146,7 @@ class SkolanPanel extends HTMLElement {
       this._s = body;
       this._widgetBild();
       this._evoKoll();
+      this._djurJubelKoll();
       if (this._lankBok) {
         const a = (body.data.amnen || []).find((x) => (x.bocker || []).some((b) => b.id === this._lankBok));
         if (a) this._view = { name: "bok", amne: a.id, bok: this._lankBok };
@@ -1826,6 +2496,258 @@ class SkolanPanel extends HTMLElement {
 
   // ---------- rendering ----------
 
+  // ---------- Intresse: vad barnen gör, tittar klart på och hoppar över (skickas i buntar, bara barnets egna) ----------
+  _intr(k, ms = 0) {
+    if (!this._s?.barn) return;
+    (this._intrBuf ||= []).push({ k, ms: Math.round(ms || 0) });
+    clearTimeout(this._intrT);
+    this._intrT = setTimeout(() => this._intrFlush(), 4000);
+  }
+  _intrFlush() {
+    const h = this._intrBuf;
+    if (!h?.length || !this._s?.barn) return;
+    this._intrBuf = [];
+    this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, op: "intresse", h: h.slice(0, 40) }) }).catch(() => {});
+  }
+  _vyByte(namn) {  // hur länge barnet är på varje sida
+    const nu = performance.now();
+    if (this._vyNu && this._vyNu.namn !== namn) {
+      const ms = nu - this._vyNu.t;
+      if (ms > 1500) this._intr(`vy:${this._vyNu.namn}`, ms);
+    }
+    if (!this._vyNu || this._vyNu.namn !== namn) this._vyNu = namn ? { namn, t: nu } : null;
+  }
+  _sfx(slag, nar = 0) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ac = (this._ac ||= new AC()); ac.resume?.();
+      const ut = ac.createGain(); ut.gain.value = 0.12; ut.connect(ac.destination);
+      sfxLjud(ac, ut, slag, nar);
+    } catch (_) { /* inget ljud */ }
+  }
+  _fxLager() {  // tillfälligt partikellager över hela skärmen
+    const ov = document.createElement("div");
+    ov.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:99998";
+    document.body.appendChild(ov);
+    return { ov, motor: new SfxMotor(ov) };
+  }
+  _klappa(sc) {
+    const nu = performance.now();
+    if (nu - (this._klappT || 0) < 350) return;
+    this._klappT = nu;
+    const svg = sc.querySelector("svg"), r = sc.getBoundingClientRect();
+    svg?.animate([{ transform: "none" }, { transform: "scale(1.12,.85)", offset: 0.2 }, { transform: "translateY(-14%) scale(.95,1.08)", offset: 0.5 }, { transform: "scale(1.05,.95)", offset: 0.8 }, { transform: "none" }], { duration: 550, easing: "ease-out" });
+    const { ov, motor } = this._fxLager();
+    motor.hjartan(r.left + r.width / 2, r.top + r.height * 0.35);
+    setTimeout(() => ov.remove(), 2000);
+    this._sfx("boing");
+    this._intr("djur:klapp");
+  }
+  // Husdjuret jublar när barnet har tjänat stjärnor sedan sist.
+  _djurJubelKoll() {
+    const s = this._s, p = s?.meriter?.intjanat;
+    if (!s?.barn || p == null) return;
+    const nyckel = `skolan_jubel_${s.barn}`, forra = Number(localStorage.getItem(nyckel) || 0);
+    localStorage.setItem(nyckel, String(p));
+    if (!forra || p <= forra) return;
+    setTimeout(() => {
+      const sc = this.shadowRoot.querySelector(".djur-scen");
+      if (!sc) return;
+      const r = sc.getBoundingClientRect(), svg = sc.querySelector("svg");
+      if (!r.width) return;
+      svg?.animate([0, 1, 2, 3].flatMap(() => [{ transform: "none" }, { transform: "translateY(-16%) rotate(-6deg)", offset: undefined }]).concat([{ transform: "none" }]), { duration: 1400, easing: "ease-in-out" });
+      const { ov, motor } = this._fxLager();
+      motor.konfetti(40, r.left + r.width / 2, r.top + r.height * 0.4);
+      const t = document.createElement("div");
+      t.textContent = `+${p - forra} ⭐`;
+      t.style.cssText = `position:absolute;left:${r.left + r.width / 2}px;top:${r.top}px;transform:translate(-50%,-50%);font:900 30px system-ui;color:#ffd54f;-webkit-text-stroke:2px #5d4037;paint-order:stroke fill`;
+      ov.appendChild(t);
+      t.animate([{ transform: "translate(-50%,-20%) scale(.4)", opacity: 0 }, { transform: "translate(-50%,-80%) scale(1.2)", opacity: 1, offset: 0.25 }, { transform: "translate(-50%,-160%) scale(1)", opacity: 0 }], { duration: 1800, fill: "forwards" });
+      setTimeout(() => ov.remove(), 3200);
+      this._sfx("ding3");
+    }, 700);
+  }
+
+  // ---------- Kraftmätaren: barnet stoppar pilen i det gula när attacken laddas (perfekt = +50 %, bra = +20 %) ----------
+  _kraftMatare(at, djur) {
+    return new Promise((klar) => {
+      const lugn = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const el = document.createElement("div");
+      el.id = "skolan-kraft";
+      const zon = 0.5 + Math.random() * 0.35, PERF = 0.04, BRA = 0.13, PERIOD = lugn ? 2200 : 1400;
+      el.innerHTML = `<style>
+        #skolan-kraft{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(20,10,60,.55),rgba(0,0,0,.85));font-family:system-ui;color:#fff;user-select:none;touch-action:none;animation:kmIn .2s ease-out}
+        #skolan-kraft .km-ruta{width:min(92vw,420px);text-align:center;position:relative;z-index:2}
+        #skolan-kraft .km-djur{width:120px;height:120px;margin:0 auto -6px;animation:kmSkak .12s linear infinite alternate}
+        #skolan-kraft .km-djur svg{width:100%;height:100%;filter:drop-shadow(0 0 12px var(--g))}
+        #skolan-kraft .km-titel{font:900 26px system-ui;text-shadow:0 3px 0 #000;margin:4px 0 12px}
+        #skolan-kraft .km-bar{position:relative;height:38px;border-radius:19px;background:linear-gradient(90deg,#b71c1c,#e65100 40%,#bf360c);border:3px solid #fff;box-shadow:0 0 0 3px #000,0 8px 24px rgba(0,0,0,.6);overflow:hidden}
+        #skolan-kraft .km-bra{position:absolute;top:0;bottom:0;background:#ffca28}
+        #skolan-kraft .km-perfekt{position:absolute;top:0;bottom:0;background:#fff;box-shadow:0 0 14px #fff,0 0 28px #ffeb3b}
+        #skolan-kraft .km-nal{position:absolute;top:-6px;bottom:-6px;left:0;width:8px;margin-left:-4px;background:#000;border:2px solid #fff;border-radius:4px;will-change:transform}
+        #skolan-kraft .km-hjalp{margin-top:12px;font:800 17px system-ui;text-shadow:0 2px 0 #000}
+        #skolan-kraft .km-res{height:52px;margin-top:6px;font:900 38px system-ui;-webkit-text-stroke:2px #000;paint-order:stroke fill;opacity:0}
+        #skolan-kraft .km-res.syns{animation:kmRes .5s cubic-bezier(.2,1.6,.4,1) forwards}
+        @keyframes kmIn{from{opacity:0}} @keyframes kmSkak{from{transform:translate(-1px,0)}to{transform:translate(1px,-1px)}}
+        @keyframes kmRes{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+      </style><div class="km-ruta" style="--g:${(SFX_FARG[at.typ] || SFX_FARG.kraft)[1]}">
+        <div class="km-djur">${djur ? ritaDjur(djur.art, "arg", Math.max(1, djur.steg), { form: djur.form }) : ""}</div>
+        <div class="km-titel">${at.ikon} ${esc(at.namn)}</div>
+        <div class="km-bar"><div class="km-bra" style="left:${(zon - BRA) * 100}%;width:${BRA * 200}%"></div><div class="km-perfekt" style="left:${(zon - PERF) * 100}%;width:${PERF * 200}%"></div><div class="km-nal"></div></div>
+        <div class="km-hjalp">Tryck när pilen är i det gula! Vitt = FULL KRAFT ⚡</div>
+        <div class="km-res"></div></div>`;
+      document.body.appendChild(el);
+      const motor = new SfxMotor(el), bar = el.querySelector(".km-bar"), nal = el.querySelector(".km-nal"), resEl = el.querySelector(".km-res");
+      const t0 = performance.now() + 300, SLUT = PERIOD * 2;
+      let pos = 0, klart = false;
+      this._sfx("laddning");
+      const loop = (nu) => {
+        if (klart) return;
+        const t = Math.max(0, nu - t0), f = (t % PERIOD) / PERIOD;
+        pos = f < 0.5 ? f * 2 : 2 - f * 2;
+        nal.style.transform = `translateX(${pos * bar.clientWidth}px)`;
+        if (t > SLUT) return avsluta("");
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+      const avsluta = (res) => {
+        if (klart) return;
+        klart = true;
+        resEl.textContent = res === "perfekt" ? "⚡ FULL KRAFT! ×1,5" : res === "bra" ? "💪 BRA! ×1,2" : "Vanlig kraft";
+        resEl.style.color = res === "perfekt" ? "#fff59d" : res === "bra" ? "#ffca28" : "#cfd8dc";
+        resEl.classList.add("syns");
+        const br = bar.getBoundingClientRect(), x = br.left + pos * br.width, y = br.top + br.height / 2;
+        if (res) { if (res === "perfekt") motor.explosion(x, y, "blixt", false); else motor.glitter(x, y, "#ffca28"); this._sfx(res === "perfekt" ? "krit" : "ding"); navigator.vibrate?.(res === "perfekt" ? [30, 30, 50] : 25); }
+        else this._sfx("miss");
+        setTimeout(() => { el.style.transition = "opacity .2s"; el.style.opacity = "0"; setTimeout(() => { el.remove(); klar(res); }, 200); }, res === "perfekt" ? 750 : 550);
+      };
+      el.addEventListener("pointerdown", (e) => {
+        e.preventDefault(); e.stopPropagation();
+        if (performance.now() < t0) return;
+        const d = Math.abs(pos - zon);
+        avsluta(d <= PERF ? "perfekt" : d <= BRA ? "bra" : "");
+      });
+    });
+  }
+
+  // ---------- Belöningsscenen efter en vunnen nivå eller boss ----------
+  _belonScen(belon, djur) {
+    return new Promise((klar) => {
+      const lugn = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const niva = belon.find((b) => b.typ === "niva"), boss = belon.find((b) => b.typ === "boss");
+      const poang = belon.reduce((s, b) => s + (b.p || 0), 0), st = niva?.stjarnor || 0;
+      const saker = belon.filter((b) => ["sak", "kort", "varld"].includes(b.typ));
+      const el = document.createElement("div");
+      el.id = "skolan-belon";
+      el.innerHTML = `<style>
+        #skolan-belon{position:fixed;inset:0;z-index:100000;overflow:hidden;font-family:system-ui;color:#fff;user-select:none;cursor:pointer;
+          background:radial-gradient(circle at 50% 40%,#5e35b1 0%,#283593 45%,#0d0d2b 100%);animation:blIn .3s ease-out}
+        #skolan-belon .bl-stralar{position:absolute;left:50%;top:38%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;opacity:.22;will-change:transform;
+          background:repeating-conic-gradient(from 0deg,#fff 0deg 7deg,transparent 7deg 22deg);animation:blSnurr 14s linear infinite;-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%)}
+        #skolan-belon .bl-titel{position:absolute;top:9%;left:0;right:0;text-align:center;font:900 min(10vw,46px) system-ui;color:#ffe082;-webkit-text-stroke:3px #4e342e;paint-order:stroke fill;text-shadow:0 0 24px #ffb300;animation:blPop .7s cubic-bezier(.2,1.6,.4,1) both}
+        #skolan-belon .bl-djur{position:absolute;left:50%;top:21%;width:min(46vw,210px);height:min(46vw,210px);margin-left:calc(min(46vw,210px)/-2);animation:blDjurIn .6s cubic-bezier(.3,1.5,.5,1) .3s both}
+        #skolan-belon .bl-djur svg{width:100%;height:100%;will-change:transform}
+        #skolan-belon .bl-stjarnor{position:absolute;top:calc(21% + min(46vw,210px));left:0;right:0;text-align:center;font-size:46px;letter-spacing:8px;line-height:1.1}
+        #skolan-belon .bl-st{display:inline-block;filter:grayscale(1) brightness(.5);opacity:.45}
+        #skolan-belon .bl-st.fylld{filter:drop-shadow(0 0 14px #ffab00);opacity:1;animation:blStjarna .5s cubic-bezier(.2,1.8,.4,1)}
+        #skolan-belon .bl-poang{position:absolute;top:calc(21% + min(46vw,210px) + 58px);left:0;right:0;text-align:center;font:900 30px system-ui;color:#fff59d;text-shadow:0 3px 0 #000;opacity:0}
+        #skolan-belon .bl-poang.syns{opacity:1;animation:blPop .4s ease-out}
+        #skolan-belon .bl-kista{position:absolute;left:50%;bottom:22%;font-size:76px;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 0 18px #ffd740)}
+        #skolan-belon .bl-saker{position:absolute;left:4%;right:4%;bottom:8%;display:flex;flex-direction:column;gap:8px;align-items:center}
+        #skolan-belon .bl-sak{padding:8px 16px;border-radius:14px;background:rgba(10,10,40,.85);border:3px solid #fff;font:800 17px system-ui;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.5);animation:blSak .5s cubic-bezier(.2,1.5,.4,1) both;max-width:100%}
+        #skolan-belon .bl-sak.legendarisk{border-color:#ffd740;box-shadow:0 0 24px #ffab00,0 6px 18px rgba(0,0,0,.5)}
+        #skolan-belon .bl-sak.ovanlig{border-color:#b388ff;box-shadow:0 0 18px #7c4dff}
+        #skolan-belon .bl-sak b{font-size:26px;vertical-align:middle;margin-right:6px}
+        #skolan-belon .bl-vidare{position:absolute;bottom:3%;left:0;right:0;text-align:center;font:800 15px system-ui;opacity:0;transition:opacity .4s}
+        #skolan-belon .bl-vidare.syns{opacity:.85;animation:blPuls 1.2s ease-in-out infinite}
+        @keyframes blIn{from{opacity:0}} @keyframes blSnurr{to{transform:rotate(360deg)}}
+        @keyframes blPop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+        @keyframes blDjurIn{0%{transform:translateY(60vh) scale(.5)}100%{transform:none}}
+        @keyframes blStjarna{0%{transform:scale(3) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
+        @keyframes blSak{0%{transform:translateY(40px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+        @keyframes blPuls{50%{opacity:.4}}
+      </style>
+        <div class="bl-stralar"></div>
+        <div class="bl-titel">${boss ? "👑 BOSSEN BESEGRAD!" : "🎉 NIVÅ KLAR!"}</div>
+        <div class="bl-djur">${djur ? ritaDjur(djur.art, "glad", Math.max(1, djur.steg), { form: djur.form }) : ""}</div>
+        <div class="bl-stjarnor">${[0, 1, 2].map(() => `<span class="bl-st">⭐</span>`).join("")}</div>
+        <div class="bl-poang">+<b>0</b> ⭐</div>
+        <div class="bl-kista">🎁</div><div class="bl-saker"></div>
+        <div class="bl-vidare">Tryck för att fortsätta ▶</div>`;
+      document.body.appendChild(el);
+      const motor = new SfxMotor(el), t0 = performance.now();
+      let hoppa = false, slut = false;
+      const timers = [];
+      const vanta = (ms) => new Promise((r) => { if (hoppa) return r(); timers.push(setTimeout(r, lugn ? ms * 0.6 : ms)); });
+      const djurSvg = el.querySelector(".bl-djur svg");
+      const dansa = () => djurSvg?.animate([{ transform: "none" }, { transform: "translateY(-10%) rotate(-8deg) scale(1.03,.97)", offset: 0.25 }, { transform: "none", offset: 0.5 },
+        { transform: "translateY(-10%) rotate(8deg) scale(1.03,.97)", offset: 0.75 }, { transform: "none" }], { duration: 900, iterations: Infinity, easing: "ease-in-out" });
+      const visaSak = (b) => {
+        const d = document.createElement("div");
+        d.className = `bl-sak ${b.sallsynt || ""}`;
+        d.innerHTML = b.typ === "sak" ? `<b>${b.ikon}</b>${esc(b.namn)} – ny kompis!` : b.typ === "kort" ? `<b>🃏</b>${b.ny ? "Nytt kort" : "Kort"}: ${b.ikon} ${esc(b.namn)}${b.sallsynt === "legendarisk" ? " ✨ legendariskt" : ""}`
+          : `<b>${b.ikon}</b>Ny värld: ${esc(b.namn)}!`;
+        el.querySelector(".bl-saker").appendChild(d);
+      };
+      const allt = () => {  // hoppa direkt till slutläget
+        el.querySelectorAll(".bl-st").forEach((x, i) => i < st && x.classList.add("fylld"));
+        const pe = el.querySelector(".bl-poang"); pe.classList.add("syns"); pe.querySelector("b").textContent = poang;
+        el.querySelector(".bl-kista").style.opacity = 0;
+        const sk = el.querySelector(".bl-saker"); if (!sk.children.length) saker.forEach(visaSak);
+        el.querySelector(".bl-vidare").classList.add("syns");
+      };
+      const spela = async () => {
+        this._sfx("fanfar");
+        motor.konfetti(lugn ? 30 : 110);
+        await vanta(700);
+        dansa();
+        for (let i = 0; i < st; i++) {
+          const x = el.querySelectorAll(".bl-st")[i];
+          x.classList.add("fylld");
+          const M = motor.mitt(x); motor.glitter(M.x, M.y);
+          this._sfx(["ding", "ding2", "ding3"][i]);
+          await vanta(420);
+        }
+        if (poang) {
+          const pe = el.querySelector(".bl-poang"), b = pe.querySelector("b");
+          pe.classList.add("syns");
+          const start = performance.now(), D = Math.min(1200, 300 + poang * 15);
+          await new Promise((r) => {
+            let senast = -1;
+            const steg = (nu) => {
+              const f = hoppa ? 1 : Math.min(1, (nu - start) / D), v = Math.round(poang * sfxEase.ut(f));
+              if (v !== senast) { b.textContent = v; senast = v; if (!hoppa) this._sfx("tick"); }
+              if (f < 1) requestAnimationFrame(steg); else r();
+            };
+            requestAnimationFrame(steg);
+          });
+          await vanta(300);
+        }
+        if (saker.length && !hoppa) {
+          const k = el.querySelector(".bl-kista");
+          k.style.opacity = 1;
+          k.animate([{ transform: "translateX(-50%) scale(.3)" }, { transform: "translateX(-50%) scale(1)" }], { duration: 300, easing: "cubic-bezier(.2,1.6,.4,1)" });
+          await vanta(350);
+          await new Promise((r) => k.animate([0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ transform: `translateX(-50%) rotate(${i === 8 ? 0 : (i % 2 ? -1 : 1) * (4 + i * 2)}deg) scale(${1 + i * 0.02})` })), { duration: 800 }).onfinish = r);
+          const M = motor.mitt(k);
+          motor.explosion(M.x, M.y, "eld", true); motor.konfetti(50, M.x, M.y);
+          this._sfx("kista");
+          k.animate([{ transform: "translateX(-50%) scale(1.2)", opacity: 1 }, { transform: "translateX(-50%) scale(2.2)", opacity: 0 }], { duration: 300, fill: "forwards" });
+          for (const b of saker) { if (hoppa) break; visaSak(b); this._sfx("ding2"); await vanta(450); }
+        }
+        allt(); slut = true;
+      };
+      spela();
+      el.addEventListener("click", () => {
+        if (!slut) { hoppa = true; timers.forEach(clearTimeout); allt(); slut = true; this._intr("belon:hoppad", performance.now() - t0); return; }
+        if (!hoppa) this._intr("belon:sedd", performance.now() - t0);
+        el.style.transition = "opacity .25s"; el.style.opacity = "0";
+        setTimeout(() => { el.remove(); klar(); }, 250);
+      });
+    });
+  }
+
   _render() {
     const r = this.shadowRoot;
     const s = this._s;
@@ -1833,6 +2755,7 @@ class SkolanPanel extends HTMLElement {
     let title = "Läxspelet";
     let body = "";
     let back = null;
+    if (s) this._vyByte(v.name);
 
     if (!s) {
       body = this._msg ? "" : `<p class="muted">Laddar…</p>`;
@@ -4326,6 +5249,7 @@ class SkolanPanel extends HTMLElement {
           ${h.skapad ? `<div class="muted">Skaffad ${esc(h.skapad.slice(0, 10))}</div>` : ""}
           <button class="mini" data-djur-story="${h.art}" data-mitt="${h.id}">📖 Story</button></div></details>`).join("")}</div>
       <div class="row static"><span>🛡️ <b>Ducka i striden</b><br><span class="muted small">Hur ${esc(s.namn)} duckar för monstrens motattacker</span></span>
+        <div class="rad" style="margin-top:8px"><button class="btn sekundar" id="intresse-visa">📊 Vad gillar ${esc(s.namn || "barnet")} i spelet?</button></div><div id="intresse-ruta"></div>
         <select id="ducka-lage">${[["tid", "Tryck i rätt ögonblick"], ["fraga", "Svara rätt på en fråga (glosor/gånger)"]].map(([k, t]) => `<option value="${k}" ${(s.data?.ducka_lage || "tid") === k ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
   }
 
@@ -4888,14 +5812,15 @@ class SkolanPanel extends HTMLElement {
     const kampe = (x, sida, i) => {
       const { x: px, y: py } = plats(sida, i, sidor[sida].length), ute = x.liv <= 0;
       const w = `min(${Math.min(24, Math.floor(84 / Math.max(1, sidor[sida].length)))}vw,110px)`;
-      return `<div class="lf-k ${sida} ${ute ? "ko" : ""} ${x.boss ? "boss" : ""}" data-k="${sida}${i}" style="left:${px}%;top:${py}%;--w:${w}">
+      return `<div class="lf-k ${sida} ${ute ? "ko" : ""} ${x.boss ? "boss" : ""}" data-k="${sida}${i}" style="left:${px}%;top:${py}%;--w:${w};--d:-${(Math.random() * 1.7).toFixed(2)}s">
         <div class="lf-namn">${esc(x.namn)}${sida === "lag" && i === (opt.du ?? 0) ? " ⭐" : ""}</div>
         <div class="lf-liv"><div style="width:${Math.max(0, (x.liv / x.max) * 100)}%"></div></div>
         <div class="lf-djur">${x.art ? ritaDjur(x.art, ute ? "hungrig" : "glad", Math.max(1, x.steg), {}) : `<span class="lf-ikon">${x.ikon || "🐾"}</span>`}</div></div>`;
     };
     const el = document.createElement("div");
     el.id = "skolan-lagfilm";
-    el.innerHTML = `<style>
+    el.style.setProperty("--varld", opt.farg || "#3949ab");
+    el.innerHTML = `<style>${STRID_CSS}${SFX_CSS}</style><style>
       #skolan-lagfilm{position:fixed;inset:0;z-index:99999;overflow:hidden;font-family:system-ui,sans-serif;color:#fff;cursor:pointer;user-select:none;
         background:radial-gradient(ellipse at 50% 30%,#3949ab 0%,#1a1a40 55%,#07071a 100%);animation:lfIn .3s ease-out}
       #skolan-lagfilm.ut{animation:lfUt .35s ease-in forwards}
@@ -4931,14 +5856,35 @@ class SkolanPanel extends HTMLElement {
       #skolan-lagfilm .lf-slut.syns{animation:lfSlut .7s cubic-bezier(.2,1.4,.4,1) forwards}
       #skolan-lagfilm .lf-hoppa{position:absolute;right:12px;bottom:max(12px,env(safe-area-inset-bottom));font:700 12px system-ui;opacity:.6}
       @keyframes lfIn{from{opacity:0}to{opacity:1}} @keyframes lfUt{to{opacity:0}}
+      #skolan-lagfilm .lf-skak,#skolan-lagfilm .lf-kam{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+      #skolan-lagfilm .lf-mark{opacity:.7}
+      #skolan-lagfilm .lf-k .lf-djur{animation:lfAndas 1.7s ease-in-out var(--d,0s) infinite;transform-origin:50% 90%}
+      #skolan-lagfilm .lf-k.ko .lf-djur{animation:lfKo .6s ease-in forwards}
+      #skolan-lagfilm .lf-k::after{content:"";position:absolute;left:10%;right:10%;bottom:-4%;height:14%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);z-index:-1}
+      @keyframes lfAndas{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-5%) scale(.97,1.04)}}
+      #skolan-lagfilm .lf-aura{position:absolute;width:var(--w);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+        background:radial-gradient(circle,var(--g) 0%,transparent 65%);mix-blend-mode:screen}
+      #skolan-lagfilm .lf-spar{position:fixed;width:14px;height:14px;margin:-7px;border-radius:50%;pointer-events:none;background:var(--g);box-shadow:0 0 12px var(--g),0 0 24px var(--g)}
+      #skolan-lagfilm .lf-bit{position:absolute;font-size:26px;transform:translate(-50%,-50%);pointer-events:none}
+      #skolan-lagfilm .lf-blixt{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}
+      #skolan-lagfilm .lf-band{position:absolute;left:0;right:0;height:0;background:#000;z-index:4;animation:lfBand .5s ease-out .1s forwards;pointer-events:none}
+      #skolan-lagfilm .lf-band.ovre{top:0} #skolan-lagfilm .lf-band.nedre{bottom:0}
+      @keyframes lfBand{to{height:7vh}}
+      #skolan-lagfilm .lf-lag,#skolan-lagfilm .lf-ruta,#skolan-lagfilm .lf-slut,#skolan-lagfilm .lf-hoppa{z-index:5}
+      #skolan-lagfilm .lf-lag.de{top:calc(7vh + 8px)} #skolan-lagfilm .lf-lag.lag{bottom:calc(7vh + 8px)} #skolan-lagfilm .lf-hoppa{bottom:calc(7vh + 8px)}
+      #skolan-lagfilm .lf-tal{font-size:44px;-webkit-text-stroke:2px #000;paint-order:stroke fill;z-index:5}
       @keyframes lfKo{0%{transform:none}100%{transform:translateY(14px) rotate(80deg)}}
       @keyframes lfPang{0%{transform:scale(.3);opacity:1}100%{transform:scale(4);opacity:0}}
       @keyframes lfTal{0%{transform:translate(-50%,-30%) scale(.4);opacity:0}20%{transform:translate(-50%,-80%) scale(1.25);opacity:1}35%{transform:translate(-50%,-80%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-140%);opacity:0}}
       @keyframes lfSlut{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}60%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
     </style>
+      ${stridKuliss(opt.varld || "arena")}
+      <div class="lf-skak"><div class="lf-kam">
       <div class="lf-mark"></div>
-      <div class="lf-lag de">${esc(fore.de_namn || "")}</div><div class="lf-lag lag">${esc(fore.lag_namn || "")}</div>
       ${sidor.de.map((x, i) => kampe(x, "de", i)).join("")}${sidor.lag.map((x, i) => kampe(x, "lag", i)).join("")}
+      </div></div>
+      <div class="sfx-mork"></div><div class="lf-blixt"></div><div class="lf-band ovre"></div><div class="lf-band nedre"></div>
+      <div class="lf-lag de">${esc(fore.de_namn || "")}</div><div class="lf-lag lag">${esc(fore.lag_namn || "")}</div>
       <div class="lf-ruta"></div><div class="lf-slut"></div><div class="lf-hoppa">Tryck för att hoppa över ⏭</div>`;
     document.body.appendChild(el);
     const k = (sida, i) => el.querySelector(`[data-k="${sida}${i}"]`);
@@ -4946,6 +5892,16 @@ class SkolanPanel extends HTMLElement {
     const ruta = el.querySelector(".lf-ruta");
     const fart = lugn ? 0.6 : 1, ms = (x) => x * fart;
     let hoppa = false, klar;
+    const kam = el.querySelector(".lf-kam"), skak = el.querySelector(".lf-skak"), blixt = el.querySelector(".lf-blixt");
+    const motor = new SfxMotor(kam);
+    let kamNu = "none";
+    const fokus = (x, y, sk, d) => {  // kameran: zooma in på en punkt (procent av scenen)
+      if (lugn) return;
+      const till = sk === 1 ? "none" : `scale(${sk}) translate(${(50 - x).toFixed(1)}%, ${(50 - y).toFixed(1)}%)`;
+      kam.animate([{ transform: kamNu }, { transform: till }], { duration: ms(d), fill: "forwards", easing: "cubic-bezier(.45,0,.25,1)" });
+      kamNu = till;
+    };
+    const skaka = (st = 8) => { if (!lugn) skak.animate([0, 1, 2, 3, 4, 5].map((i) => ({ transform: i === 5 ? "none" : `translate(${(i % 2 ? -1 : 1) * st * (1 - i / 5)}px,${(i % 2 ? 1 : -1) * st * 0.6 * (1 - i / 5)}px)` })), { duration: ms(320) }); };
     const vanta = (x) => new Promise((r) => { if (hoppa) return r(); const t = setTimeout(r, ms(x)); el._t = (el._t || []).concat(t); });
     const ljud = (slag) => {
       try {
@@ -4959,14 +5915,43 @@ class SkolanPanel extends HTMLElement {
           g.gain.setValueAtTime(0.0001, t0 + s); g.gain.exponentialRampToValueAtTime(1, t0 + s + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + s + d);
           o.connect(g).connect(ut); o.start(t0 + s); o.stop(t0 + s + d + 0.02);
         };
-        ({ fram: () => ton(330, 0, 0.12, "triangle", 660), traff: () => ton(150, 0, 0.18, "sawtooth", 50), miss: () => ton(600, 0, 0.18, "triangle", 1200),
+        ({ fram: () => ton(330, 0, 0.12, "triangle", 660), traff: () => sfxLjud(ac, ut, "smack"), miss: () => sfxLjud(ac, ut, "miss"),
            ko: () => [392, 330, 262].forEach((f, i) => ton(f, i * 0.16, 0.2, "triangle")),
            vinst: () => [523, 659, 784, 659, 784, 1047].forEach((f, i) => ton(f, i * 0.13, i === 5 ? 0.5 : 0.12, "square")),
-           forlust: () => [392, 349, 311, 262].forEach((f, i) => ton(f, i * 0.22, 0.25, "triangle")) }[slag] || (() => {}))();
+           forlust: () => [392, 349, 311, 262].forEach((f, i) => ton(f, i * 0.22, 0.25, "triangle")),
+           vral: () => sfxLjud(ac, ut, "vral"), krit: () => sfxLjud(ac, ut, "krit"), sus: () => sfxLjud(ac, ut, "sus"), ladda: () => sfxLjud(ac, ut, "ladda"),
+           eld: () => sfxLjud(ac, ut, "eld"), is: () => sfxLjud(ac, ut, "is"), blixt: () => sfxLjud(ac, ut, "blixt"), vatten: () => sfxLjud(ac, ut, "vatten"),
+           natur: () => sfxLjud(ac, ut, "natur"), kraft: () => sfxLjud(ac, ut, "kraft") }[slag] || (() => {}))();
       } catch (_) { /* inget ljud */ }
     };
+    const mork = el.querySelector(".sfx-mork");
+    const arg = (kk, x) => {  // bossen blir arg när den har lite liv kvar
+      if (!x.boss || !kk || kk.classList.contains("sfx-arg") || x.liv > x.max * 0.35 || x.liv <= 0) return;
+      kk.classList.add("sfx-arg");
+      const i = document.createElement("div"); i.className = "sfx-arg-ikon"; i.textContent = "💢"; kk.appendChild(i);
+    };
+    const bubbla = (x, y, txt, d = 1100) => {
+      const b = document.createElement("div"); b.className = "sfx-bubbla"; b.textContent = txt; b.style.left = `${x}%`; b.style.top = `${y}%`;
+      el.appendChild(b);
+      b.animate([{ transform: "translate(-50%,-50%) scale(.2)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1.15)", opacity: 1, offset: 0.2 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: ms(d), fill: "forwards" }).onfinish = () => b.remove();
+    };
+    sidor.de.forEach((x, i) => arg(k("de", i), x));
+    const VRAL = ["GRRAAAH!", "ROOOAAAR!", "UUAAARGH!", "HRRRAAAH!"];
     const spela = async () => {
       await vanta(500);
+      // Bossen lever: den vrålar innan striden börjar.
+      const bi = sidor.de.findIndex((x) => x.boss && x.liv > 0);
+      if (bi >= 0 && !lugn && !hoppa) {
+        const bp = pos("de", bi), bk = k("de", bi);
+        fokus(bp.x, bp.y, 1.45, 350);
+        await vanta(300);
+        ljud("vral"); skaka(12);
+        bk?.querySelector(".lf-djur")?.animate([{ transform: "scale(1)" }, { transform: "scale(1.3) rotate(-4deg)", offset: 0.25 }, { transform: "scale(1.25) rotate(4deg)", offset: 0.5 }, { transform: "scale(1.28) rotate(-3deg)", offset: 0.75 }, { transform: "scale(1)" }], { duration: ms(900) });
+        bubbla(bp.x + 14, bp.y - 16, VRAL[Math.floor(Math.random() * VRAL.length)], 1000);
+        await vanta(1000);
+        fokus(50, 50, 1, 350);
+        await vanta(300);
+      }
       for (const h of tur.h) {
         if (hoppa) break;
         const anf = sidor[h.sida][h.i], mal = sidor[h.mal_sida][h.mal];
@@ -4977,22 +5962,39 @@ class SkolanPanel extends HTMLElement {
         ruta.className = `lf-ruta syns ${h.sida}`;
         ruta.textContent = `${anf.namn} använder ${at.ikon} ${at.namn}!`;
         ka?.classList.add("aktiv");
-        ljud("fram");
-        // Anfallaren kliver fram.
-        const steg = h.sida === "lag" ? -7 : 7;
-        ka?.animate([{ transform: "translate(-50%,-50%)" }, { transform: `translate(-50%,calc(-50% + ${steg}vh)) scale(1.08)` }],
-          { duration: ms(260), fill: "forwards", easing: "ease-out" });
-        await vanta(300);
-        // Attacken flyger till målet.
-        const skott = document.createElement("div");
-        skott.className = "lf-skott"; skott.style.setProperty("--g", g); skott.textContent = h.at === "a_meteor" ? "☄️" : at.ikon;
-        skott.style.left = `${a.x}%`; skott.style.top = `${a.y}%`;
-        el.appendChild(skott);
-        if (!lugn) skott.animate([{ left: `${a.x}%`, top: `${a.y}%`, transform: "translate(-50%,-50%) scale(.6) rotate(0)" },
-          { left: `${(a.x + m.x) / 2}%`, top: `${Math.min(a.y, m.y) - 12}%`, transform: "translate(-50%,-50%) scale(1.3) rotate(180deg)", offset: 0.5 },
-          { left: `${m.x}%`, top: `${m.y}%`, transform: "translate(-50%,-50%) scale(1) rotate(360deg)" }], { duration: ms(450), fill: "forwards", easing: "ease-in" });
-        await vanta(lugn ? 150 : 450);
-        skott.remove();
+        ljud("ladda");
+        const ansikte = (kk, x, humor) => { const d = kk?.querySelector(".lf-djur"); if (d && x.art && x.liv > 0) d.innerHTML = ritaDjur(x.art, humor, Math.max(1, x.steg), {}); };
+        ansikte(ka, anf, "arg");
+        // Kameran på anfallaren, som laddar upp (aura i attackens färg) och gör ett utfall mot målet på sitt eget sätt.
+        const dx = (m.x - a.x) * 0.28, dy = (m.y - a.y) * 0.28;
+        if (anf.boss && !lugn) {  // bossens anfall: mörkret faller, bossen reser sig
+          mork.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms(400), fill: "forwards" });
+          fokus(a.x, a.y, 1.5, 400);
+          ka?.querySelector(".lf-djur")?.animate([{ transform: "none", filter: "none" }, { transform: "translateY(-6%) scale(1.25)", filter: "drop-shadow(0 0 24px #ff1744) brightness(1.2)" }], { duration: ms(600), fill: "forwards" });
+          ljud("vral");
+          bubbla(a.x + 14, a.y - 16, ["HAHAHA!", "NU SKA DU FÅ!", "GRRR!"][Math.floor(Math.random() * 3)], 900);
+          await vanta(800);
+        }
+        fokus(a.x, a.y, 1.35, 380);
+        const aura = document.createElement("div");
+        aura.className = "lf-aura"; aura.style.cssText = `left:${a.x}%;top:${a.y}%;--g:${g};--w:${ka?.style.getPropertyValue("--w") || "110px"}`;
+        kam.appendChild(aura);
+        aura.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1.6)", opacity: 1, offset: 0.7 }, { transform: "translate(-50%,-50%) scale(1.2)", opacity: 0 }], { duration: ms(650) });
+        setTimeout(() => aura.remove(), ms(700));
+        const anfall = sfxArtAnfall(anf.boss ? "🐼" : anf.art, dx, dy);
+        ka?.animate(lugn ? [{ transform: "translate(-50%,-50%)" }, { transform: `translate(calc(-50% + ${dx}vw),calc(-50% + ${dy}vh)) scale(1.15)` }] : anfall.kf,
+          { duration: ms(560), fill: "forwards", easing: "ease-in-out" });
+        if (anfall.satt === "tung" && !lugn) setTimeout(() => skaka(10), ms(470));
+        if (!lugn && anf.art) motor.spoke(ka?.querySelector(".lf-djur"), ritaDjur(anf.art, "arg", Math.max(1, anf.steg), {}), 520);
+        setTimeout(() => ljud("sus"), ms(250));
+        await vanta(500);
+        fokus((a.x + m.x) / 2, (a.y + m.y) / 2, 1.15, 380);
+        // Attacken: egen animation för varje attack (virvelvind, blixt från himlen, våg, stråle …).
+        const restid = lugn ? 250 : at.super ? motor.bossSuper(at.super, a, m, 750) : motor.attack({ ...at, id: at.id || h.at }, a, m, 480);
+        if (at.super === "stenras" && !lugn) [0.3, 0.55, 0.8].forEach((f) => setTimeout(() => skaka(9), restid * f));
+        await vanta(restid / fart);
+        fokus(m.x, m.y, 1.4, 160);
+        const stor = !h.miss && (h.svag || (h.skada > 0 && mal.liv - h.skada <= 0));  // svag punkt eller avgörande slag
         // Träff.
         const tal = document.createElement("div");
         tal.style.left = `${m.x}%`; tal.style.top = `${m.y - 8}%`;
@@ -5003,10 +6005,42 @@ class SkolanPanel extends HTMLElement {
           const pang = document.createElement("div");
           pang.className = "lf-pang"; pang.style.setProperty("--g", g); pang.style.left = `${m.x}%`; pang.style.top = `${m.y}%`;
           el.appendChild(pang); setTimeout(() => pang.remove(), 600);
+          if (!lugn) {  // smäll: vit blixt, skakning och bitar som flyger
+            blixt.animate([{ opacity: h.svag ? 0.8 : 0.55 }, { opacity: 0 }], { duration: 220 });
+            skaka(h.svag ? 14 : 8);
+            const mp = motor.pt(m);
+            motor.explosion(mp.x, mp.y, at.typ, !!h.svag);
+          }
           tal.className = "lf-tal"; tal.innerHTML = `${h.skada > 0 ? `−${h.skada}` : "0"}${h.svag ? "<small>SVAG PUNKT!</small>" : ""}`;
-          ljud("traff");
-          if (!lugn) km?.animate([{ transform: "translate(-50%,-50%)", filter: "brightness(3)" }, { transform: "translate(calc(-50% + 6px),-50%)" },
-            { transform: "translate(calc(-50% - 6px),-50%)" }, { transform: "translate(-50%,-50%)", filter: "none" }], { duration: ms(380) });
+          ljud(SFX_FARG[at.typ] ? at.typ : at.typ === "somn" ? "natur" : "traff");
+          if (h.skada > 0) {
+            ansikte(km, mal, "aj"); setTimeout(() => ansikte(km, mal, "glad"), ms(900));
+            if (h.mal_sida === "lag") navigator.vibrate?.(h.svag ? [40, 30, 60] : 35);
+            if (!lugn) {  // träffpaus: allt fryser en bråkdel av en sekund så att smällen känns
+              const fryst = el.getAnimations({ subtree: true }).filter((x) => x.playState === "running" && x.effect?.target !== blixt);
+              fryst.forEach((x) => x.pause()); motor.paus = true;
+              setTimeout(() => { fryst.forEach((x) => x.play()); motor.paus = false; }, stor ? 140 : 85);
+            }
+          }
+          if (h.skada > 0 && !lugn) motor.status(km, km?.querySelector(".lf-djur"), at.typ, 1400);  // fryser, brinner, blir blöt …
+          const bx = Math.sign(m.x - a.x) * 4, by = Math.sign(m.y - a.y) * 4;  // målet knuffas bakåt
+          if (!lugn) km?.animate([{ transform: "translate(-50%,-50%)", filter: "brightness(3) saturate(0)" },
+            { transform: `translate(calc(-50% + ${bx}vw),calc(-50% + ${by}vh)) rotate(${bx > 0 ? 10 : -10}deg)`, filter: "brightness(2)", offset: 0.3 },
+            { transform: "translate(calc(-50% - 4px),-50%)", offset: 0.6 }, { transform: "translate(-50%,-50%)", filter: "none" }], { duration: ms(520) });
+          if (stor && !lugn) {  // slowmotion: allt går långsamt en stund, kameran tätt in
+            fokus(m.x, m.y, 1.75, 200);
+            const kr = document.createElement("div");
+            kr.className = "sfx-kritisk band";
+            kr.innerHTML = mal.liv - h.skada <= 0 ? "AVGÖRANDE SLAG!" : `KRITISK TRÄFF!<small>svag punkt ${at.ikon}</small>`;
+            el.appendChild(kr); ljud("krit");
+            kr.animate([{ transform: "translate(-50%,-50%) scale(.2) rotate(-8deg)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1.2) rotate(-4deg)", opacity: 1, offset: 0.15 },
+              { transform: "translate(-50%,-50%) scale(1) rotate(-4deg)", opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: 1500, fill: "forwards" }).onfinish = () => kr.remove();
+            setTimeout(() => {
+              const slow = el.getAnimations({ subtree: true }).filter((x) => ![kr, km, blixt, skak, kam].includes(x.effect?.target) && x.playState === "running");
+              slow.forEach((x) => { x.playbackRate = 0.2; }); motor.skala = 0.2;
+              setTimeout(() => { slow.forEach((x) => { x.playbackRate = 1; }); motor.skala = 1; }, 900);
+            }, 30);
+          }
           mal.liv = Math.max(0, mal.liv - (h.skada || 0));
           if (h.tillbaka) anf.liv = Math.max(0, anf.liv - h.tillbaka);
         }
@@ -5018,9 +6052,16 @@ class SkolanPanel extends HTMLElement {
         }
         const livDiv = (kk, x) => { const d = kk?.querySelector(".lf-liv div"); if (d) d.style.width = `${Math.max(0, (x.liv / x.max) * 100)}%`; };
         livDiv(km, mal); livDiv(ka, anf);
-        await vanta(350);
-        ka?.animate([{ transform: `translate(-50%,calc(-50% + ${steg}vh)) scale(1.08)` }, { transform: "translate(-50%,-50%)" }], { duration: ms(220), fill: "forwards" });
+        arg(km, mal);
+        await vanta(stor && !lugn ? 1300 : !h.miss && h.skada > 0 && !lugn ? 750 : 350);
+        if (anf.boss) {
+          mork.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(400), fill: "forwards" });
+          ka?.querySelector(".lf-djur")?.animate([{ transform: "translateY(-6%) scale(1.25)" }, { transform: "none", filter: "none" }], { duration: ms(400), fill: "forwards" });
+        }
+        ka?.animate([{ transform: `translate(calc(-50% + ${dx}vw),calc(-50% + ${dy}vh)) scale(1.15)` }, { transform: "translate(-50%,-50%)" }], { duration: ms(300), fill: "forwards", easing: "ease-out" });
+        fokus(50, 50, 1, 380);
         ka?.classList.remove("aktiv");
+        if (anf.liv > 0) ansikte(ka, anf, "glad");
         for (const [kk, x] of [[km, mal], [ka, anf]]) {
           if (x.liv <= 0 && !kk?.classList.contains("ko")) {
             kk?.classList.add("ko"); ljud("ko");
@@ -5038,16 +6079,26 @@ class SkolanPanel extends HTMLElement {
         const txt = (opt.slut || {})[vann ? "vinst" : "forlust"] || (vann ? ["🥇 VINST!", "Laget vann lagstriden!"] : ["💔 Förlust", "Bra kämpat!"]);
         slut.innerHTML = `${txt[0]}<small>${txt[1] || ""}</small>`;
         slut.classList.add("syns"); ljud(vann ? "vinst" : "forlust");
+        if (vann && !lugn) for (let j = 0; j < 26; j++) {
+          const b = document.createElement("div");
+          b.className = "lf-bit"; b.textContent = ["🎉", "⭐", "✨", "🏆"][j % 4]; b.style.left = `${Math.random() * 100}%`; b.style.top = "-5%";
+          el.appendChild(b);
+          b.animate([{ transform: "translate(-50%,0) rotate(0)" }, { transform: `translate(-50%,${90 + Math.random() * 20}vh) rotate(${Math.random() * 720}deg)` }],
+            { duration: 1600 + Math.random() * 900, delay: Math.random() * 500, easing: "cubic-bezier(.3,.1,.6,1)", fill: "forwards" });
+        }
         await vanta(2200);
       } else await vanta(300);
     };
+    const filmStart = performance.now();
+    let klickat = false;
     return new Promise((res) => {
       klar = () => {
         if (el.classList.contains("ut")) return;
+        this._intr(`film_${klickat ? "hoppad" : "sedd"}:${opt.film || "lag"}`, performance.now() - filmStart);
         hoppa = true; (el._t || []).forEach(clearTimeout);
         el.classList.add("ut"); setTimeout(() => { el.remove(); res(); }, 350);
       };
-      el.addEventListener("click", () => klar());
+      el.addEventListener("click", () => { klickat = true; klar(); });
       spela().then(() => klar());
     });
   }
@@ -5282,30 +6333,35 @@ class SkolanPanel extends HTMLElement {
 
   async _gorAttack(id, fortsatt = false) {
     const x = (this._s.karta?.attacker || []).find((y) => y.id === id);
-    if (!x || this._busy) return false;
+    if (!x || this._busy || this._kraftPagar) return false;
     const k0 = this._s.karta, djur = this._s.meriter?.djur;
     const fore = { mon: k0.monster, hp: k0.hp, kvar: k0.hp - k0.skada };
-    if (!(await this._act("attack", { attack: x.id }))) return false;
+    this._kraftPagar = true;
+    let kraft = "";
+    try { kraft = await this._kraftMatare(x, djur); } finally { this._kraftPagar = false; }
+    if (!(await this._act("attack", { attack: x.id, kraft }))) return false;
+    const kraftText = (n) => `${n}${kraft === "perfekt" ? " ⚡ FULL KRAFT!" : kraft === "bra" ? " 💪" : ""}`;
     const sen = this._s.data?.meriter?.karta?.senaste || {};
     const laddat = this._load();
     if (fore.mon?.boss && djur) {  // världsboss: filmscen som i klassiska rollspel, sedan stridsmenyn igen
       const motFas = !sen.klar && sen.liv_max != null && sen.liv_fore != null;
-      const motAt = sen.mot_at || { ikon: fore.mon.ikon, namn: "Motattack", typ: "kraft" };
-      const h = [{ sida: "lag", i: 0, mal_sida: "de", mal: 0, atObj: { ...x, ikon: x.id === "a_meteor" ? "☄️" : x.ikon }, skada: sen.skada ?? x.nu, svag: sen.svag ?? x.svag }];
+      const motAt = BOSS_SUPER[fore.mon.varld?.id] || sen.mot_at || { ikon: fore.mon.ikon, namn: "Motattack", typ: "kraft" };  // bossens egen superattack
+      const h = [{ sida: "lag", i: 0, mal_sida: "de", mal: 0, atObj: { ...x, namn: kraftText(x.namn), ikon: x.id === "a_meteor" ? "☄️" : x.ikon }, skada: sen.skada ?? x.nu, svag: sen.svag ?? x.svag }];
       (sen.hjalp || []).forEach((k, j) => h.push({ sida: "lag", i: j + 1, mal_sida: "de", mal: 0, atObj: { ikon: "🤝", namn: `${k.namn} hjälper till`, typ: x.typ }, skada: k.skada }));
-      if (motFas) h.push({ sida: "de", i: 0, mal_sida: "lag", mal: 0, atObj: { ...motAt, ikon: motAt.id === "a_meteor" ? "☄️" : motAt.ikon },
+      if (motFas) h.push({ sida: "de", i: 0, mal_sida: "lag", mal: 0, atObj: { ...motAt, ikon: motAt.id === "a_meteor" ? "☄️" : motAt.ikon, namn: motAt.namn },
         skada: sen.mot || 0, miss: !!sen.miss, skydd: sen.miss ? "" : sen.skydd, tillbaka: sen.tillbaka });
       const film = this._lagFilm({ lag_namn: "", de_namn: `${fore.mon.varld?.ikon || "👑"} ${fore.mon.namn}`,
         lag: [{ namn: djur.namn, art: djur.art, steg: djur.steg, liv: sen.liv_fore ?? 1, max: sen.liv_max ?? 1 },
           ...(sen.hjalp || []).map((k) => ({ namn: k.namn, art: k.art, steg: k.steg, liv: 1, max: 1 }))],
         de: [{ namn: fore.mon.namn, ikon: fore.mon.ikon, boss: true, liv: fore.kvar, max: fore.hp }] },
-        { h, slut: sen.klar ? "vinst" : null }, { slut: { vinst: ["👑 SEGER!", `${fore.mon.namn} är besegrad!`] } });
+        { h, slut: sen.klar ? "vinst" : null }, { slut: { vinst: ["👑 SEGER!", `${fore.mon.namn} är besegrad!`] }, varld: fore.mon.varld?.id, farg: fore.mon.varld?.farg, film: "boss" });
       await laddat;
       await film;
+      if (sen.klar && (sen.belon || []).length) await this._belonScen(sen.belon, djur);
       this._strid(this._stridLage({ idle: true, fortsatt: true, laddat }));
       return true;
     }
-    this._strid({ at: x, djur, ...fore, skada: sen.skada ?? x.nu, svag: sen.svag ?? x.svag, klar: !!sen.klar,
+    this._strid({ at: { ...x, namn: kraftText(x.namn) }, belon: sen.belon, djur, ...fore, skada: sen.skada ?? x.nu, svag: sen.svag ?? x.svag, klar: !!sen.klar,
       mot: sen.mot || 0, miss: !!sen.miss, livFore: sen.liv_fore, livMax: sen.liv_max, live: true, fortsatt, laddat, ducka: sen.ducka,
       skydd: sen.skydd, tillbaka: sen.tillbaka, skold: sen.skold, meteorer: sen.meteorer, motAt: sen.mot_at, motLak: sen.mot_lak });
     if ((sen.hjalp || []).length) this._msg = { type: "ok", text: sen.hjalp.map((k) => `🤝 ${k.art || ""} ${k.namn} hjälpte till: +${k.skada} skada`).join(" · ") };
@@ -5321,6 +6377,7 @@ class SkolanPanel extends HTMLElement {
     if (o.arena) return el.isConnected && this._arenaMeny(el, o);
     const k = this._s.karta, d = this._s.meriter?.djur;
     if (!k || !d || !el.isConnected) return;
+    if (o.klar && (o.belon || []).length && !o.belonVisad) { o.belonVisad = true; await this._belonScen(o.belon, d); }
     const satt = (sel, v) => el.querySelectorAll(sel).forEach((x) => { x.style.width = `${v * 100}%`; });
     if (!o.klar) {
       satt(".hpbar:not(.liv) div, .bosshp div", (k.hp - k.skada) / k.hp);
@@ -5354,7 +6411,7 @@ class SkolanPanel extends HTMLElement {
       e.stopPropagation();
       const b = e.target.closest("button");
       if (!b || b.disabled || this._busy) return;
-      if (b.hasAttribute("data-s-lamna")) return el.dispatchEvent(new Event("stang"));
+      if (b.hasAttribute("data-s-lamna")) { this._intr("strid:lamna"); return el.dispatchEvent(new Event("stang")); }
       if (b.hasAttribute("data-s-nasta")) return this._strid(this._stridLage({ idle: true, fortsatt: true }));
       meny.querySelectorAll("button").forEach((x) => { x.disabled = true; });
       if (b.dataset.sAttack) {
@@ -5418,7 +6475,7 @@ class SkolanPanel extends HTMLElement {
       e.stopPropagation();
       const b = e.target.closest("button");
       if (!b || b.disabled || this._busy) return;
-      if (b.hasAttribute("data-s-lamna")) return el.dispatchEvent(new Event("stang"));
+      if (b.hasAttribute("data-s-lamna")) { this._intr("strid:lamna"); return el.dispatchEvent(new Event("stang")); }
       if (b.hasAttribute("data-s-arena")) { el.dispatchEvent(new Event("stang")); return this._go({ name: "arena" }); }
       meny.querySelectorAll("button").forEach((x) => { x.disabled = true; });
       if (b.hasAttribute("data-s-geupp")) {
@@ -5501,7 +6558,7 @@ class SkolanPanel extends HTMLElement {
     el.id = "skolan-strid";
     el.className = `strid t-${typ}${o.klar ? " seger" : ""}${o.svag ? " svag" : ""}${lugn ? " lugn" : ""}${motFas ? " mot" : ""}${o.miss ? " miss" : ""}${ko ? " ko" : ""}${o.idle ? " idle" : ""}${o.fortsatt ? " fortsatt" : ""}`;
     el.style.setProperty("--varld", o.mon?.varld?.farg || "#5c6bc0");
-    el.innerHTML = `<style>${STRID_CSS}</style>
+    el.innerHTML = `<style>${STRID_CSS}${SFX_CSS}</style>
       <div class="ridaa">${Array.from({ length: 8 }, (_, i) => `<b style="--i:${i}"></b>`).join("")}</div>
       <div class="scen">
         ${stridKuliss(o.mon?.varld?.id || (o.arena ? "arena" : ""))}
@@ -5535,7 +6592,7 @@ class SkolanPanel extends HTMLElement {
         </div>
       </div>`;
     document.body.appendChild(el);
-    const ljud = o.idle ? null : this._stridLjud(typ, o.klar, !motFas ? "" : ko ? "ko" : o.miss ? "miss" : o.mot > 0 ? "traff" : "");
+    const ljud = o.idle ? null : this._stridLjud(typ, o.klar, !motFas ? "" : ko ? "ko" : o.miss ? "miss" : o.mot > 0 ? "traff" : "", o.motAt?.typ || "kraft", o.jagMiss);
     const fart = lugn ? 0.5 : 1, t = (ms) => ms * fart;
     const timers = [], plan = [], t0 = performance.now();
     let pausad = 0, pausade = [];
@@ -5545,8 +6602,11 @@ class SkolanPanel extends HTMLElement {
       timers.push(p.id); plan.push(p);
     };
     const pausa = () => { pausad = performance.now(); plan.forEach((p) => { if (!p.klar) clearTimeout(p.id); }); pausade = (el.getAnimations?.({ subtree: true }) || []).filter((a) => a.playState === "running"); pausade.forEach((a) => a.pause()); };
+    let pausTot = 0;
+    const filmTid = () => (performance.now() - t0 - pausTot) / t(1);
     const spelaVidare = () => {
       const nu = performance.now(), d = nu - pausad;
+      pausTot += d;
       plan.forEach((p) => { if (p.klar) return; p.due += d; p.id = setTimeout(() => { p.klar = true; p.fn(); }, Math.max(0, p.due - nu)); timers.push(p.id); });
       pausade.forEach((a) => a.play()); pausade = [];
     };
@@ -5579,12 +6639,61 @@ class SkolanPanel extends HTMLElement {
       requestAnimationFrame(steg);
     });
     const slut = o.idle ? 0 : o.klar ? 5600 : ko ? 6200 : motFas ? 5000 : 3700;
-    if (o.live && motFas && o.mot > 0 && o.ducka && !o.titta) this._duckaIStrid(el, o, { vid, pausa, spelaVidare, t, t0, livFore: o.livFore });
+    // Effekter: husdjuret andas, anfaller på sitt eget sätt, egen animation per attack, tillstånd (frusen, brinner …) och slowmotion.
+    if (!lugn && !o.idle) {
+      const kamEl = el.querySelector(".kamera"), lag = document.createElement("div");
+      lag.className = "sfx-lager"; kamEl.appendChild(lag);
+      const motor = new SfxMotor(lag);
+      const kropp = el.querySelector(".hjalte .kropp"), figur = el.querySelector(".fiende .figur");
+      kropp?.animate([{ transform: "translateY(0) scale(1,1)" }, { transform: "translateY(-4%) scale(.97,1.04)" }], { duration: 1700, iterations: Infinity, direction: "alternate", easing: "ease-in-out", composite: "add" });
+      const ansikte = (humor) => { if (kropp && o.djur?.art) kropp.innerHTML = ritaDjur(o.djur.art, humor, Math.max(1, o.djur.steg), { form: o.djur.form }); };
+      if (o.djur?.art) vid(450, () => {
+        ansikte("arg");
+        kropp?.animate(sfxArtKrydda(o.djur.art), { duration: t(520), easing: "ease-in-out", composite: "add" });
+        motor.spoke(kropp, ritaDjur(o.djur.art, "arg", Math.max(1, o.djur.steg), { form: o.djur.form }), t(500), true);
+      });
+      if (o.djur?.art) vid(1900, () => ansikte(ko ? "hungrig" : "glad"));
+      if (!o.jagMiss && !(o.svag || o.klar)) vid(1100, () => { pausa(); setTimeout(spelaVidare, 80); });  // träffpaus
+      if (!meteor) { el.classList.add("sfx-egen"); vid(700, () => motor.attack(o.at, { x: 72, y: 56 }, { x: 26, y: 44 }, t(400))); }
+      if (!meteor && !o.jagMiss) vid(1100, () => { const p = motor.pt({ x: 26, y: 44 }); motor.explosion(p.x, p.y, typ, !!(o.svag || o.klar)); });
+      if (typ === "blixt") vid(1150, () => {  // hela skärmen blinkar vitt (blixtskenet satt fast i monstrets ruta)
+        const b = Object.assign(document.createElement("div"), { style: "position:absolute;inset:0;background:#fff;pointer-events:none;z-index:6" });
+        el.appendChild(b);
+        b.animate([{ opacity: 0.85 }, { opacity: 0 }, { opacity: 0.6 }, { opacity: 0 }], { duration: 420, fill: "forwards" }).onfinish = () => b.remove();
+      });
+      if (!o.jagMiss && o.skada > 0) vid(1120, () => motor.status(el.querySelector(".fiende"), figur, typ, t(1500)));
+      if (o.svag || o.klar) vid(1130, () => {  // slowmotion vid svag punkt och avgörande slag
+        pausa(); motor.skala = 0.15;  // DOM står still, partiklarna svävar i slowmotion
+        const kr = document.createElement("div");
+        kr.className = "sfx-kritisk uppe";
+        kr.innerHTML = o.klar ? "AVGÖRANDE SLAG!" : `KRITISK TRÄFF!<small>svag punkt ${o.at.ikon}</small>`;
+        el.querySelector(".scen").appendChild(kr);
+        kr.animate([{ transform: "translate(-50%,-50%) scale(.2) rotate(-8deg)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1.2) rotate(-4deg)", opacity: 1, offset: 0.2 },
+          { transform: "translate(-50%,-50%) scale(1) rotate(-4deg)", opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 1100, fill: "forwards" }).onfinish = () => kr.remove();
+        kamEl.animate([{ transform: getComputedStyle(kamEl).transform }, { transform: "scale(1.6) translate(24%,6%)" }], { duration: 900, fill: "forwards", easing: "ease-out" });
+        setTimeout(() => { kamEl.getAnimations().filter((x) => !(x instanceof CSSAnimation)).forEach((x) => x.cancel()); motor.skala = 1; spelaVidare(); }, 900);
+      });
+      if (o.motDjur?.art && motFas) vid(2850, () => figur?.animate(sfxArtKrydda(o.motDjur.art), { duration: t(520), easing: "ease-in-out", composite: "add" }));
+      if (motFas && o.motAt && !o.miss) { el.classList.add("sfx-egenmot"); vid(2820, () => motor.attack(o.motAt, { x: 26, y: 44 }, { x: 76, y: 58 }, t(330))); }
+      if (motFas && !o.miss && o.mot > 0) vid(3150, () => {
+        if (el.classList.contains("duckat")) return;
+        if (o.djur?.art) { ansikte("aj"); setTimeout(() => ansikte(ko ? "hungrig" : "glad"), t(900)); }
+        navigator.vibrate?.(40);
+        const p = motor.pt({ x: 76, y: 58 }); motor.explosion(p.x, p.y, o.motAt?.typ || "kraft", false);
+        motor.status(el.querySelector(".hjalte"), kropp, o.motAt?.typ || "kraft", t(1200));
+      });
+    }
+    if (o.live && motFas && o.mot > 0 && o.ducka && !o.titta) this._duckaIStrid(el, o, { vid, pausa, spelaVidare, t, t0, filmTid, livFore: o.livFore });
     el.addEventListener("stang", stang);
     if (o.live) {
       const meny = () => { timers.forEach(clearTimeout); this._stridMeny(el, o); };
-      if (o.idle) meny(); else vid(slut, meny);
-      el.addEventListener("click", () => { if (!el.classList.contains("valjer")) meny(); });
+      const filmNamn = o.arena ? "arena" : o.mon?.boss ? "boss" : "karta";
+      if (o.idle) meny(); else vid(slut, () => { this._intr(`film_sedd:${filmNamn}`, slut); meny(); });
+      el.addEventListener("click", () => {
+        if (el.classList.contains("valjer")) return;
+        if (!o.idle) this._intr(`film_hoppad:${filmNamn}`, performance.now() - t0);
+        meny();
+      });
     } else if (o.sedan) {
       vid(slut, o.sedan);
       el.addEventListener("click", () => { timers.forEach(clearTimeout); o.sedan(); });
@@ -5663,7 +6772,7 @@ class SkolanPanel extends HTMLElement {
       e.stopPropagation(); e.preventDefault();
       if (tryckt) return;
       tryckt = true;
-      const ms = (performance.now() - f.t0) / f.t(1);  // tid i filmen
+      const ms = f.filmTid ? f.filmTid() : (performance.now() - f.t0) / f.t(1);  // tid i filmen (utan pauser)
       // Svårt med flit (David): bara ±70 ms runt ögonblicket då ringen når husdjuret (3,1 s) ger perfekt.
       const res = Math.abs(ms - 3100) <= 70 ? "perfekt" : ms >= 2600 ? "bra" : "miss";
       knapp.classList.add(res); ring.remove();
@@ -5675,7 +6784,7 @@ class SkolanPanel extends HTMLElement {
   }
 
   // Korta, egna ljudeffekter med Web Audio (inga ljudfiler).
-  _stridLjud(typ, klar, mot = "") {
+  _stridLjud(typ, klar, mot = "", motTyp = "kraft", jagMiss = false) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
@@ -5700,16 +6809,12 @@ class SkolanPanel extends HTMLElement {
         const k = ac.createBufferSource(), g = ac.createGain();
         g.gain.value = 0.6; k.buffer = b; k.connect(g).connect(ut); k.start(t0 + s);
       };
-      ton(220, 0.05, 0.25, "triangle", 880);
-      ({ eld: () => { brus(1.1, 0.6); ton(160, 1.1, 0.5, "sawtooth", 60); },
-         natur: () => { [0, 0.12, 0.24, 0.36].forEach((d) => ton(900, 1.1 + d, 0.1, "triangle", 1400)); },
-         blixt: () => { brus(1.25, 0.35); ton(1800, 1.2, 0.3, "square", 90); },
-         vatten: () => { ton(300, 1.1, 0.7, "sine", 120); brus(1.3, 0.4); },
-         is: () => { [1760, 1568, 2093, 1760].forEach((f, i) => ton(f, 1.1 + i * 0.09, 0.25, "triangle")); },
-         kraft: () => { ton(80, 1.0, 0.9, "sawtooth", 40); brus(1.4, 0.8); } }[typ] || (() => {}))();
-      ton(120, 1.75, 0.15, "square", 60);
-      if (mot === "traff") { ton(140, 3.0, 0.2, "sawtooth", 50); brus(3.2, 0.25); }
-      if (mot === "miss") ton(600, 3.15, 0.2, "triangle", 1200);
+      sfxLjud(ac, ut, "ladda", 0.3);
+      sfxLjud(ac, ut, "sus", 0.75);
+      sfxLjud(ac, ut, jagMiss ? "miss" : SFX_FARG[typ] ? typ : "smack", 1.1);
+      if (mot) sfxLjud(ac, ut, "sus", 2.85);
+      if (mot === "traff" || mot === "ko") sfxLjud(ac, ut, SFX_FARG[motTyp] ? motTyp : "smack", 3.15);
+      if (mot === "miss") sfxLjud(ac, ut, "miss", 3.15);
       if (mot === "ko") [392, 349, 311, 262].forEach((f, i) => ton(f, 4.0 + i * 0.22, 0.25, "triangle"));
       if (klar) [523, 659, 784, 659, 784, 1047].forEach((f, i) => ton(f, 3.3 + i * 0.14, i === 5 ? 0.6 : 0.13, "square"));
       return { stop: () => { try { ut.gain.setTargetAtTime(0, ac.currentTime, 0.05); } catch (_) {} } };
@@ -10848,6 +11953,32 @@ class SkolanPanel extends HTMLElement {
       }
       this._render();
     }));
+    r.querySelector("#intresse-visa")?.addEventListener("click", async () => {
+      const ruta = r.querySelector("#intresse-ruta");
+      ruta.innerHTML = `<p class="muted">Hämtar…</p>`;
+      try {
+        const res = await this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, op: "intresse_rapport", dagar: 30 }) });
+        const j = await res.json();
+        if (!res.ok) throw new Error(j.message || "Det gick inte.");
+        const S = j.summa || {}, n = (k) => (S[k] || [0, 0])[0], ms = (k) => (S[k] || [0, 0])[1];
+        const film = ["karta", "boss", "lag", "arena"].map((f) => {
+          const sedd = n(`film_sedd:${f}`), hopp = n(`film_hoppad:${f}`), tot = sedd + hopp;
+          return tot ? `<tr><td>🎬 Stridsfilm (${f})</td><td>${tot}</td><td>${Math.round((100 * sedd) / tot)} % tittade klart${hopp ? `, hoppade efter ${(ms(`film_hoppad:${f}`) / hopp / 1000).toFixed(1)} s` : ""}</td></tr>` : "";
+        }).join("");
+        const kraftTot = n("kraft:perfekt") + n("kraft:bra") + n("kraft:ingen");
+        const vyer = Object.entries(S).filter(([k]) => k.startsWith("vy:")).sort((a, b) => b[1][1] - a[1][1]).slice(0, 8)
+          .map(([k, [c, t]]) => `<tr><td>📄 ${esc(k.slice(3))}</td><td>${c}</td><td>${Math.round(t / 60000)} min</td></tr>`).join("");
+        ruta.innerHTML = `<table class="tabell" style="width:100%;font-size:14px;margin-top:8px"><tr><th>Vad</th><th>Antal</th><th>Hur</th></tr>
+          <tr><td>⚔️ Attacker</td><td>${n("attack:karta") + n("attack:boss")}</td><td>${n("attack:boss")} mot världsbossar</td></tr>
+          ${kraftTot ? `<tr><td>⚡ Kraftmätaren</td><td>${kraftTot}</td><td>${n("kraft:perfekt")} perfekta, ${n("kraft:bra")} bra</td></tr>` : ""}
+          ${film}
+          ${n("belon:sedd") + n("belon:hoppad") ? `<tr><td>🎁 Belöningsscenen</td><td>${n("belon:sedd") + n("belon:hoppad")}</td><td>${n("belon:hoppad")} hoppade över</td></tr>` : ""}
+          ${n("ducka:tid:perfekt") + n("ducka:tid:bra") + n("ducka:tid:miss") + n("ducka:fraga:ratt") + n("ducka:fraga:fel") ? `<tr><td>🛡️ Duckningar</td><td>${n("ducka:tid:perfekt") + n("ducka:tid:bra") + n("ducka:tid:miss") + n("ducka:fraga:ratt") + n("ducka:fraga:fel")}</td><td>${n("ducka:tid:perfekt") + n("ducka:fraga:ratt")} lyckade</td></tr>` : ""}
+          ${n("djur:klapp") ? `<tr><td>❤️ Klappat husdjuret</td><td>${n("djur:klapp")}</td><td></td></tr>` : ""}
+          ${n("strid:lamna") ? `<tr><td>🏃 Lämnat striden</td><td>${n("strid:lamna")}</td><td></td></tr>` : ""}
+          ${vyer}</table><p class="muted" style="font-size:12px">Senaste ${j.dagar} dagarna med aktivitet. Bara siffror om vad barnet gör i appen, inget innehåll.</p>`;
+      } catch (err) { ruta.innerHTML = `<p class="fel">${esc(err.message)}</p>`; }
+    });
     r.querySelector("#ducka-lage")?.addEventListener("change", async (e) => {
       try {
         const res = await this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, op: "ducka_lage", lage: e.target.value }) });

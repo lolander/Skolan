@@ -3414,7 +3414,7 @@ def _apply(data: dict, body: dict) -> list[str]:
         elif op == "attack_upp":
             meriter.attack_uppgradera(data, str(body.get("attack") or ""))
         elif op == "attack":
-            meriter.attack(data, str(body.get("attack") or ""))
+            meriter.attack(data, str(body.get("attack") or ""), str(body.get("kraft") or ""))
         elif op == "dryck_kop":
             meriter.dryck_kop(data, str(body.get("dryck") or ""))
         elif op == "energi_kop":
@@ -5528,6 +5528,10 @@ class ExtraView(HomeAssistantView):
                     if not foralder:
                         raise ValueError("Bara föräldrar kan byta steg.")
                     ut = gangertabell.satt_steg(data, int(body.get("steg") or 1))
+                elif op == "intresse_rapport":
+                    if not foralder:
+                        raise ValueError("Bara föräldrar kan se det.")
+                    ut = meriter.intresse_rapport(data, int(body.get("dagar") or 30))
                 elif op == "ducka_lage":  # föräldern väljer hur barnet duckar i striden
                     if not foralder:
                         raise ValueError("Bara föräldrar kan ändra det.")
@@ -5536,6 +5540,8 @@ class ExtraView(HomeAssistantView):
                     ut = {"ducka_lage": data["ducka_lage"]}
                 elif foralder:
                     raise ValueError("Det här gör barnet själv.")
+                elif op == "intresse":
+                    ut = meriter.intresse(data, body.get("h") or [])
                 elif op == "ducka":
                     ut = meriter.ducka(data, str(body.get("resultat") or ""), body.get("svar"))
                 elif op == "hjarn":
