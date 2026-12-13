@@ -42,7 +42,7 @@ from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
 
-from . import ai_lev, backup, omsorg, boende, dagens, extra, gangertabell, hjarngympa, matte, problem, intressen, larare, packa, fraga, meriter, penna, plugg, schemavy, skola, skriv, skrivkrav, tillsammans, utveckling, vanner
+from . import ai_lev, backup, omsorg, boende, dagens, extra, gangertabell, hjarngympa, matte, problem, amnesrum, intressen, larare, packa, fraga, meriter, penna, plugg, schemavy, skola, skriv, skrivkrav, tillsammans, utveckling, vanner
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -1437,7 +1437,7 @@ class StateView(HomeAssistantView):
                 "laxfraga": meriter.laxfraga(data) if not parent else None, "veckokoll": meriter.veckokoll(data), "hjalp": meriter.hjalp_status(data), "handstil": meriter.handstil_status(data), "skriv": skriv.status(data, fraga.alder(data)), "penna": penna.status(data), "studieprofil": plugg.profil(data, fraga.alder(data)), "onskemal": plugg.onskemal(data) if parent else None, "husdjur_stats": meriter.husdjur_stats(data) if parent else None, "riktlinjer": plugg.riktlinjer(data) if parent else None,
                 "boende": boende.status(data, await _foralder_namn(hass) if parent else {}),
                 "packlista": packa.status(data), "lattlast": bool(data.get("lattlast")), "mående": extra.mående_status(data, parent),
-                "matte": {"rekord": (data.get("matte") or {}).get("rekord", {})}, "gange": gangertabell.status(data), "klocka": {"val": _klocka_val(data), "appar": KLOCKA_APPAR, "forhands": _klocka_forhands(data)}, "mattehjalp": matte.status(data, fraga.alder(data)), "problem": problem.status(data, fraga.alder(data)), "hjarn": hjarngympa.status(data, barn), "intressen": intressen.status(data), "skrivkrav": skrivkrav.status(data), "lasflyt": (data.get("lasflyt") or [])[-30:], "syskonlista": [{"id": b["id"], "namn": b["namn"]} for b in conf["barn"] if b["id"] != barn] if not request.get("skolan_bara_barn") else [], "alla_djur": (meriter.DJUR + meriter.PAKET_DJUR) if parent else None, "svaga": plugg.svaga_status(data), "svaga_idag": plugg.svaga_idag(data), "dagens_lista": plugg.dagens_lista(data), "material": meriter.material_fraga(data) if not parent else None,
+                "matte": {"rekord": (data.get("matte") or {}).get("rekord", {})}, "gange": gangertabell.status(data), "klocka": {"val": _klocka_val(data), "appar": KLOCKA_APPAR, "forhands": _klocka_forhands(data)}, "mattehjalp": matte.status(data, fraga.alder(data)), "problem": problem.status(data, fraga.alder(data)), "amnesrum": amnesrum.status(data), "hjarn": hjarngympa.status(data, barn), "intressen": intressen.status(data), "skrivkrav": skrivkrav.status(data), "lasflyt": (data.get("lasflyt") or [])[-30:], "syskonlista": [{"id": b["id"], "namn": b["namn"]} for b in conf["barn"] if b["id"] != barn] if not request.get("skolan_bara_barn") else [], "alla_djur": (meriter.DJUR + meriter.PAKET_DJUR) if parent else None, "svaga": plugg.svaga_status(data), "svaga_idag": plugg.svaga_idag(data), "dagens_lista": plugg.dagens_lista(data), "material": meriter.material_fraga(data) if not parent else None,
                 "lektioner": data.get("lektioner", []), "skolinfo": meriter.skolinfo(data),
                 "kalender": {"antal": len(data.get("skolkalender", []))} if data.get("skolkalender") else None,
                 "lag": lag_st, "lagstrid": meriter.lagstrid_status(data), "lag_marken": meriter.LAG_MARKEN,
@@ -5376,6 +5376,68 @@ class ExtraView(HomeAssistantView):
             return ut
         return self.json({"bocker": await hass.async_add_executor_job(_sidor)})
 
+    async def _rum_ny(self, hass: HomeAssistant, barn: str, path: Path, body: dict, foralder: bool) -> web.Response:
+        """Ämnesrummen: AI gör en kort lektion (text + frågor, eller ord i ett språk) på barnets nivå."""
+        entity = _ai_entitet(hass)
+        if not entity:
+            return self.json_message("Ingen AI är kopplad.", 500)
+        rid, amne, omrade = str(body.get("rum") or ""), str(body.get("amne") or "")[:40], str(body.get("omrade") or "").strip()[:60]
+        if rid not in amnesrum.RUM or not amne or not omrade:
+            return self.json_message("Välj ämne och område.", 400)
+        async with hass.data[DOMAIN]["locks"][barn]:
+            data = await hass.async_add_executor_job(_load, path)
+            if not amnesrum.ai_rakna(data):
+                return self.json_message("Nu har AI:n gjort många lektioner idag. Försök igen i morgon!", 429)
+            await hass.async_add_executor_job(_save, path, data)
+        prov = next((x for x in amnesrum._prov(data, rid) if x["id"] == body.get("prov")), None)
+        instr = amnesrum.prompt(fraga.alder(data), rid, amne, omrade, ", ".join(intressen.lista(data))[:200], prov["dagar"] if prov else None)
+        try:
+            resp = await _ai_anrop(hass, "ai_task", "generate_data", {"task_name": "Läxspelet ämnesrum", "entity_id": entity, "instructions": instr})
+            raw = (resp or {}).get("data")
+            ai = _parse_json(raw if isinstance(raw, str) else json.dumps(raw))
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.warning("Läxspelet: ämnesrum-AI misslyckades: %s", err)
+            return self.json_message("AI:n svarade inte. Försök igen om en stund.", 503)
+        async with hass.data[DOMAIN]["locks"][barn]:
+            data = await hass.async_add_executor_job(_load, path)
+            try:
+                ut = amnesrum.spara(data, rid, amne, omrade, ai if isinstance(ai, dict) else {}, prov["id"] if prov else None)
+            except ValueError as err:
+                return self.json_message(str(err), 400)
+            await hass.async_add_executor_job(_save, path, data)
+        return self.json(ut)
+
+    async def _rum_forklara(self, hass: HomeAssistant, barn: str, path: Path, body: dict, foralder: bool) -> web.Response:
+        """Lär ut till husdjuret: AI bedömer barnets förklaring av ett begrepp och svarar som husdjuret."""
+        entity = _ai_entitet(hass)
+        if not entity:
+            return self.json_message("Ingen AI är kopplad.", 500)
+        rid, kid, text = str(body.get("rum") or ""), str(body.get("id") or ""), " ".join(str(body.get("text") or "").split())[:800]
+        if len(text.split()) < 3:
+            return self.json({"ok": False, "tips": "Förklara lite mer – med egna ord, gärna med ett exempel!", "husdjur": "Hm? Berätta mer! 🤔"})
+        async with hass.data[DOMAIN]["locks"][barn]:
+            data = await hass.async_add_executor_job(_load, path)
+            k = next((x for x in amnesrum._st(data).get("kort", []) if x["id"] == kid and x["rum"] == rid), None)
+            if not k:
+                return self.json_message("Begreppet finns inte.", 400)
+            if not amnesrum.ai_rakna(data):
+                return self.json_message("Nu har AI:n jobbat mycket idag. Försök igen i morgon!", 429)
+            await hass.async_add_executor_job(_save, path, data)
+        djur = (meriter._m(data).get("djur") or {}).get("namn") or "husdjuret"
+        try:
+            resp = await _ai_anrop(hass, "ai_task", "generate_data", {"task_name": "Läxspelet lär ut", "entity_id": entity,
+                                                                      "instructions": amnesrum.forklara_prompt(fraga.alder(data), djur, k["fram"], k["bak"], text)})
+            raw = (resp or {}).get("data")
+            bed = _parse_json(raw if isinstance(raw, str) else json.dumps(raw))
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.warning("Läxspelet: lär ut-AI misslyckades: %s", err)
+            return self.json_message("AI:n svarade inte. Försök igen om en stund.", 503)
+        async with hass.data[DOMAIN]["locks"][barn]:
+            data = await hass.async_add_executor_job(_load, path)
+            ut = amnesrum.forklara_res(data, rid, k["fram"], bed if isinstance(bed, dict) else {}, belona=not foralder)
+            await hass.async_add_executor_job(_save, path, data)
+        return self.json(ut)
+
     async def _matte_ai(self, hass: HomeAssistant, barn: str, path: Path, body: dict) -> web.Response:
         """AI förklarar en formel eller uppställning på barnets nivå (egna exempel, aldrig facit till läxor)."""
         entity = _ai_entitet(hass)
@@ -5418,6 +5480,10 @@ class ExtraView(HomeAssistantView):
         path = _dir(hass, barn)
         if op == "matte_ai":
             return await self._matte_ai(hass, barn, path, body)
+        if op == "rum_ny":
+            return await self._rum_ny(hass, barn, path, body, foralder)
+        if op == "rum_forklara":
+            return await self._rum_forklara(hass, barn, path, body, foralder)
         larm = False
         maende_oro = None
         async with hass.data[DOMAIN]["locks"][barn]:
@@ -5426,6 +5492,12 @@ class ExtraView(HomeAssistantView):
                 if op == "lattlast":
                     data["lattlast"] = bool(body.get("pa"))
                     ut = {"lattlast": data["lattlast"]}
+                elif op == "rum_kort":
+                    ut = amnesrum.kort_svar(data, str(body.get("id") or ""), bool(body.get("kunde")), belona=not foralder)
+                elif op == "rum_uttal":
+                    ut = amnesrum.uttal(data, str(body.get("rum") or ""), bool(body.get("ratt")), belona=not foralder)
+                elif op == "rum_svar":
+                    ut = amnesrum.svar(data, body.get("svar") or [], belona=not foralder)
                 elif op == "prob_ny":
                     ut = problem.nytt(data, fraga.alder(data))
                 elif op == "prob_sok":
@@ -5456,8 +5528,16 @@ class ExtraView(HomeAssistantView):
                     if not foralder:
                         raise ValueError("Bara föräldrar kan byta steg.")
                     ut = gangertabell.satt_steg(data, int(body.get("steg") or 1))
+                elif op == "ducka_lage":  # föräldern väljer hur barnet duckar i striden
+                    if not foralder:
+                        raise ValueError("Bara föräldrar kan ändra det.")
+                    lage = str(body.get("lage") or "tid")
+                    data["ducka_lage"] = lage if lage in meriter.DUCKA_LAGEN else "tid"
+                    ut = {"ducka_lage": data["ducka_lage"]}
                 elif foralder:
                     raise ValueError("Det här gör barnet själv.")
+                elif op == "ducka":
+                    ut = meriter.ducka(data, str(body.get("resultat") or ""), body.get("svar"))
                 elif op == "hjarn":
                     ut = hjarngympa.resultat(data, barn, str(body.get("spel") or ""), int(body.get("raw") or 0), bool(body.get("daglig")))
                 elif op == "matte":

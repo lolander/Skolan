@@ -479,7 +479,13 @@ def butik_lista() -> list[dict]:
         {**x, "pris": 0, "steg": 0, "bara_paket": True, "kalla": "pass", "kan_kopas": False} for x in PASS_SAKER] + [
         {**b["sak"], "pris": 0, "steg": 0, "bara_paket": True, "kalla": "boss", "kan_kopas": False} for b in BOSSAR] + [
         {**x, "pris": 0, "steg": 0, "bara_paket": True, "kalla": "gava", "kan_kopas": False} for x in GAVO_SAKER] + [
-        {**x, "pris": 0, "steg": 0, "bara_paket": True, "kalla": "penna", "kan_kopas": False} for x in PENNA_SAKER]
+        {**x, "pris": 0, "steg": 0, "bara_paket": True, "kalla": "penna", "kan_kopas": False} for x in PENNA_SAKER] + [
+        {**x, "bara_paket": True, "kalla": "amnesrum", "kan_kopas": False} for x in _amnesrum_saker()]
+
+
+def _amnesrum_saker() -> list[dict]:
+    from . import amnesrum  # sent: amnesrum importerar meriter
+    return amnesrum.ALLA_SAKER
 
 
 def ge_sak(data: dict, sak_id: str) -> bool:
@@ -492,7 +498,7 @@ def ge_sak(data: dict, sak_id: str) -> bool:
 
 
 def _sak(sak_id: str) -> dict | None:
-    alla = DJURBUTIK + PAKET_SAKER + RUM_SAKER + PASS_SAKER + GAVO_SAKER + PENNA_SAKER + [b["sak"] for b in BOSSAR]
+    alla = DJURBUTIK + PAKET_SAKER + RUM_SAKER + PASS_SAKER + GAVO_SAKER + PENNA_SAKER + [b["sak"] for b in BOSSAR] + _amnesrum_saker()
     return next((x for x in alla if x["id"] == sak_id), None)
 
 
@@ -2809,6 +2815,23 @@ def attack_uppgradera(data: dict, at_id: str) -> int:
     return niva + 1
 
 
+HJALP_ANDEL = 0.5  # husdjur på de andra våningarna hjälper till på kartan med en egen träff (andel av attackens skada)
+
+
+def hjalpare(data: dict) -> list[dict]:
+    """Husdjuren som bor på en egen våning (inte det aktiva, inte ledsna) och hjälper till i striderna. En per extra våning."""
+    d = _m(data).get("djur") or {}
+    if not d:
+        return []
+    ut = []
+    for v in _vaningar(d):
+        hid = v.get("hid")
+        h = next((x for x in d.get("husdjur", []) if x["id"] == hid), None) if hid and hid != d.get("aktiv") else None
+        if h and _humor(data, h)[0] != "ledsen":
+            ut.append({"hid": h["id"], "namn": h.get("namn") or "Kompis", "art": h.get("art"), "steg": h.get("steg", 1)})
+    return ut[: max(0, lag_max(data) - 1)]
+
+
 def attack(data: dict, at_id: str) -> dict:
     """Husdjuret anfaller nivåns monster. Kostar energi, ger extra skada."""
     m = _m(data)
@@ -2850,6 +2873,7 @@ def attack(data: dict, at_id: str) -> dict:
     if at_id == "a_meteor":  # slumpa hur många meteorer som slår ner
         meteorer = random.randint(METEOR_MIN, METEOR_MAX)
         skada = max(1, round(skada / METEOR_SNITT * meteorer))
+    hjalp = [{**x, "skada": max(1, round(skada * HJALP_ANDEL))} for x in hjalpare(data)]
     hp_fore, kvar_fore = k["hp"], max(0, k["hp"] - k["skada"])
     k["energi"] -= at["energi"]
     if at_id == "a_super":
@@ -2859,6 +2883,12 @@ def attack(data: dict, at_id: str) -> dict:
     k["senaste"] = {"id": at_id, "skada": skada, "svag": svag, "niva": n, "tid": dt_util.now().isoformat(timespec="seconds"), "meteorer": meteorer}
     _rakna(data, "attacker")
     _karta_skada(data, skada)
+    for x in hjalp:  # kompisarna från de andra våningarna slår också (om monstret lever)
+        if k["niva"] > n:
+            x["skada"] = 0
+            continue
+        _karta_skada(data, x["skada"])
+    k["senaste"]["hjalp"] = [x for x in hjalp if x["skada"]]
     klar = k["niva"] > n
     # Monstret slår tillbaka om det överlevde
     miss = not klar and random.random() < MISS_CHANS * (2 if vecko_handelse()["id"] == "tur" else 1)
@@ -2895,11 +2925,98 @@ def attack(data: dict, at_id: str) -> dict:
     k["senaste"].update({"klar": klar or klar2, "mot": mot, "miss": miss, "liv_fore": liv_fore, "liv": k["liv"], "liv_max": liv_max,
                          "skydd": skydd["skydd"], "tillbaka": skydd["tillbaka"], "skold": sk["id"] if sk else "", "laka": laka,
                          "mot_at": {x: mot_at[x] for x in ("id", "ikon", "namn", "typ")} if mot_at else None, "mot_lak": mot_lak, "mot_meteorer": mot_met})
+    # Ducka (2026-12-13): barnet kan ducka för motattacken. Skadan är redan dragen; lyckas duckningen ges den tillbaka (ducka()).
+    k.pop("ducka", None)
+    if mot > 0:
+        lage = data.get("ducka_lage") if data.get("ducka_lage") in DUCKA_LAGEN else "tid"
+        d = {"n": n, "mot": mot, "tid": dt_util.now().isoformat(timespec="seconds"), "lage": lage}
+        info = {"lage": lage}
+        if lage == "fraga":
+            q = ducka_fraga(data)
+            if q:
+                d["svar"] = q["svar"]
+                info.update({"fraga": q["fraga"], "val": q["val"], "sek": DUCKA_FRAGA_SEK})
+            else:
+                d["lage"] = info["lage"] = "tid"  # inget att fråga om: tryck i rätt ögonblick i stället
+        k["ducka"] = d
+        k["senaste"]["ducka"] = info
     k["repriser"] = (k.get("repriser", []) + [{"id": at_id, "niva": n, "hp": hp_fore, "kvar": kvar_fore, "skada": skada,
                                                "svag": svag, "klar": klar or klar2, "tid": k["senaste"]["tid"], "mot": mot,
                                                "miss": miss, "liv_fore": liv_fore, "liv_max": liv_max,
                                                "skydd": skydd["skydd"], "tillbaka": skydd["tillbaka"], "skold": sk["id"] if sk else ""}])[-5:]
     return k["senaste"]
+
+
+DUCKA_LAGEN = ("tid", "fraga")  # tid = tryck i rätt ögonblick (standard), fraga = svara rätt på en snabb fråga
+DUCKA_FONSTER = 25  # sekunder efter attacken som duckningen gäller (filmen visar motattacken efter ca 3 s)
+DUCKA_FRAGA_SEK = 5  # så lång tid barnet har på sig att svara
+
+
+def ducka_fraga(data: dict) -> dict | None:
+    """En snabb fråga från det barnet övar på: en glosa från en nyare lista eller ett gångertal från barnets steg."""
+    par = []
+    idag = dt_util.now().date()
+    for a in data.get("amnen", []):
+        for g in a.get("glosor", []):
+            pp = [x for x in g.get("par", []) if isinstance(x, (list, tuple)) and len(x) >= 2 and str(x[0]).strip() and str(x[1]).strip()]
+            if len(pp) < 4:
+                continue
+            try:
+                gammal = (idag - date.fromisoformat(str(g.get("skapad") or "")[:10])).days > 60
+            except ValueError:
+                gammal = False
+            if not gammal:
+                par.append(pp)
+    if par and random.random() < 0.6:
+        lista = random.choice(par)
+        fram, svar = random.choice(lista)[:2]
+        fel = list(dict.fromkeys(str(x[1]).strip() for x in lista if str(x[1]).strip() != str(svar).strip()))
+        random.shuffle(fel)
+        val = [str(svar).strip()] + fel[:3]
+        random.shuffle(val)
+        return {"fraga": f"Vad betyder ”{str(fram).strip()}”?", "svar": str(svar).strip(), "val": val}
+    from . import gangertabell  # lokal import (gangertabell använder plugg som använder meriter)
+    steg = int((data.get("gange") or {}).get("steg") or 1)
+    tal = sorted({t for s_ in gangertabell.STEG[: max(1, min(steg, len(gangertabell.STEG)))] for t in s_["nya"]}) if steg < 5 else list(range(2, 11))
+    a, b = random.choice(tal), random.randint(2, 10)
+    if random.random() < 0.5:
+        a, b = b, a
+    ratt = a * b
+    fel = {ratt + d for d in (-a, a, -b, b, 1, -1, 10, -10)} - {ratt}
+    fel = [x for x in fel if x > 0]
+    random.shuffle(fel)
+    val = [str(ratt)] + [str(x) for x in fel[:3]]
+    random.shuffle(val)
+    return {"fraga": f"{a} · {b} = ?", "svar": str(ratt), "val": val}
+
+
+def ducka(data: dict, resultat: str = "", svar: str | None = None) -> dict:
+    """Barnet duckade för motattacken. tid: perfekt = ingen skada, bra = halv skada. fraga: rätt svar = ingen skada.
+    Gäller en gång, bara strax efter attacken."""
+    k = _karta(data)
+    d = k.pop("ducka", None)
+    if not d:
+        raise ValueError("Det finns ingen attack att ducka för.")
+    try:
+        gammal = (dt_util.now() - datetime.fromisoformat(d["tid"])).total_seconds() > DUCKA_FONSTER
+    except (KeyError, ValueError):
+        gammal = True
+    if gammal or d.get("n") != k.get("niva"):
+        raise ValueError("För sent att ducka.")
+    mot = int(d.get("mot") or 0)
+    if d.get("lage") == "fraga":
+        ratt = svar is not None and str(svar).strip().casefold() == str(d.get("svar", "")).strip().casefold()
+        res, tillbaka = ("ratt", mot) if ratt else ("fel", 0)
+    else:
+        res = resultat if resultat in ("perfekt", "bra") else "miss"
+        tillbaka = mot if res == "perfekt" else (mot + 1) // 2 if res == "bra" else 0
+    liv, mx = djur_liv(data)
+    k["liv"] = min(mx, liv + tillbaka)
+    sen = k.get("senaste") or {}
+    sen.update({"duckat": res, "liv": k["liv"], "mot_efter": mot - tillbaka})
+    if tillbaka:
+        _rakna(data, "duckningar")
+    return {"resultat": res, "tillbaka": tillbaka, "liv": k["liv"], "liv_max": mx, "svar": d.get("svar") if d.get("lage") == "fraga" else None}
 
 
 # ---------- arenan: husdjur mot husdjur ----------

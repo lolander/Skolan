@@ -409,6 +409,27 @@ const DJUR_UTSEENDE = {
 // Saker som sitter på ögonen i stället för på huvudet
 const PA_OGONEN = new Set(["solglas", "sol_hatt2", "dykmask"]);
 
+
+// Filmkuliss bakom striden: varje värld har sin egen miljö (lager med silhuetter och partiklar som rör sig).
+function stridKuliss(id) {
+  const r = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+  const sl = (a, b) => (a + Math.random() * (b - a)).toFixed(1);
+  const partikel = (n, tecken, klass) => r(n, (i) => `<i class="kp ${klass}" style="left:${sl(0, 100)}%;top:${sl(5, 95)}%;--d:${sl(0, 6)}s;--t:${sl(4, 9)}s;--s:${sl(12, 26)}px">${tecken[i % tecken.length]}</i>`);
+  const rad = (tecken, n, botten, storlek, ljus) => `<div class="krad" style="bottom:${botten}%;font-size:${storlek}px;filter:brightness(${ljus}) saturate(.6)">${r(n, (i) => `<span style="margin-left:${sl(-18, 6)}px;transform:scale(${sl(0.8, 1.25)})">${tecken[i % tecken.length]}</span>`)}</div>`;
+  const lager = {
+    skog: `${rad(["🌲", "🌳", "🌲"], 9, 42, 70, 0.3)}${rad(["🌲", "🌳"], 7, 34, 96, 0.45)}${partikel(12, ["✨"], "flyta")}`,
+    hav: `<div class="kstralar"></div>${rad(["🪸", "🌿", "🪨"], 9, 34, 54, 0.45)}${partikel(16, ["🫧", "○"], "stiga")}${partikel(3, ["🐟", "🐠"], "simma")}`,
+    berg: `<svg class="ksvg" viewBox="0 0 400 200" preserveAspectRatio="none"><polygon points="0,200 0,120 60,60 110,110 170,30 240,105 300,50 360,100 400,80 400,200" fill="#3e2723" opacity=".75"/><polygon points="170,30 190,52 158,50" fill="#eceff1"/><polygon points="300,50 318,70 288,68" fill="#eceff1"/></svg>${partikel(14, ["❄️", "·"], "falla")}`,
+    trask: `<div class="kmane">🌕</div>${rad(["🌾", "🪵", "🍄"], 9, 34, 56, 0.35)}<div class="kdimma"></div><div class="kdimma d2"></div>${partikel(10, ["✨"], "flyta")}`,
+    fabrik: `<div class="kkugg" style="left:6%;top:12%;font-size:110px">⚙️</div><div class="kkugg bak" style="right:4%;top:20%;font-size:80px">⚙️</div><div class="kkugg" style="left:46%;top:4%;font-size:60px">⚙️</div>${partikel(10, ["✦", "⚡"], "gnistra")}`,
+    vulkan: `<svg class="ksvg" viewBox="0 0 400 200" preserveAspectRatio="none"><polygon points="0,200 0,150 120,140 170,50 230,50 280,140 400,150 400,200" fill="#3e1a10" opacity=".85"/><polygon points="170,50 230,50 222,64 178,64" fill="#ff6d00"/></svg><div class="klava"></div>${partikel(18, ["•", "🔥"], "glod")}`,
+    slott: `<div class="kmane">🌘</div><div class="kslott">🏰</div>${partikel(5, ["🦇"], "fladdra")}${partikel(8, ["✨"], "flyta")}`,
+    tid: `${r(6, (i) => `<div class="kklocka" style="left:${sl(0, 85)}%;top:${sl(4, 55)}%;font-size:${sl(36, 80)}px;--t:${sl(8, 20)}s">${["🕰️", "⏰", "⌛", "⏱️"][i % 4]}</div>`)}${partikel(10, ["✦"], "flyta")}`,
+    arena: `<div class="kljus"></div><div class="kljus h"></div>${rad(["🧍", "🙋", "🧍‍♀️", "🙌"], 14, 40, 34, 0.35)}${partikel(10, ["✨", "🎉"], "flyta")}`,
+  }[id] || partikel(10, ["✨"], "flyta");
+  return `<div class="kuliss k-${id || "x"}">${lager}</div>`;
+}
+
 const STRID_CSS = `
 #skolan-strid .mot-fx { position:absolute; inset:0; pointer-events:none; }
 #skolan-strid .mot-fx i { position:absolute; left:50%; top:50%; font-size:30px; font-style:normal; opacity:0; animation:motFx calc(.8s*var(--f,1)) ease-out calc((3s + var(--d))*var(--f,1)) forwards; }
@@ -563,6 +584,137 @@ const STRID_CSS = `
 @keyframes sSkak { 0%,100% { transform:none; } 20% { transform:translate(-10px,6px); } 40% { transform:translate(9px,-7px); } 60% { transform:translate(-7px,-4px); } 80% { transform:translate(6px,5px); } }
 @keyframes sSiffra { 0% { opacity:0; transform:translateY(0); } 8% { opacity:1; transform:translateY(-28px); } 18% { transform:translateY(0); } 26% { transform:translateY(-10px); } 34%,80% { opacity:1; transform:translateY(0); } 100% { opacity:0; } }
 @keyframes sSeger { 0% { opacity:0; transform:scale(.3); } 100% { opacity:1; transform:scale(1); } }
+/* ---------- DUCKA (2026-12-13) ---------- */
+#skolan-strid .ducka-knapp { all:unset; position:absolute; left:50%; bottom:calc(8vh + 120px); transform:translateX(-50%); z-index:9; cursor:pointer; padding:14px 30px; border-radius:40px;
+  font:900 26px system-ui; white-space:nowrap; color:#fff; letter-spacing:1px; background:linear-gradient(#29b6f6,#0277bd); border:4px solid #fff; box-shadow:0 0 0 4px #01579b, 0 0 30px #4fc3f7; text-shadow:2px 2px 0 #01579b;
+  animation:dPuls .35s ease-in-out infinite alternate; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+#skolan-strid .ducka-knapp.perfekt { background:linear-gradient(#ffee58,#f9a825); box-shadow:0 0 0 4px #f57f17, 0 0 40px #ffeb3b; }
+#skolan-strid .ducka-knapp.bra { background:linear-gradient(#81c784,#2e7d32); }
+@keyframes dPuls { to { transform:translateX(-50%) scale(1.08); } }
+#skolan-strid .ducka-ring { position:absolute; left:76%; top:58%; width:min(40vw,200px); height:min(40vw,200px); margin:calc(min(40vw,200px)/-2); border-radius:50%; border:6px solid #ffeb3b; box-shadow:0 0 18px #ffeb3b, inset 0 0 18px #ffeb3b;
+  z-index:5; pointer-events:none; animation:dRing calc(.75s*var(--f)) linear forwards; }
+@keyframes dRing { 0% { transform:scale(2.4); opacity:.2; } 100% { transform:scale(1); opacity:1; } }
+#skolan-strid .ducktext { position:absolute; left:50%; top:30%; transform:translateX(-50%); z-index:9; white-space:nowrap; font:900 30px system-ui; color:#ffeb3b; -webkit-text-stroke:2px #000; paint-order:stroke fill;
+  text-shadow:0 4px 0 rgba(0,0,0,.5), 0 0 20px #ffab00; animation:sSeger .35s cubic-bezier(.2,1.6,.4,1) both, dUt .5s ease-in 2s forwards; pointer-events:none; }
+#skolan-strid .ducktext.miss { color:#ffccbc; font-size:22px; }
+#skolan-strid .ducktext.lag { top:auto; bottom:calc(8vh + 130px); white-space:normal; width:92vw; text-align:center; }
+@keyframes dUt { to { opacity:0; transform:translateX(-50%) translateY(-20px); } }
+#skolan-strid.duckat .motal, #skolan-strid.duckat .mot-fx { display:none; }
+#skolan-strid.duckat .blixtram { animation:kBlixt calc(.28s*var(--f)) ease-out calc(1.08s*var(--f)) !important; }
+#skolan-strid.duckat .hjalte .kropp { animation:sDucka calc(.6s*var(--f)) ease-out calc(3.0s*var(--f)) !important; }
+#skolan-strid.duckat .kotext { display:none; }
+@keyframes sDucka { 0% { transform:none; } 35% { transform:translate(22px,38px) scale(1.1,.6); } 70% { transform:translate(10px,10px) scale(.95,1.05); } 100% { transform:none; } }
+#skolan-strid .ducka-fraga { position:absolute; left:4%; right:4%; top:calc(8vh + 70px); z-index:9; padding:14px; border-radius:14px; background:linear-gradient(#1a237e,#0b1660); border:3px solid #e8eaf6;
+  box-shadow:0 0 0 2px #0b1660, 0 10px 30px rgba(0,0,0,.7); text-align:center; cursor:default; animation:sSeger .3s cubic-bezier(.2,1.6,.4,1) both; }
+#skolan-strid .df-rubrik { font-size:14px; color:#9fa8da; font-weight:700; }
+#skolan-strid .df-fraga { font:900 26px system-ui; margin:8px 0 10px; text-shadow:2px 2px 0 #000; }
+#skolan-strid .df-tid { height:8px; border-radius:4px; background:rgba(255,255,255,.2); overflow:hidden; margin-bottom:10px; }
+#skolan-strid .df-tid div { height:100%; background:linear-gradient(90deg,#ffca28,#ff7043); animation:dfTid linear forwards; }
+@keyframes dfTid { from { width:100%; } to { width:0; } }
+#skolan-strid .df-val { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+#skolan-strid .df-val button { all:unset; cursor:pointer; padding:12px 6px; border-radius:10px; background:#3949ab; border:2px solid #c5cae9; font:800 17px system-ui; color:#fff; text-align:center; touch-action:manipulation; }
+#skolan-strid .df-val button.vald { background:#c62828; } #skolan-strid .df-val button.ratt { background:#2e7d32; border-color:#a5d6a7; }
+/* ---------- FILMLÄGE (2026-12-13): kamera, kuliss, filmband, projektiler, stora siffror ---------- */
+#skolan-strid .kuliss { position:absolute; inset:0; overflow:hidden; pointer-events:none; animation:kKuliss calc(4s*var(--f)) ease-out both; }
+#skolan-strid .kuliss::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, color-mix(in srgb, var(--varld) 70%, #000) 0%, color-mix(in srgb, var(--varld) 30%, #000) 55%, #050510 100%); opacity:.85; }
+#skolan-strid .k-hav::before { background:linear-gradient(180deg,#4fc3f7 0%,#0277bd 30%,#01386b 65%,#020b1f 100%); }
+#skolan-strid .k-skog::before { background:linear-gradient(180deg,#1b5e20 0%,#0d3b12 50%,#04140a 100%); }
+#skolan-strid .k-vulkan::before { background:linear-gradient(180deg,#3e0d00 0%,#bf360c 45%,#2b0a03 100%); }
+#skolan-strid .k-trask::before { background:linear-gradient(180deg,#1a1040 0%,#311b92 45%,#0b0620 100%); }
+#skolan-strid .k-slott::before { background:linear-gradient(180deg,#0d1b2a 0%,#263238 50%,#05080c 100%); }
+#skolan-strid .k-tid::before { background:linear-gradient(180deg,#004d40 0%,#00695c 40%,#001a16 100%); }
+#skolan-strid .k-fabrik::before { background:linear-gradient(180deg,#263238 0%,#455a64 45%,#0b1014 100%); }
+#skolan-strid .k-berg::before { background:linear-gradient(180deg,#5d7b99 0%,#4e342e 60%,#120b08 100%); }
+#skolan-strid .k-arena::before { background:linear-gradient(180deg,#1a237e 0%,#283593 40%,#070b2a 100%); }
+#skolan-strid .krad { position:absolute; left:-4%; right:-4%; display:flex; justify-content:space-between; line-height:1; }
+#skolan-strid .ksvg { position:absolute; left:0; right:0; bottom:36%; width:100%; height:34%; }
+#skolan-strid .kmane { position:absolute; right:10%; top:9%; font-size:64px; filter:drop-shadow(0 0 24px #fff8e1); }
+#skolan-strid .kslott { position:absolute; left:8%; bottom:38%; font-size:150px; filter:brightness(.25) saturate(.2); }
+#skolan-strid .kstralar { position:absolute; inset:0; background:repeating-linear-gradient(100deg, rgba(255,255,255,.10) 0 30px, transparent 30px 90px); mask:linear-gradient(#000, transparent 70%); -webkit-mask:linear-gradient(#000, transparent 70%); animation:kStralar 7s ease-in-out infinite alternate; }
+#skolan-strid .kdimma { position:absolute; left:-20%; right:-20%; bottom:30%; height:18%; background:radial-gradient(ellipse at center, rgba(200,200,255,.25), transparent 70%); animation:kDimma 9s ease-in-out infinite alternate; }
+#skolan-strid .kdimma.d2 { bottom:40%; opacity:.6; animation-duration:13s; animation-direction:alternate-reverse; }
+#skolan-strid .klava { position:absolute; left:0; right:0; bottom:30%; height:10%; background:radial-gradient(ellipse at 50% 100%, rgba(255,109,0,.6), transparent 70%); animation:kPuls 2.4s ease-in-out infinite alternate; }
+#skolan-strid .kljus { position:absolute; left:10%; top:-10%; width:30%; height:80%; background:linear-gradient(rgba(255,255,255,.22), transparent); clip-path:polygon(40% 0,60% 0,100% 100%,0 100%); transform-origin:top; animation:kSvep 5s ease-in-out infinite alternate; }
+#skolan-strid .kljus.h { left:60%; animation-direction:alternate-reverse; }
+#skolan-strid .kkugg { position:absolute; filter:brightness(.35); animation:kSnurr 12s linear infinite; }
+#skolan-strid .kkugg.bak { animation-direction:reverse; }
+#skolan-strid .kklocka { position:absolute; opacity:.35; animation:kSnurr var(--t) linear infinite; }
+#skolan-strid .kp { position:absolute; font-style:normal; font-size:var(--s); color:#fff; opacity:0; animation:var(--namn,kFlyta) var(--t) linear var(--d) infinite; }
+#skolan-strid .kp.flyta { --namn:kFlyta; color:#fff59d; } #skolan-strid .kp.stiga { --namn:kStiga; color:#e1f5fe; }
+#skolan-strid .kp.falla { --namn:kFalla; } #skolan-strid .kp.glod { --namn:kStiga; color:#ffab40; }
+#skolan-strid .kp.gnistra { --namn:kFlyta; color:#ffee58; } #skolan-strid .kp.simma { --namn:kSimma; opacity:.6; filter:brightness(.6); }
+#skolan-strid .kp.fladdra { --namn:kFladdra; filter:brightness(.4); }
+@keyframes kFlyta { 0% { opacity:0; transform:translate(0,0); } 30%,70% { opacity:.9; } 100% { opacity:0; transform:translate(20px,-40px); } }
+@keyframes kStiga { 0% { opacity:0; transform:translateY(40px); } 20% { opacity:.8; } 100% { opacity:0; transform:translateY(-160px); } }
+@keyframes kFalla { 0% { opacity:0; transform:translate(0,-60px); } 20% { opacity:.9; } 100% { opacity:0; transform:translate(-30px,140px); } }
+@keyframes kSimma { 0% { opacity:0; transform:translateX(-60vw); } 15%,85% { opacity:.6; } 100% { opacity:0; transform:translateX(60vw); } }
+@keyframes kFladdra { 0% { opacity:0; transform:translate(-40vw,0); } 20%,80% { opacity:1; } 50% { transform:translate(0,-30px); } 100% { opacity:0; transform:translate(40vw,10px); } }
+@keyframes kSnurr { to { transform:rotate(360deg); } }
+@keyframes kStralar { to { transform:translateX(-40px); } }
+@keyframes kDimma { to { transform:translateX(15%); } }
+@keyframes kPuls { to { opacity:.5; } }
+@keyframes kSvep { from { transform:rotate(-14deg); } to { transform:rotate(14deg); } }
+@keyframes kKuliss { from { transform:scale(1.12); } to { transform:none; } }
+#skolan-strid .scen { background:#050510; }
+#skolan-strid .mark { opacity:.75; }
+/* kameran: allt i striden ligger i .kamera, texterna och menyn utanför */
+#skolan-strid .kamera { position:absolute; inset:0; transform-origin:50% 50%; will-change:transform; animation:kamA calc(3.7s*var(--f)) cubic-bezier(.45,0,.25,1) both; }
+#skolan-strid.mot .kamera { animation-name:kamB; animation-duration:calc(5s*var(--f)); }
+#skolan-strid.ko .kamera { animation-name:kamKo; animation-duration:calc(6.2s*var(--f)); }
+#skolan-strid.seger .kamera { animation-name:kamSeger; animation-duration:calc(5.6s*var(--f)); }
+#skolan-strid.idle .kamera, #skolan-strid.valjer .kamera, #skolan-strid.lugn .kamera { animation:none; transform:none; }
+/* kameran centrerar: M = monstret (26% 44%) → translate(24%,6%), H = husdjuret (76% 58%) → translate(-26%,-8%) */
+@keyframes kamA { 0% { transform:scale(1.22); } 13%,16% { transform:scale(1); } 26% { transform:scale(1.3) translate(-26%,-8%); } 30% { transform:scale(1.4) translate(24%,6%); } 64% { transform:scale(1.32) translate(24%,6%); } 80%,100% { transform:scale(1); } }
+@keyframes kamB { 0% { transform:scale(1.22); } 9.6%,12% { transform:scale(1); } 19% { transform:scale(1.3) translate(-26%,-8%); } 22% { transform:scale(1.4) translate(24%,6%); } 46% { transform:scale(1.32) translate(24%,6%); } 55% { transform:scale(1.08); } 62% { transform:scale(1.38) translate(-26%,-8%); } 78% { transform:scale(1.3) translate(-26%,-8%); } 90%,100% { transform:scale(1); } }
+@keyframes kamKo { 0% { transform:scale(1.22); } 7.7%,9.7% { transform:scale(1); } 15% { transform:scale(1.3) translate(-26%,-8%); } 17.5% { transform:scale(1.4) translate(24%,6%); } 37% { transform:scale(1.32) translate(24%,6%); } 45% { transform:scale(1.08); } 51% { transform:scale(1.45) translate(-26%,-8%); } 85% { transform:scale(1.5) translate(-26%,-8%); } 100% { transform:scale(1.15) translate(-26%,-8%); } }
+@keyframes kamSeger { 0% { transform:scale(1.22); } 8.6%,10.7% { transform:scale(1); } 17% { transform:scale(1.3) translate(-26%,-8%); } 19.5% { transform:scale(1.4) translate(24%,6%); } 50%,66% { transform:scale(1.5) translate(24%,6%); } 76%,100% { transform:scale(1); } }
+#skolan-strid.fortsatt .kamera { animation-delay:calc(-.45s*var(--f)); }
+/* uppställning: monstret högre upp, husdjuret längre fram, båda på plattor */
+#skolan-strid .fiende { top:24%; }
+#skolan-strid .hjalte { top:48%; }
+#skolan-strid .platta { position:absolute; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,.55), rgba(0,0,0,.25) 55%, transparent 72%); box-shadow:inset 0 0 0 3px rgba(255,255,255,.08); }
+#skolan-strid .platta.pf { left:8%; width:36%; height:7%; top:calc(44% + min(14vw,75px) - 3%); }
+#skolan-strid .platta.ph { right:3%; width:calc(min(34vw,170px) + 6%); height:7%; top:calc(48% + min(34vw,170px)*.82); }
+/* intro: monstret faller ner, husdjuret glider in (bara första gången) */
+#skolan-strid:not(.fortsatt):not(.idle) .fiende { animation:kInFiende calc(.7s*var(--f)) cubic-bezier(.3,1.5,.5,1) calc(.15s*var(--f)) both; }
+#skolan-strid:not(.fortsatt):not(.idle) .hjalte .kropp { animation:kInHjalte calc(.6s*var(--f)) ease-out calc(.2s*var(--f)) both; }
+@keyframes kInFiende { from { transform:translateY(-60vh); } }
+@keyframes kInHjalte { from { transform:translateX(60vw); } }
+/* attacken flyger genom luften */
+#skolan-strid .projektil { position:absolute; left:72%; top:56%; font-size:58px; z-index:4; opacity:0; pointer-events:none; filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px var(--pg,#ffeb3b)); animation:kFlyg calc(.32s*var(--f)) cubic-bezier(.5,0,.9,.6) calc(.78s*var(--f)) forwards; }
+#skolan-strid .projektil.t-eld { --pg:#ff6d00; } #skolan-strid .projektil.t-vatten { --pg:#29b6f6; } #skolan-strid .projektil.t-is { --pg:#80deea; }
+#skolan-strid .projektil.t-natur { --pg:#66bb6a; } #skolan-strid .projektil.t-blixt { --pg:#ffee58; } #skolan-strid .projektil.t-kraft { --pg:#ff8a65; }
+#skolan-strid .projektil.mot-p { --pg:#ff5252; animation-name:kFlygMot; animation-delay:calc(2.88s*var(--f)); }
+@keyframes kFlyg { 0% { opacity:0; transform:translate(-50%,-50%) scale(.5) rotate(0); } 15% { opacity:1; } 90% { opacity:1; } 100% { opacity:0; left:26%; top:44%; transform:translate(-50%,-50%) scale(1.5) rotate(-360deg); } }
+@keyframes kFlygMot { 0% { left:26%; top:44%; opacity:0; transform:translate(-50%,-50%) scale(.6); } 15% { opacity:1; } 90% { opacity:1; } 100% { left:76%; top:58%; opacity:0; transform:translate(-50%,-50%) scale(1.4) rotate(360deg); } }
+#skolan-strid .blixtram { position:absolute; inset:-20%; background:#fff; opacity:0; pointer-events:none; z-index:5; animation:kBlixt calc(.28s*var(--f)) ease-out calc(1.08s*var(--f)); }
+#skolan-strid.mot:not(.miss) .blixtram { animation:kBlixt calc(.28s*var(--f)) ease-out calc(1.08s*var(--f)), kBlixtR calc(.3s*var(--f)) ease-out calc(3.15s*var(--f)); }
+#skolan-strid.idle .blixtram, #skolan-strid.idle .projektil { display:none; }
+@keyframes kBlixt { 0% { opacity:.65; } 100% { opacity:0; } }
+@keyframes kBlixtR { 0% { opacity:.5; background:#ff1744; } 100% { opacity:0; background:#ff1744; } }
+/* filmband uppe och nere */
+#skolan-strid .filmband { position:absolute; left:0; right:0; height:0; background:#000; z-index:6; pointer-events:none; animation:kBand calc(.5s*var(--f)) ease-out calc(.1s*var(--f)) forwards; }
+#skolan-strid .filmband.ovre { top:0; } #skolan-strid .filmband.nedre { bottom:0; }
+#skolan-strid.idle .filmband, #skolan-strid.valjer .filmband { animation:none; height:0; transition:height .3s; }
+#skolan-strid.fortsatt .filmband { animation-delay:0s; animation-duration:.2s; }
+@keyframes kBand { to { height:8vh; } }
+#skolan-strid .namnruta { z-index:7; top:calc(8vh + 10px); }
+#skolan-strid .motnamn { z-index:7; top:calc(8vh + 62px); }
+#skolan-strid .vem { z-index:7; top:calc(8vh + 62px); }
+#skolan-strid .meny { z-index:8; }
+#skolan-strid:not(.valjer):not(.idle) .meny { bottom:calc(8vh + 8px); }
+/* stora, tydliga skadesiffror */
+#skolan-strid .tal { font-size:64px; -webkit-text-stroke:3px #000; paint-order:stroke fill; text-shadow:0 6px 0 rgba(0,0,0,.55), 0 0 18px rgba(255,255,255,.45); top:6%; z-index:6; }
+#skolan-strid .tal.svag span { font-size:78px; color:#ffeb3b; text-shadow:0 6px 0 rgba(0,0,0,.55), 0 0 22px #ffab00; }
+#skolan-strid .motal { top:-42%; font-size:56px; }
+#skolan-strid .motal span { animation-delay:calc(3.2s*var(--f) + var(--i)*.05s); }
+#skolan-strid .motal span { color:#ff5252; text-shadow:0 5px 0 rgba(0,0,0,.55), 0 0 18px #ff1744; }
+#skolan-strid .figur { filter:drop-shadow(0 0 16px color-mix(in srgb, var(--varld) 70%, #fff)) drop-shadow(0 10px 8px rgba(0,0,0,.6)); }
+/* sköldbubbla runt husdjuret i stället för en lös ikon */
+#skolan-strid .skold-ikon.hj { right:calc(6% + min(34vw,170px) - 30px); top:46%; font-size:30px; }
+#skolan-strid .hjalte::after { content:""; position:absolute; inset:-8%; border-radius:50%; pointer-events:none; }
+#skolan-strid:has(.skold-ikon.hj) .hjalte::after { border:3px solid rgba(128,216,255,.55); background:radial-gradient(circle, transparent 60%, rgba(128,216,255,.18)); animation:kSkold 2s ease-in-out infinite; }
+@keyframes kSkold { 50% { transform:scale(1.05); opacity:.7; } }
 `;
 
 // Evolution: storleken (Stor, Jätte, Legend) och formen (efter barnets vanor) syns på husdjuret.
@@ -1819,6 +1971,11 @@ class SkolanPanel extends HTMLElement {
       title = "🧩 Problemlösning";
       back = { name: "matterum" };
       body = this._laxaForst(v) || this._problemView();
+    } else if (v.name === "amnesrum") {
+      const R = (this._s.amnesrum || {})[v.rum] || {};
+      title = `${R.ikon || "📚"} ${R.namn || "Rummet"}`;
+      back = v.amne ? { name: "amnesrum", rum: v.rum } : { name: "hem" };
+      body = this._laxaForst(v) || this._amnesrumView();
     } else if (v.name === "minklocka") {
       title = s.kan_valja ? `⏰ ${esc(s.namn)}s klocka` : "⏰ Min klocka";
       back = { name: "hem" };
@@ -2904,6 +3061,104 @@ class SkolanPanel extends HTMLElement {
       ${r.forslag && r.strategi && r.forslag !== r.strategi ? `<div class="small">Du valde ${esc(ST[r.strategi]?.namn || "")}. ${esc(ST[r.forslag]?.namn || "")} brukar också funka bra här.</div>` : ""}
       ${r.ny_niva ? `<div class="lar-beloning">${r.ok ? "🎉 Du gick upp till" : "Vi provar"} nivå ${r.ny_niva}!</div>` : ""}${r.p ? `<div class="lar-beloning">+${r.p} ⭐</div>` : `<div class="small muted">${r.losta_idag || 0}/${P.mal || 3} lösta idag</div>`}
       <div class="actions"><button class="primary" id="pl-ny">▶️ Nästa problem</button><button id="pl-klar">Klar för idag</button></div>`;
+  }
+
+  _kanLyssna() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+
+  // Taligenkänning i webbläsaren (uttal och "prata i stället"). Ger texten eller null.
+  _lyssna(kod) {
+    return new Promise((klar) => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return klar(null);
+      const r = new SR();
+      r.lang = kod; r.interimResults = false; r.maxAlternatives = 5;
+      let svar = null;
+      r.onresult = (e) => { svar = [...e.results[0]].map((x) => x.transcript); };
+      r.onerror = () => klar(null);
+      r.onend = () => klar(svar);
+      try { r.start(); } catch (e) { klar(null); }
+    });
+  }
+
+  _likt(a, b) {
+    const n = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N} ]/gu, "").trim();
+    a = n(a); b = n(b);
+    if (!a || !b) return 0;
+    if (a === b || a.includes(b)) return 1;
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return 1 - d[a.length][b.length] / Math.max(a.length, b.length);
+  }
+
+  // ---------- Ämnesrummen: Språk, NO, SO ----------
+  _amnesrumView() {
+    const v = this._view, R = (this._s.amnesrum || {})[v.rum] || {}, A = this._s.amnesrum?._aktuell, barn = !this._s.kan_valja;
+    const lek = v.lek || (A && A.rum === v.rum && !A.res && v.fortsatt ? A : null);
+    if (v.laddar) return `<div class="card center"><div style="font-size:46px">${R.ikon || "📚"}</div><b>Gör en lektion om ${esc(v.omrade || "")} …</b><div class="small muted">Det tar några sekunder.</div></div>`;
+    if (lek) {
+      const res = v.res;
+      const fr = lek.fragor.map((f, i) => {
+        const r = res?.rader?.[i];
+        return `<div class="card"><b>${i + 1}. ${esc(f.fraga)}</b> <button class="mini" data-ar-las="${esc(f.fraga)}">🔊</button>
+          ${f.alt.map((a, j) => `<button class="row ${r ? (j === r.svar ? "pl-ratt" : j === r.gissning ? "pl-fel" : "") : v.val?.[i] === j ? "primary" : ""}" data-ar-val="${i}:${j}" ${r ? "disabled" : ""}>${esc(a)}</button>`).join("")}
+          ${r && r.varfor ? `<div class="small">${r.ratt ? "✅" : "💡"} ${esc(r.varfor)}</div>` : ""}</div>`;
+      }).join("");
+      const innehall = lek.ord ? `<div class="card"><b>${esc(lek.rubrik)}</b>${lek.forklaring ? `<div class="small">${esc(lek.forklaring)}</div>` : ""}
+          <table class="ar-ord">${lek.ord.map((o) => `<tr><td><button class="mini" data-ar-sag="${esc(o.ord)}">🔊</button>${this._kanLyssna() ? `<button class="mini" data-ar-uttal="${esc(o.ord)}" data-kod="${esc(lek.sprak)}">🎤</button>` : ""} <b>${esc(o.ord)}</b>${v.uttal?.[o.ord] ? ` ${v.uttal[o.ord]}` : ""}</td><td>${esc(o.sv)}</td></tr>`).join("")}</table>
+          <div class="small muted">Tryck 🔊 och lyssna${this._kanLyssna() ? ", tryck 🎤 och säg ordet själv" : " och säg orden högt efter rösten"}.</div></div>`
+        : `<div class="card"><div class="center" style="font-size:54px">${esc(lek.bild || R.ikon || "")}</div><b style="font-size:19px">${esc(lek.rubrik)}</b> <button class="mini" id="ar-las-text">🔊 Läs upp</button>
+          <div class="ar-text">${esc(lek.text).split("\n\n").map((p) => `<p>${p}</p>`).join("")}</div></div>
+          ${(lek.begrepp || []).length ? `<div class="card"><b>🔑 Viktiga begrepp</b>${lek.begrepp.map((b) => `<div class="small"><b>${esc(b.ord)}</b> – ${esc(b.betyder)}</div>`).join("")}</div>` : ""}`;
+      return `<div class="small muted">${esc(lek.amne)} · ${esc(lek.omrade)}</div>${innehall}<h3>Frågor</h3>${fr}
+        ${res ? `<div class="card hjalp-kort center"><div class="score">${res.ratt} av ${res.av} rätt</div>${res.p ? `<div class="lar-beloning">+${res.p} ⭐</div>` : ""}${res.xp ? `<div class="small">+${res.xp} XP${res.ny_niva ? ` · 🎉 Nivå ${res.ny_niva}!` : ""}${res.prov ? ` · 📝 Räknas som provplugg` : ""}</div>` : ""}${res.studier ? `<div class="small">🔥 Räknas som dagens plugg!</div>` : res.laxa_forst ? `<div class="small">Gör läxan, så räknas det som dagens plugg.</div>` : ""}</div>
+          <div class="actions"><button class="primary" id="ar-igen">▶️ En lektion till</button><button id="ar-tillbaka">Välj något annat</button></div>`
+          : `<div class="actions"><button class="primary" id="ar-svara" ${lek.fragor.every((_, i) => v.val?.[i] != null) ? "" : "disabled"}>Rätta</button></div>`}`;
+    }
+    const amnen = R.amnen || [];
+    const djur = this._s.meriter?.djur;
+    if (v.lage === "kort") {
+      const K = R.kort_idag || [], k = K[v.ki || 0];
+      if (!k) return `<div class="card hjalp-kort center"><div style="font-size:42px">🎉</div><b>Alla kort repeterade!</b><div class="small">De kommer tillbaka om några dagar så att de fastnar.</div></div><div class="actions"><button class="primary" id="ar-hub">Tillbaka till rummet</button></div>`;
+      return `<div class="small muted">Kort ${(v.ki || 0) + 1} av ${K.length} · ${esc(k.amne)}</div>
+        <div class="card center ar-kort"><div style="font-size:26px;font-weight:700">${esc(k.fram)}</div>
+          <div><button class="mini" data-ar-sag="${esc(k.fram)}" data-kod="${esc(k.sprak || "sv-SE")}">🔊</button>${k.sprak && this._kanLyssna() ? ` <button class="mini" data-ar-uttal="${esc(k.fram)}" data-kod="${esc(k.sprak)}">🎤 Säg det</button>` : ""}</div>
+          ${v.uttalRes ? `<div class="small">${esc(v.uttalRes)}</div>` : ""}
+          ${v.visa ? `<div style="font-size:20px;margin-top:10px">${esc(k.bak)}</div>` : `<div class="small muted" style="margin-top:8px">${k.sprak ? "Vad betyder det på svenska?" : "Vad betyder begreppet? Tänk eller säg det högt först."}</div>`}</div>
+        <div class="actions">${v.visa ? `<button class="primary" data-ar-kunde="1">✅ Jag kunde</button><button data-ar-kunde="0">🔁 Inte än</button>` : `<button class="primary" id="ar-visa">Visa svaret</button>`}</div>`;
+    }
+    if (v.lage === "lar") {
+      const B = R.begrepp || [], b = v.lar || B[Math.floor(Math.random() * B.length)];
+      v.lar = b;
+      if (!b) return `<div class="card">Gör en lektion först, så finns det begrepp att lära ut.</div>`;
+      const fx = v.larRes;
+      return `<div class="card center"><div style="font-size:54px">${djur ? esc(djur.art || "🐾") : "🐾"}</div>
+          <div class="ar-bubbla">${fx?.husdjur ? esc(fx.husdjur) : `Vad betyder <b>${esc(b.fram)}</b>? Kan du förklara för mig? 🥺`}</div></div>
+        ${fx ? `<div class="card">${fx.ok ? "✅ " : "💡 "}${fx.bra ? `<b>Bra:</b> ${esc(fx.bra)}<br>` : ""}${fx.tips ? `<b>Tips:</b> ${esc(fx.tips)}` : ""}${fx.p ? `<div class="lar-beloning">+${fx.p} ⭐</div>` : ""}${fx.xp ? `<div class="small">+${fx.xp} XP i rummet</div>` : ""}</div>` : ""}
+        ${fx?.ok ? `<div class="actions"><button class="primary" id="ar-lar-ny">🐾 Ett begrepp till</button><button id="ar-hub">Klar</button></div>` : `
+        <textarea id="ar-lar-text" rows="4" style="width:100%" placeholder="Förklara med egna ord, gärna med ett exempel …">${esc(v.larText || "")}</textarea>
+        <div class="actions"><button class="primary" id="ar-lar-skicka" ${v.larVantar ? "disabled" : ""}>${v.larVantar ? "🐾 Lyssnar …" : "🐾 Lär ut"}</button>${this._kanLyssna() ? `<button id="ar-lar-prata">🎙️ Prata i stället</button>` : ""}<button class="ghost" id="ar-lar-annat">Annat begrepp</button></div>`}
+        <div class="small muted">Att förklara för någon annan är ett av de bästa sätten att lära sig.</div>`;
+    }
+    if (v.amne != null) {
+      const a = amnen[v.amne] || {};
+      return `<div class="card"><b>${esc(a.namn || "")}</b> – välj vad du vill lära dig om:
+        <div class="ar-chips">${(a.omraden || []).map((o) => `<button class="mini ${v.omrade === o ? "primary" : ""}" data-ar-omr="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+        <input id="ar-eget" class="bk-in" placeholder="…eller skriv något eget (t.ex. det ni läser i skolan nu)" value="${esc(v.eget || "")}">
+        <div class="actions"><button class="primary" id="ar-start" ${barn ? "" : "disabled"}>▶️ Starta lektionen</button></div>
+        ${barn ? "" : `<div class="small muted">Lektionerna gör barnet själv.</div>`}</div>
+        ${a.id && (a.glosor || a.bocker) ? `<button class="card mr-kort" data-meny='${esc(JSON.stringify({ name: "amne", amne: a.id }))}'><span class="mr-ikon">📒</span><span><b>Ditt material i ${esc(a.namn)}</b><br><span class="small muted">${a.glosor ? `${a.glosor} glosor ` : ""}${a.bocker ? `${a.bocker} böcker/texter` : ""}</span></span></button>` : ""}`;
+    }
+    const N = R.niva || { niva: 1, xp: 0, fran: 0, nasta: 30, marke: "" };
+    const pct = N.nasta ? Math.round(100 * (N.xp - N.fran) / (N.nasta - N.fran)) : 100;
+    const toppen = `<div class="card"><b>${R.ikon} Nivå ${N.niva} · ${esc(N.marke)}</b><div class="ar-xp"><i style="width:${pct}%"></i></div>
+        <div class="small muted">${N.nasta ? `${N.xp} / ${N.nasta} XP till nästa nivå` : "Högsta nivån!"} · ${(R.saker || []).map((x) => `<span title="${esc(x.namn)} (nivå ${x.rum_niva})">${x.har ? x.ikon : "🔒"}</span>`).join(" ")} till husdjurets rum</div></div>
+      ${(R.prov || []).map((pv) => `<button class="card mr-kort ar-prov" data-ar-prov="${esc(pv.id)}"><span class="mr-ikon">📝</span><span><b>Prov i ${esc(pv.amne)} ${pv.dagar === 0 ? "idag" : pv.dagar === 1 ? "i morgon" : `om ${pv.dagar} dagar`}</b><br><span class="small muted">${esc(pv.omrade)} – öva inför provet</span></span></button>`).join("")}
+      ${(R.kort_idag || []).length ? `<button class="card mr-kort" id="ar-kort"><span class="mr-ikon">🔁</span><span><b>Repetera ${R.kort_idag.length} kort</b><br><span class="small muted">Ord och begrepp från dina lektioner, så att de fastnar</span></span></button>` : ""}
+      ${(R.begrepp || []).length && djur ? `<button class="card mr-kort" id="ar-lar"><span class="mr-ikon">🐾</span><span><b>Lär ut till ${esc(djur.namn)}${R.forklarat_idag ? " ✅" : ""}</b><br><span class="small muted">Förklara ett begrepp med egna ord – prata eller skriv</span></span></button>` : ""}`;
+    return `${toppen}<p class="small">${esc(R.text || "")}. Välj ett ämne – sedan gör AI:n en kort lektion på din nivå, med uppläsning och frågor.${R.klar_idag ? " ✅ Klar idag!" : " Klarar du en lektion idag får du ⭐."}</p>
+      ${A && A.rum === v.rum && !A.res ? `<button class="card mr-kort" id="ar-fortsatt"><span class="mr-ikon">⏯️</span><span><b>Fortsätt: ${esc(A.rubrik)}</b><br><span class="small muted">${esc(A.amne)} · ${esc(A.omrade)}</span></span></button>` : ""}
+      ${amnen.map((a, i) => `<button class="card mr-kort" data-ar-amne="${i}"><span class="mr-ikon">${R.ikon || "📚"}</span><span><b>${esc(a.namn)}</b><br><span class="small muted">${esc((a.omraden || []).slice(0, 3).join(" · "))} …</span></span></button>`).join("")}`;
   }
 
   // Barnet väljer vad Läxspelet visar på pixelklockan
@@ -4014,6 +4269,7 @@ class SkolanPanel extends HTMLElement {
       ${grupp("Rummen", [
         l({ name: "matterum" }, "🧮", `Matterummet${barn && s.gange && !s.gange.idag ? " 🆕" : ""}`),
         l({ name: "lasrum" }, "📚", "Läs- och skrivrummet"),
+        ...Object.entries(s.amnesrum || {}).filter(([k]) => !k.startsWith("_")).map(([k, R]) => l({ name: "amnesrum", rum: k }, R.ikon, `${R.namn}${R.klar_idag ? " ✅" : ""}`)),
       ])}
       ${grupp("Mer", [
         l({ name: "hjarn" }, "🧠", `Hjärngympa${barn && s.hjarn && !s.hjarn.klar ? " 🆕" : ""}`),
@@ -4068,7 +4324,9 @@ class SkolanPanel extends HTMLElement {
           <div>🤝 Kompisar: ${h.kompisar.length ? h.kompisar.map(esc).join(", ") : "inga än"}</div>
           <div>📊 ${Object.entries(R).map(([k, t]) => `${h.raknare[k] || 0} ${t}`).join(" · ")}</div>
           ${h.skapad ? `<div class="muted">Skaffad ${esc(h.skapad.slice(0, 10))}</div>` : ""}
-          <button class="mini" data-djur-story="${h.art}" data-mitt="${h.id}">📖 Story</button></div></details>`).join("")}</div>`;
+          <button class="mini" data-djur-story="${h.art}" data-mitt="${h.id}">📖 Story</button></div></details>`).join("")}</div>
+      <div class="row static"><span>🛡️ <b>Ducka i striden</b><br><span class="muted small">Hur ${esc(s.namn)} duckar för monstrens motattacker</span></span>
+        <select id="ducka-lage">${[["tid", "Tryck i rätt ögonblick"], ["fraga", "Svara rätt på en fråga (glosor/gånger)"]].map(([k, t]) => `<option value="${k}" ${(s.data?.ducka_lage || "tid") === k ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
   }
 
   _djurStoryView() {
@@ -5010,7 +5268,7 @@ class SkolanPanel extends HTMLElement {
     const nasta = () => {
       if (i >= turer.length) return;
       const tur = turer[i++];
-      this._strid(this._arenaO(h, tur, { vem: `${x.vem} mot ${h.mot_namn} · tur ${i}/${turer.length}`, fortsatt: i > 1, efter: i < turer.length ? nasta : null }));
+      this._strid(this._arenaO(h, tur, { vem: `${x.vem} mot ${h.mot_namn} · tur ${i}/${turer.length}`, fortsatt: i > 1, sedan: i < turer.length ? nasta : null }));
     };
     nasta();
   }
@@ -5034,10 +5292,12 @@ class SkolanPanel extends HTMLElement {
       const motFas = !sen.klar && sen.liv_max != null && sen.liv_fore != null;
       const motAt = sen.mot_at || { ikon: fore.mon.ikon, namn: "Motattack", typ: "kraft" };
       const h = [{ sida: "lag", i: 0, mal_sida: "de", mal: 0, atObj: { ...x, ikon: x.id === "a_meteor" ? "☄️" : x.ikon }, skada: sen.skada ?? x.nu, svag: sen.svag ?? x.svag }];
+      (sen.hjalp || []).forEach((k, j) => h.push({ sida: "lag", i: j + 1, mal_sida: "de", mal: 0, atObj: { ikon: "🤝", namn: `${k.namn} hjälper till`, typ: x.typ }, skada: k.skada }));
       if (motFas) h.push({ sida: "de", i: 0, mal_sida: "lag", mal: 0, atObj: { ...motAt, ikon: motAt.id === "a_meteor" ? "☄️" : motAt.ikon },
         skada: sen.mot || 0, miss: !!sen.miss, skydd: sen.miss ? "" : sen.skydd, tillbaka: sen.tillbaka });
       const film = this._lagFilm({ lag_namn: "", de_namn: `${fore.mon.varld?.ikon || "👑"} ${fore.mon.namn}`,
-        lag: [{ namn: djur.namn, art: djur.art, steg: djur.steg, liv: sen.liv_fore ?? 1, max: sen.liv_max ?? 1 }],
+        lag: [{ namn: djur.namn, art: djur.art, steg: djur.steg, liv: sen.liv_fore ?? 1, max: sen.liv_max ?? 1 },
+          ...(sen.hjalp || []).map((k) => ({ namn: k.namn, art: k.art, steg: k.steg, liv: 1, max: 1 }))],
         de: [{ namn: fore.mon.namn, ikon: fore.mon.ikon, boss: true, liv: fore.kvar, max: fore.hp }] },
         { h, slut: sen.klar ? "vinst" : null }, { slut: { vinst: ["👑 SEGER!", `${fore.mon.namn} är besegrad!`] } });
       await laddat;
@@ -5046,8 +5306,9 @@ class SkolanPanel extends HTMLElement {
       return true;
     }
     this._strid({ at: x, djur, ...fore, skada: sen.skada ?? x.nu, svag: sen.svag ?? x.svag, klar: !!sen.klar,
-      mot: sen.mot || 0, miss: !!sen.miss, livFore: sen.liv_fore, livMax: sen.liv_max, live: true, fortsatt, laddat,
+      mot: sen.mot || 0, miss: !!sen.miss, livFore: sen.liv_fore, livMax: sen.liv_max, live: true, fortsatt, laddat, ducka: sen.ducka,
       skydd: sen.skydd, tillbaka: sen.tillbaka, skold: sen.skold, meteorer: sen.meteorer, motAt: sen.mot_at, motLak: sen.mot_lak });
+    if ((sen.hjalp || []).length) this._msg = { type: "ok", text: sen.hjalp.map((k) => `🤝 ${k.art || ""} ${k.namn} hjälpte till: +${k.skada} skada`).join(" · ") };
     await laddat;
     return true;
   }
@@ -5243,8 +5504,9 @@ class SkolanPanel extends HTMLElement {
     el.innerHTML = `<style>${STRID_CSS}</style>
       <div class="ridaa">${Array.from({ length: 8 }, (_, i) => `<b style="--i:${i}"></b>`).join("")}</div>
       <div class="scen">
-        <div class="mark"></div>
-        <div class="namnruta">${o.at.ikon} ${esc(o.at.namn)}</div>${o.vem ? `<div class="vem">📺 ${esc(o.vem)}</div>` : ""}
+        ${stridKuliss(o.mon?.varld?.id || (o.arena ? "arena" : ""))}
+        <div class="kamera">
+        <div class="mark"></div><div class="platta pf"></div><div class="platta ph"></div>
         <div class="fiende ${o.motDjur ? "djur-fiende" : ""}"><div class="bosshp"><div style="width:${(o.kvar / o.hp) * 100}%"></div><span class="hpnum">${o.kvar}/${o.hp}</span></div><div class="figur">${o.motDjur ? ritaDjur(o.motDjur.art, ko ? "glad" : o.klar ? "hungrig" : "glad", o.motDjur.steg, {}) : o.mon?.ikon || "👾"}</div><div class="fx">${meteor ? meteorFx : effekt}</div>
           <div class="tal ${o.svag ? "svag" : ""} ${o.jagMiss ? "jagmiss" : ""}">${siffror}${o.svag ? "<small>SVAG PUNKT!</small>" : ""}</div></div>
         ${o.skold ? `<div class="skold-ikon hj">${skoldIk(o.skold)}</div>` : ""}${o.motSkold ? `<div class="skold-ikon fi">${skoldIk(o.motSkold)}</div>` : ""}
@@ -5253,6 +5515,12 @@ class SkolanPanel extends HTMLElement {
         <div class="hjalte"><div class="kropp">${o.djur ? ritaDjur(o.djur.art, ko ? "hungrig" : "glad", Math.max(1, o.djur.steg), { form: o.djur.form }) : "🐾"}</div>
           ${motFas && o.motAt && !o.miss ? `<div class="mot-fx">${Array.from({ length: 9 }, (_, i) => `<i style="--v:${i * 40}deg;--d:${(i * 0.04).toFixed(2)}s">${o.motAt.id === "a_meteor" ? "☄️" : o.motAt.ikon}</i>`).join("")}</div>` : ""}
           ${motFas ? `<div class="tal motal">${o.miss ? "<span>MISS!</span>" : String(o.mot).split("").map((c, i) => `<span style="--i:${i}">${c}</span>`).join("")}</div>` : ""}</div>
+        ${o.idle ? "" : `<div class="projektil t-${typ}">${meteor ? "☄️" : o.at.ikon}</div>`}
+        ${motFas && o.motAt && !o.miss ? `<div class="projektil mot-p">${o.motAt.id === "a_meteor" ? "☄️" : o.motAt.ikon}</div>` : ""}
+        <div class="blixtram"></div>
+        </div>
+        <div class="filmband ovre"></div><div class="filmband nedre"></div>
+        <div class="namnruta">${o.at.ikon} ${esc(o.at.namn)}</div>${o.vem ? `<div class="vem">📺 ${esc(o.vem)}</div>` : ""}
         ${motFas ? `<div class="motnamn">${o.motAt ? `${esc(o.mon?.namn || "")} använder ${o.motAt.ikon} ${esc(o.motAt.namn)}!` : `${o.mon?.ikon || "👾"} ${esc(o.mon?.boss ? o.mon.namn : "Monstret")} slår tillbaka!`}</div>` : ""}
         ${motFas && o.motLak ? `<div class="motlak">🌸 +${o.motLak} ❤️</div>` : ""}
         ${ko ? `<div class="kotext">😵 ${esc(o.djur?.namn || "Husdjuret")} orkar inte mer<small>${o.jagIn ? `🔄 ${esc(o.jagIn.namn)} hoppar in!` : o.arena ? "Förlust · +2 🏆 · bra kämpat!" : "Plugga för att få tillbaka liv ❤️"}</small></div>` : ""}
@@ -5269,8 +5537,19 @@ class SkolanPanel extends HTMLElement {
     document.body.appendChild(el);
     const ljud = o.idle ? null : this._stridLjud(typ, o.klar, !motFas ? "" : ko ? "ko" : o.miss ? "miss" : o.mot > 0 ? "traff" : "");
     const fart = lugn ? 0.5 : 1, t = (ms) => ms * fart;
-    const timers = [];
-    const vid = (ms, fn) => timers.push(setTimeout(fn, t(ms)));
+    const timers = [], plan = [], t0 = performance.now();
+    let pausad = 0, pausade = [];
+    const vid = (ms, fn) => {
+      const p = { due: t0 + t(ms), fn, klar: false };
+      p.id = setTimeout(() => { p.klar = true; fn(); }, t(ms));
+      timers.push(p.id); plan.push(p);
+    };
+    const pausa = () => { pausad = performance.now(); plan.forEach((p) => { if (!p.klar) clearTimeout(p.id); }); pausade = (el.getAnimations?.({ subtree: true }) || []).filter((a) => a.playState === "running"); pausade.forEach((a) => a.pause()); };
+    const spelaVidare = () => {
+      const nu = performance.now(), d = nu - pausad;
+      plan.forEach((p) => { if (p.klar) return; p.due += d; p.id = setTimeout(() => { p.klar = true; p.fn(); }, Math.max(0, p.due - nu)); timers.push(p.id); });
+      pausade.forEach((a) => a.play()); pausade = [];
+    };
     vid(1750, () => {
       el.querySelectorAll(".hpbar div, .bosshp div").forEach((x) => { x.style.width = `${(efter / o.hp) * 100}%`; });
       const num = el.querySelectorAll(".hpnum"), start = performance.now();
@@ -5289,28 +5568,109 @@ class SkolanPanel extends HTMLElement {
       this._render();
     };
     if (motFas && o.mot > 0) vid(3250, () => {
-      el.querySelector(".hpbar.liv div").style.width = `${(livEfter / o.livMax) * 100}%`;
+      const le = el._livEfter ?? livEfter;
+      el.querySelector(".hpbar.liv div").style.width = `${(le / o.livMax) * 100}%`;
       const num = el.querySelector(".livnum"), start = performance.now();
       const steg = (nu) => {
         const f = Math.min(1, (nu - start) / t(700));
-        num.textContent = `${Math.round(o.livFore - (o.livFore - livEfter) * f)}/${o.livMax}`;
+        num.textContent = `${Math.round(o.livFore - (o.livFore - le) * f)}/${o.livMax}`;
         if (f < 1) requestAnimationFrame(steg);
       };
       requestAnimationFrame(steg);
     });
     const slut = o.idle ? 0 : o.klar ? 5600 : ko ? 6200 : motFas ? 5000 : 3700;
+    if (o.live && motFas && o.mot > 0 && o.ducka && !o.titta) this._duckaIStrid(el, o, { vid, pausa, spelaVidare, t, t0, livFore: o.livFore });
     el.addEventListener("stang", stang);
     if (o.live) {
       const meny = () => { timers.forEach(clearTimeout); this._stridMeny(el, o); };
       if (o.idle) meny(); else vid(slut, meny);
       el.addEventListener("click", () => { if (!el.classList.contains("valjer")) meny(); });
-    } else if (o.efter) {
-      vid(slut, o.efter);
-      el.addEventListener("click", () => { timers.forEach(clearTimeout); o.efter(); });
+    } else if (o.sedan) {
+      vid(slut, o.sedan);
+      el.addEventListener("click", () => { timers.forEach(clearTimeout); o.sedan(); });
     } else {
       vid(slut, stang);
       el.addEventListener("click", stang);
     }
+  }
+
+  // Ducka för motattacken: tryck i rätt ögonblick (standard) eller svara rätt på en snabb fråga (föräldern väljer).
+  // Servern har redan dragit skadan; lyckas duckningen ger servern tillbaka den (op ducka, gäller en gång).
+  _duckaIStrid(el, o, f) {
+    const kam = el.querySelector(".kamera"), scen = el.querySelector(".scen");
+    const skicka = (extra) => this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ barn: this._s.barn, op: "ducka", ...extra }) }).then((r) => r.ok ? r.json() : null).catch(() => null);
+    const visaResultat = (r) => {
+      if (!r) return;
+      const kvar = o.mot - (r.tillbaka || 0);
+      el._livEfter = Math.max(0, o.livFore - kvar);
+      const txt = Object.assign(document.createElement("div"), { className: "ducktext" });
+      if (r.tillbaka >= o.mot) {
+        if (kam) kam.style.animationName = getComputedStyle(kam).animationName;  // kameran fortsätter som den var
+        el.classList.add("duckat"); el.classList.remove("ko");
+        txt.innerHTML = r.resultat === "ratt" ? "✅ Rätt! DUCKADE! 🛡️" : "⚡ PERFEKT! DUCKADE! 🛡️";
+      } else if (r.tillbaka > 0) {
+        if (kam) kam.style.animationName = getComputedStyle(kam).animationName;
+        if (el._livEfter > 0) el.classList.remove("ko");
+        el.classList.add("halvduckat");
+        const m = el.querySelector(".motal");
+        if (m) m.innerHTML = String(kvar).split("").map((c, i) => `<span style="--i:${i}">${c}</span>`).join("");
+        txt.innerHTML = "👍 Nästan! Halv skada";
+      } else {
+        txt.innerHTML = r.resultat === "fel" && r.svar ? `❌ Rätt svar: <b>${esc(r.svar)}</b>` : "😬 För sent!";
+        txt.classList.add("miss");
+      }
+      if (el.querySelector(".ducka-fraga")) txt.classList.add("lag");
+      scen.appendChild(txt);
+      o.laddat = this._load();
+    };
+    if (o.ducka.lage === "fraga" && o.ducka.fraga) {
+      f.vid(2450, () => {
+        f.pausa();
+        const sek = o.ducka.sek || 5;
+        const ruta = Object.assign(document.createElement("div"), { className: "ducka-fraga" });
+        ruta.innerHTML = `<div class="df-rubrik">🛡️ Svara rätt så duckar ${esc(o.djur?.namn || "husdjuret")}!</div>
+          <div class="df-fraga">${esc(o.ducka.fraga)}</div>
+          <div class="df-tid"><div style="animation-duration:${sek}s"></div></div>
+          <div class="df-val">${(o.ducka.val || []).map((v) => `<button data-df="${esc(v)}">${esc(v)}</button>`).join("")}</div>`;
+        scen.appendChild(ruta);
+        let klar = false;
+        const svara = async (v) => {
+          if (klar) return;
+          klar = true;
+          ruta.querySelectorAll("button").forEach((b) => { b.disabled = true; if (b.dataset.df === v) b.classList.add("vald"); });
+          const r = await skicka({ svar: v });
+          if (r?.svar) ruta.querySelectorAll("button").forEach((b) => { if (b.dataset.df === r.svar) b.classList.add("ratt"); });
+          visaResultat(r);
+          setTimeout(() => { ruta.remove(); f.spelaVidare(); }, r?.resultat === "ratt" ? 700 : 1600);
+        };
+        const tidSlut = setTimeout(() => svara(""), sek * 1000);
+        ruta.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const b = e.target.closest("button[data-df]");
+          if (b) { clearTimeout(tidSlut); svara(b.dataset.df); }
+        });
+      });
+      return;
+    }
+    // tryck i rätt ögonblick: en ring krymper runt husdjuret, tryck när den når husdjuret
+    const ring = Object.assign(document.createElement("div"), { className: "ducka-ring" });
+    const knapp = Object.assign(document.createElement("button"), { className: "ducka-knapp", innerHTML: "🛡️ DUCKA!" });
+    let tryckt = false;
+    f.vid(2350, () => { kam?.appendChild(ring); scen.appendChild(knapp); });
+    f.vid(3350, () => { ring.remove(); knapp.remove(); });
+    const tryck = async (e) => {
+      e.stopPropagation(); e.preventDefault();
+      if (tryckt) return;
+      tryckt = true;
+      const ms = (performance.now() - f.t0) / f.t(1);  // tid i filmen
+      const res = ms >= 2880 && ms <= 3300 ? "perfekt" : ms >= 2350 ? "bra" : "miss";
+      knapp.classList.add(res); ring.remove();
+      setTimeout(() => knapp.remove(), 250);
+      visaResultat(await skicka({ resultat: res }));
+    };
+    knapp.addEventListener("pointerdown", tryck);
+    knapp.addEventListener("click", (e) => e.stopPropagation());
   }
 
   // Korta, egna ljudeffekter med Web Audio (inga ljudfiler).
@@ -5427,6 +5787,7 @@ class SkolanPanel extends HTMLElement {
       if (titta) knapp = pa ? `<span class="small">✅ I rummet</span>` : agda ? `<span class="small">Köpt</span>` : `<span class="small muted">${x.pris} ⭐</span>`;
       else if (pa) knapp = `<button class="mini" data-rum-av="${x.plats}">Ta bort</button>`;
       else if (ledig > 0) knapp = `<button class="mini primary" data-rum-pa="${x.id}" data-plats="${x.plats}">Ställ in</button>`;
+      else if (x.kalla === "amnesrum") knapp = `<span class="small muted">🔒 Nivå ${x.rum_niva} i ${esc((s.amnesrum?.[x.rum]?.namn) || "ämnesrummet")}</span>`;
       else if (last) knapp = `<span class="small muted">🔒 ${esc(s.djur_steg[x.steg])}</span>`;
       else knapp = `<button class="mini ${saldo >= x.pris ? "primary" : ""}" data-djur-kop="${x.id}" ${saldo >= x.pris ? "" : "disabled"}>${agda ? "En till · " : ""}${x.pris} ⭐</button>`;
       return `<div class="sak-kort ${pa ? "pa" : ""} ${last ? "last" : ""}"><div class="sak-ikon">${x.ikon}</div><div class="small">${esc(x.namn)}${agda > 1 ? ` ×${agda}` : ""}</div>${knapp}</div>`;
@@ -5445,7 +5806,7 @@ class SkolanPanel extends HTMLElement {
         ${rb.mys ? "✅" : "⬜"} <b>Mysigt rum</b> (${rb.mys_grans} saker): ${vem} blir hungrig en dag senare<br>
         ${rb.set ? "✅" : "⬜"} <b>Helt inrett</b> (alla ${rb.max}): +${rb.xp} % XP när du pluggar med ${vem}<br>
         <span class="muted">Bonusen gäller när ${vem} är ditt aktiva husdjur.</span></div>
-      ${nasta ? `<div class="card small">🏗️ <b>Bygg våning ${nasta.nr + 1}</b>: ett eget rum åt ett husdjur till, och du kan ta med ${nasta.nr + 1} husdjur till arenan.<br>
+      ${nasta ? `<div class="card small">🏗️ <b>Bygg våning ${nasta.nr + 1}</b>: ett eget rum åt ett husdjur till, och du kan ta med ${nasta.nr + 1} husdjur till arenan. Husdjuret som bor där hjälper också till i striderna på kartan.<br>
         ${nasta.kan ? "" : `Inred översta våningen med minst ${V.krav} saker först (${V.topp_saker}/${V.krav}).<br>`}
         ${titta ? "" : `<button class="mini ${nasta.kan && saldo >= nasta.pris ? "primary" : ""}" data-vaning-kop ${nasta.kan && saldo >= nasta.pris && !this._busy ? "" : "disabled"}>Bygg · ${nasta.pris} ⭐</button>`}</div>`
         : V.lista.length >= (V.max || 1) && V.max > 1 ? `<div class="small muted">🏰 Huset är fullt utbyggt med ${V.max} våningar.</div>` : ""}
@@ -9622,6 +9983,81 @@ class SkolanPanel extends HTMLElement {
       on("#pl-svara", svara);
       $("#pl-svar")?.addEventListener("keydown", (e) => { if (e.key === "Enter") svara(); });
     }
+    if (v.name === "amnesrum") {
+      const R = (this._s.amnesrum || {})[v.rum] || {};
+      r.querySelectorAll("[data-ar-amne]").forEach((b) => b.addEventListener("click", () => { v.amne = Number(b.dataset.arAmne); v.omrade = null; this._render(); }));
+      r.querySelectorAll("[data-ar-omr]").forEach((b) => b.addEventListener("click", () => { v.omrade = b.dataset.arOmr; v.eget = ""; this._render(); }));
+      on("#ar-fortsatt", () => { v.fortsatt = true; v.lek = this._s.amnesrum._aktuell; v.val = []; this._render(); });
+      const kod = () => v.lek?.sprak || "sv-SE";
+      r.querySelectorAll("[data-ar-sag]").forEach((b) => b.addEventListener("click", () => las_upp_lokalt(b.dataset.arSag, b.dataset.kod || kod(), false)));
+      const api = async (body) => { const res = await this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, ...body }) }); const x = await res.json(); if (!res.ok) throw new Error(x.message || "Något gick fel."); return x; };
+      const firaXp = (x) => { if (x?.ny_sak) this._fx({ text: `${x.ny_sak.ikon} NY SAK!`, sub: `${x.ny_sak.namn} till husdjurets rum`, emojis: [x.ny_sak.ikon, "⭐"], antal: 24, farg: "#43a047" });
+        else if (x?.ny_niva) this._fx({ text: `${R.ikon} NIVÅ ${x.ny_niva}!`, sub: x.niva?.marke || "", emojis: [R.ikon, "⭐"], antal: 20, farg: "#1e88e5" }); };
+      const hub = async () => { Object.assign(v, { lage: null, ki: 0, visa: false, lar: null, larRes: null, larText: "", uttalRes: "" }); await this._load(this._s.barn); this._render(); };
+      on("#ar-hub", hub);
+      on("#ar-kort", () => { v.lage = "kort"; v.ki = 0; v.visa = false; this._render(); });
+      on("#ar-visa", () => { v.visa = true; this._render(); });
+      r.querySelectorAll("[data-ar-kunde]").forEach((b) => b.addEventListener("click", async () => {
+        const k = (R.kort_idag || [])[v.ki || 0]; if (!k) return;
+        try { const x = await api({ op: "rum_kort", id: k.id, kunde: b.dataset.arKunde === "1" }); firaXp(x); } catch (e) { this._msg = { type: "error", text: e.message }; }
+        v.ki = (v.ki || 0) + 1; v.visa = false; v.uttalRes = ""; this._render();
+      }));
+      r.querySelectorAll("[data-ar-uttal]").forEach((b) => b.addEventListener("click", async () => {
+        const mal = b.dataset.arUttal; b.textContent = "👂"; b.disabled = true;
+        const hort = await this._lyssna(b.dataset.kod || kod());
+        const bast = Math.max(0, ...(hort || []).map((h) => this._likt(h, mal)));
+        const ok = bast >= 0.75;
+        const txt = hort == null ? "Jag hörde inget – prova igen nära mikrofonen." : ok ? `✅ Bra uttalat!` : `🔁 Jag hörde ”${hort[0]}”. Lyssna på 🔊 och prova igen!`;
+        if (v.lage === "kort") v.uttalRes = txt; else (v.uttal = v.uttal || {})[mal] = ok ? "✅" : hort == null ? "🔇" : "🔁";
+        if (hort != null) try { firaXp(await api({ op: "rum_uttal", rum: v.rum, ratt: ok })); } catch (e) { /* ok */ }
+        if (!ok && hort != null && v.lage !== "kort") this._msg = { type: "ok", text: txt };
+        this._render();
+      }));
+      on("#ar-lar", () => { v.lage = "lar"; v.lar = null; v.larRes = null; v.larText = ""; this._render(); });
+      on("#ar-lar-annat", () => { v.lar = null; v.larRes = null; v.larText = ""; this._render(); });
+      on("#ar-lar-ny", () => { v.lar = null; v.larRes = null; v.larText = ""; this._load(this._s.barn).then(() => this._render()); });
+      on("#ar-lar-prata", async () => { const b = $("#ar-lar-prata"); b.textContent = "👂 Lyssnar …"; b.disabled = true; const h = await this._lyssna("sv-SE"); v.larText = [($("#ar-lar-text")?.value || "").trim(), h?.[0] || ""].filter(Boolean).join(" "); this._render(); });
+      on("#ar-lar-skicka", async () => {
+        v.larText = $("#ar-lar-text")?.value || ""; v.larVantar = true; this._render();
+        try { v.larRes = await api({ op: "rum_forklara", rum: v.rum, id: v.lar.id, text: v.larText }); firaXp(v.larRes); if (v.larRes.ok) lasMatte(v.larRes.husdjur); } catch (e) { this._msg = { type: "error", text: e.message }; }
+        v.larVantar = false; this._render();
+      });
+      r.querySelectorAll("[data-ar-prov]").forEach((b) => b.addEventListener("click", () => {
+        const pv = (R.prov || []).find((x) => x.id === b.dataset.arProv); if (!pv) return;
+        v.amne = Math.max(0, (R.amnen || []).findIndex((a) => a.namn === pv.amne)); v.omrade = pv.omrade; v.prov = pv.id; v.provAmne = pv.amne; starta();
+      }));
+      r.querySelectorAll("[data-ar-las]").forEach((b) => b.addEventListener("click", () => lasMatte(b.dataset.arLas)));
+      on("#ar-las-text", () => lasMatte(`${v.lek?.rubrik}. ${v.lek?.text}`));
+      r.querySelectorAll("[data-ar-val]").forEach((b) => b.addEventListener("click", () => { const [i, j] = b.dataset.arVal.split(":").map(Number); (v.val = v.val || [])[i] = j; this._render(); }));
+      const starta = async () => {
+        const a = v.provAmne ? { namn: v.provAmne } : (R.amnen || [])[v.amne] || {};
+        const eget = ($("#ar-eget")?.value || "").trim();
+        if (eget) v.omrade = eget;
+        if (!v.omrade) { this._msg = { type: "error", text: "Välj vad du vill lära dig om." }; return this._render(); }
+        v.laddar = true; this._render();
+        try {
+          const res = await this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, op: "rum_ny", rum: v.rum, amne: a.namn, omrade: v.omrade, prov: v.prov || null }) });
+          const x = await res.json();
+          if (!res.ok) throw new Error(x.message || "Något gick fel.");
+          v.lek = x; v.val = []; v.res = null;
+        } catch (e) { this._msg = { type: "error", text: e.message }; }
+        v.laddar = false; this._render();
+      };
+      on("#ar-start", starta);
+      on("#ar-igen", () => { v.lek = null; v.res = null; v.fortsatt = false; starta(); });
+      on("#ar-tillbaka", async () => { v.lek = null; v.res = null; v.fortsatt = false; v.amne = null; v.prov = null; v.provAmne = null; await this._load(this._s.barn); this._render(); });
+      on("#ar-svara", async () => {
+        try {
+          const res = await this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, op: "rum_svar", svar: v.val }) });
+          const x = await res.json();
+          if (!res.ok) throw new Error(x.message || "Något gick fel.");
+          v.res = x;
+          if (x.ny_sak || x.ny_niva) firaXp(x);
+          else if (x.p) this._fx({ text: `${R.ikon} BRA JOBBAT!`, sub: `+${x.p} ⭐`, emojis: [R.ikon, "⭐", "💡"], antal: 20, farg: "#1e88e5" });
+        } catch (e) { this._msg = { type: "error", text: e.message }; }
+        this._render();
+      });
+    }
     if (v.name === "minklocka") {
       const flytta = (i, d) => { const a = v.val; [a[i], a[i + d]] = [a[i + d], a[i]]; this._render(); };
       r.querySelectorAll("[data-mk-upp]").forEach((b) => b.addEventListener("click", () => flytta(Number(b.dataset.mkUpp), -1)));
@@ -10411,6 +10847,15 @@ class SkolanPanel extends HTMLElement {
       }
       this._render();
     }));
+    r.querySelector("#ducka-lage")?.addEventListener("change", async (e) => {
+      try {
+        const res = await this._f("/api/skolan/extra", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ barn: this._s.barn, op: "ducka_lage", lage: e.target.value }) });
+        if (!res.ok) throw new Error((await res.json()).message || "Det gick inte att spara.");
+        this._s.data.ducka_lage = e.target.value;
+        this._msg = { type: "ok", text: e.target.value === "fraga" ? "🛡️ Nu duckar husdjuret genom att svara rätt på en fråga." : "🛡️ Nu duckar husdjuret genom att trycka i rätt ögonblick." };
+      } catch (err) { this._msg = { type: "error", text: err.message }; }
+      this._render();
+    });
     r.querySelectorAll("[data-djur-story]").forEach((b) => b.addEventListener("click", () => this._go({ name: "djurstory", art: b.dataset.djurStory, gratis: b.dataset.gratis === "1", mitt: b.dataset.mitt || null, fran: this._view.name === "foralder" ? "foralder" : "djurbutik" })));
     on("#story-tillbaka", () => this._go({ name: this._view.fran || "djurbutik" }));
     r.querySelectorAll("[data-djur-nytt]").forEach((b) => b.addEventListener("click", async () => {
@@ -11314,6 +11759,11 @@ const CSS = `
   .pl-steg span.nu { background:#8e24aa; color:#fff; font-weight:700; } .pl-steg span.klar { background:#c8e6c9; color:#1b5e20; }
   .pl-tal { padding:0 4px; border-radius:6px; border-bottom:2px dashed #8e24aa; cursor:pointer; font-weight:700; } .pl-tal.pa { background:#ffeb3b; color:#000; border-bottom-color:transparent; }
   .pl-ratt { background:#c8e6c9 !important; } .pl-fel { background:#ffcdd2 !important; } .pl-tips { border-left:4px solid #ffb300; }
+  .ar-xp { height:10px; border-radius:6px; background:rgba(127,127,127,.2); margin:6px 0 4px; overflow:hidden; } .ar-xp i { display:block; height:100%; background:linear-gradient(90deg,#42a5f5,#7e57c2); }
+  .ar-kort { padding:22px 12px; } .ar-prov { border-left:4px solid #ff7043; }
+  .ar-bubbla { display:inline-block; background:#fff8e1; color:#333; border-radius:16px; padding:10px 14px; margin-top:6px; max-width:90%; font-size:17px; }
+  .ar-chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .ar-text p { font-size:18px; line-height:1.65; margin:8px 0; }
+  .ar-ord { width:100%; border-collapse:collapse; margin-top:6px; } .ar-ord td { padding:5px 4px; border-bottom:1px solid rgba(127,127,127,.2); font-size:17px; }
   .mk-pix { font-family:ui-monospace,Menlo,Consolas,monospace; background:#111; color:#ffd54f; padding:1px 6px; border-radius:4px; display:inline-block; margin-top:2px; }
   .mr-ikon { font-size:34px; min-width:44px; text-align:center; }
   .mh-bild { width:100%; max-width:300px; display:block; margin:6px auto; }
