@@ -5615,7 +5615,7 @@ class SkolanPanel extends HTMLElement {
         el.classList.add("halvduckat");
         const m = el.querySelector(".motal");
         if (m) m.innerHTML = String(kvar).split("").map((c, i) => `<span style="--i:${i}">${c}</span>`).join("");
-        txt.innerHTML = "👍 Nästan! Halv skada";
+        txt.innerHTML = "👍 Nästan! Lite mindre skada";
       } else {
         txt.innerHTML = r.resultat === "fel" && r.svar ? `❌ Rätt svar: <b>${esc(r.svar)}</b>` : "😬 För sent!";
         txt.classList.add("miss");
@@ -5664,7 +5664,8 @@ class SkolanPanel extends HTMLElement {
       if (tryckt) return;
       tryckt = true;
       const ms = (performance.now() - f.t0) / f.t(1);  // tid i filmen
-      const res = ms >= 2880 && ms <= 3300 ? "perfekt" : ms >= 2350 ? "bra" : "miss";
+      // Svårt med flit (David): bara ±70 ms runt ögonblicket då ringen når husdjuret (3,1 s) ger perfekt.
+      const res = Math.abs(ms - 3100) <= 70 ? "perfekt" : ms >= 2600 ? "bra" : "miss";
       knapp.classList.add(res); ring.remove();
       setTimeout(() => knapp.remove(), 250);
       visaResultat(await skicka({ resultat: res }));

@@ -2950,6 +2950,7 @@ def attack(data: dict, at_id: str) -> dict:
 DUCKA_LAGEN = ("tid", "fraga")  # tid = tryck i rätt ögonblick (standard), fraga = svara rätt på en snabb fråga
 DUCKA_FONSTER = 25  # sekunder efter attacken som duckningen gäller (filmen visar motattacken efter ca 3 s)
 DUCKA_FRAGA_SEK = 5  # så lång tid barnet har på sig att svara
+DUCKA_BRA_ANDEL = 0.2  # nästan rätt tajmat: bara lite mindre skada (David: det ska vara svårt att ducka)
 
 
 def ducka_fraga(data: dict) -> dict | None:
@@ -2991,7 +2992,7 @@ def ducka_fraga(data: dict) -> dict | None:
 
 
 def ducka(data: dict, resultat: str = "", svar: str | None = None) -> dict:
-    """Barnet duckade för motattacken. tid: perfekt = ingen skada, bra = halv skada. fraga: rätt svar = ingen skada.
+    """Barnet duckade för motattacken. tid: perfekt = ingen skada, bra = 20 % mindre skada. fraga: rätt svar = ingen skada.
     Gäller en gång, bara strax efter attacken."""
     k = _karta(data)
     d = k.pop("ducka", None)
@@ -3009,7 +3010,7 @@ def ducka(data: dict, resultat: str = "", svar: str | None = None) -> dict:
         res, tillbaka = ("ratt", mot) if ratt else ("fel", 0)
     else:
         res = resultat if resultat in ("perfekt", "bra") else "miss"
-        tillbaka = mot if res == "perfekt" else (mot + 1) // 2 if res == "bra" else 0
+        tillbaka = mot if res == "perfekt" else int(mot * DUCKA_BRA_ANDEL + 0.5) if res == "bra" else 0
     liv, mx = djur_liv(data)
     k["liv"] = min(mx, liv + tillbaka)
     sen = k.get("senaste") or {}
