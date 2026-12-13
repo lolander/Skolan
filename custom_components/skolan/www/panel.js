@@ -1996,6 +1996,226 @@ const VARLD_BERATTELSE = {
   tid: ["Vid Tidshavet går klockorna åt alla håll. Den som skjuter upp sina läxor fastnar i tidsvirvlarna.", "Tidshajen äter upp all din tid. Gör läxan i tid så går den hungrig!"],
 };
 
+
+// ---------- Sagan om Kunskapskristallen: kapitel som låses upp på äventyrskartan ----------
+// Rad = [vem, text, humör]. vem: b = berättaren, d = husdjuret, g = världens guide, x = världsbossen, s = Suddaren.
+// {barn} = barnets namn, {djur} = husdjurets namn, {glosa} = ett ord ur barnets egna glosor.
+const SAGA = {
+  prolog: [
+    ["b", "Det var en gång en kristall som lyste mitt i Läxlandet. Den hette Kunskapskristallen, och allt man lärde sig fick den att lysa starkare."],
+    ["s", "Hehehe… Jag är Suddaren. Jag suddar ut allt ni lär er!"],
+    ["b", "Suddaren slog sönder kristallen i åtta bitar och gav en bit var till åtta monster. Bitarna gjorde monstren elaka."],
+    ["d", "{barn}! Om vi pluggar tillsammans blir jag stark nog att ta tillbaka bitarna. Följer du med?", "glad"],
+    ["b", "Och så började äventyret…"],
+  ],
+  varv: [
+    ["b", "Det gick en tid. Men en natt hördes ett litet ”pip” som växte till ett skratt…"],
+    ["s", "Hehehe! Trodde ni att man kan sudda ut MIG? Nu är jag starkare än någonsin!"],
+    ["b", "Kristallen sprack igen. Bitarna spreds över världarna, som nu var svårare än förut. ★"],
+    ["d", "Då gör vi om det, {barn}. Och den här gången är vi ännu starkare!", "arg"],
+  ],
+  skog: { guide: ["🦉", "Ugglan Ulla"],
+    start: [["b", "Glosskogen. Här brukar träden viska ord på massor av språk. Men i dag är det alldeles tyst."],
+      ["g", "Hoo-hoo! Äntligen kommer det hjältar! Jag är Ugglan Ulla. Orden har rymt från böckerna och gömmer sig bland träden."],
+      ["g", "Någon har till och med stulit ordet ”{glosa}”! Utan det vet ingen vad det betyder."],
+      ["d", "Vi hittar det! Varje glosa du övar på gör mig starkare.", "arg"]],
+    mitt: [["b", "Djupare in i skogen hänger glosor som löv i träden. Men de är gråa och suddiga."],
+      ["g", "Suddaren har varit här. Ser ni? Halva bokstäverna är borta."],
+      ["d", "Om vi säger orden högt kanske de får tillbaka färgen?", "nojd"],
+      ["b", "Och mycket riktigt: när {djur} läste ett ord blev löven gröna igen."]],
+    boss: [["b", "Mitt i skogen sitter något stort och pixligt på en hög med böcker."],
+      ["x", "GLOSOR! MUMS! Jag har ätit upp ”{glosa}”, och snart äter jag resten!"],
+      ["g", "Den har en kristallbit i magen. Det är därför den är så hungrig!"],
+      ["d", "Ge tillbaka orden! {barn}, nu kör vi!", "arg"]],
+    seger: [["x", "Burp… förlåt. Jag var bara så hungrig på ord."],
+      ["b", "Ur Glosmonstret ramlade en glittrande bit av kristallen. 💎 1 av 8!"],
+      ["g", "Orden flyger hem till böckerna! Tack, hjältar. Men bitarna är fler. Följ bäcken ner till havet."],
+      ["d", "En bit klar, sju kvar. Vi är ett bra lag, {barn}!", "glad"]] },
+  hav: { guide: ["🐢", "Sköldpaddan Saga"],
+    start: [["b", "Bläckhavet. Vattnet är svart som bläck, och fiskarna simmar vilse."],
+      ["g", "Långsamt… men säkert… hej. Jag är Sköldpaddan Saga. Någon har vält ut alla pennor i havet."],
+      ["d", "Usch, jag ser inte ens mina egna fötter!", "aj"],
+      ["g", "Allt ni skriver lyser upp vattnet. Skriv ordentligt, så hittar vi fram."]],
+    mitt: [["b", "På botten ligger skattkistor fulla av meningar som aldrig tar slut"],
+      ["d", "Det här är ju en enda lång mening som fortsätter och fortsätter och fortsätter och", "aj"],
+      ["g", "Sätt punkt, kära du. Punkt."],
+      ["b", "{djur} satte en punkt. Genast kunde fiskarna läsa igen, och vattnet blev lite ljusare."]],
+    boss: [["b", "Bläcket virvlar. Åtta långa armar sträcker sig upp ur mörkret."],
+      ["x", "Allt du skriver ska jag kladda ner! Bläck, bläck, BLÄCK!"],
+      ["g", "Kristallbiten sitter i dess krona. Akta er för bläckvågen!"],
+      ["d", "Vi är inte rädda för lite kladd. Kom igen!", "arg"]],
+    seger: [["x", "Blubb… Jag ville bara också få skriva något fint."],
+      ["b", "Bläcket blev vanligt vatten igen, och en ny bit av kristallen flöt upp. 💎 2 av 8!"],
+      ["g", "Havet är blått igen! Bortom horisonten reser sig ett berg… där bor det troll."],
+      ["d", "Troll? Ehm. Vi tar det lugnt och pluggar på.", "nojd"]] },
+  berg: { guide: ["🐐", "Bocken Bruse"],
+    start: [["b", "Trollberget. Stenig stig, kall vind och höga murar."],
+      ["g", "Bä! Jag är Bocken Bruse. Trollen här tycker att läxor är det tråkigaste som finns."],
+      ["g", "De har byggt en mur av ursäkter: ”Hunden åt läxan.” ”Jag glömde.” ”Sen!”"],
+      ["d", "Ursäkter håller inte mot riktigt plugg. Vi klättrar!", "arg"]],
+    mitt: [["b", "Halvvägs upp sitter ett litet troll och gråter."],
+      ["g", "Det är ett trollbarn. Hon vill lära sig läsa, men de stora trollen säger att det är töntigt."],
+      ["d", "Det är inte alls töntigt! Att kunna läsa är som en superkraft.", "glad"],
+      ["b", "Trollbarnet torkade tårarna och följde med uppåt."]],
+    boss: [["b", "Under en stenbro ligger alla läxböcker i en hög. Ovanpå sitter Läxtrollet."],
+      ["x", "VEM ÄR DET SOM TRIPPAR PÅ MIN BRO? Här ska ingen göra läxor!"],
+      ["g", "Bä! Kristallbiten sitter i hans klubba!"],
+      ["d", "Det är vi! Och vi tänker göra ALLA läxorna!", "arg"]],
+    seger: [["x", "Hm… läxor kanske inte är så dumma ändå. Kan du lära mig läsa?"],
+      ["b", "Trollbarnet log, och ur klubban föll en bit av kristallen. 💎 3 av 8!"],
+      ["g", "Muren av ursäkter rasar! Nedanför berget ligger ett träsk… där blir alla så trötta."],
+      ["d", "Gääääsp. Jag blir sömnig bara av att höra det.", "nojd"]] },
+  trask: { guide: ["🐸", "Grodan Gro"],
+    start: [["b", "Sömnträsket. Dimman ligger tät, och allt låter som en vaggvisa."],
+      ["g", "Kväck… Jag heter Grodan Gro… Akta så att ni inte… somnar… zzz."],
+      ["d", "Gro! Vakna! Hur ska vi ta oss igenom här?", "aj"],
+      ["g", "Kväck! Förlåt. Den som pluggar håller sig vaken. Varje rätt svar är som en kopp varm choklad."]],
+    mitt: [["b", "Överallt sover djur mitt i det de höll på med. En räv med pennan i handen. En uggla mitt i en mening."],
+      ["d", "De har somnat mitt i läxan! Vi måste skynda oss.", "aj"],
+      ["g", "Ju längre in vi kommer, desto tjockare blir dimman. Håll ut!"]],
+    boss: [["b", "Ur dimman stapplar en grön figur med armarna rakt fram."],
+      ["x", "Sooov… Sov över provet… Det är så skönt att sova…"],
+      ["g", "Sömnzombien! Kristallbiten gör den trött och sur. Egentligen vill den inte sova!"],
+      ["d", "Nu ska du få en riktig väckarklocka!", "arg"]],
+    seger: [["x", "Åh! Jag är vaken! Tack… jag har varit trött i hundra år."],
+      ["b", "Zombien sträckte på sig, gav dem en bit av kristallen och bestämde sig för att bli snäll. 💎 4 av 8!"],
+      ["g", "Kväck! Alla vaknar! Hör ni? Det klonkar och piper bortom träsket… en fabrik."],
+      ["d", "Halvvägs, {barn}! Bara fyra bitar kvar!", "glad"]] },
+  fabrik: { guide: ["🐭", "Musen Mekka"],
+    start: [["b", "Robotfabriken. Kugghjul snurrar, lampor blinkar, och allt räknas fel."],
+      ["g", "Pip! Jag är Musen Mekka, fabrikens mekaniker. Robotarna har börjat gissa i stället för att räkna."],
+      ["d", "Så 7 gånger 8 blir…?", "nojd"],
+      ["g", "”Ungefär banan”, säger de. Det håller ju inte!"]],
+    mitt: [["b", "I en stor hall står hundra robotar och bygger leksaker. Alla har för många hjul."],
+      ["g", "De räknade fel. En bil med tolv hjul och en cykel med sex!"],
+      ["d", "Vi räknar åt dem. Varje rätt svar lagar en bit av fabriken.", "nojd"]],
+    boss: [["b", "Högst upp sitter en jättelik robot på en tron av miniräknare."],
+      ["x", "BEEP. JAG ÄR ROBOTKUNGEN. 2 + 2 = 5. DET ÄR BESLUTAT."],
+      ["g", "Hans hjärna är en kristallbit! Den gör honom tvärsäker på fel saker."],
+      ["d", "2 + 2 = 4. Och det ska vi bevisa!", "arg"]],
+    seger: [["x", "BEEP… RÄKNAR OM… 2 + 2 = 4. TACK. SYSTEMET ÄR LAGAT."],
+      ["b", "Ur robotens bröst gled en bit av kristallen. 💎 5 av 8!"],
+      ["g", "Pip! Nu blir allt rätt! Men det mullrar längre bort… en vulkan."],
+      ["d", "Mullrar? Varför mullrar det?", "aj"]] },
+  vulkan: { guide: ["🦎", "Salamandern Sixten"],
+    start: [["b", "Drakvulkanen. Marken är varm, och himlen är röd."],
+      ["g", "Hej hej! Jag är Salamandern Sixten. Jag tål värme, men inte det som bor här inne."],
+      ["g", "Drakarnas eld bränner bort allt man har lärt sig, om man slutar öva."],
+      ["d", "Då övar vi! Allt vi lär oss blir en sköld mot elden.", "arg"]],
+    mitt: [["b", "I en grotta hittar de gamla anteckningar som är svedda i kanterna."],
+      ["d", "Det här är ju gamla läxor! Någon har glömt bort dem.", "aj"],
+      ["g", "Därför är det så viktigt att repetera. Det man repeterar kan ingen eld bränna bort."],
+      ["b", "{djur} läste anteckningarna högt, och de blev hela igen."]],
+    boss: [["b", "I kratern vaknar en jättedrake och öppnar sina gula ögon."],
+      ["x", "Vad var det jag skulle säga…? Jo! Jag ska få er att GLÖMMA ALLT!"],
+      ["g", "Glömskedraken! Kristallbiten glöder i hans panna."],
+      ["d", "Vi glömmer inte. Vi har ju övat på ”{glosa}”!", "arg"]],
+    seger: [["x", "Va? Vem är jag? Jaså… jag är en snäll drake! Det hade jag glömt."],
+      ["b", "Draken nös, och ut flög en bit av kristallen. 💎 6 av 8!"],
+      ["g", "Ni klarade det! Härifrån syns ett gammalt slott i dimman. Det spökar där…"],
+      ["d", "S-spöken? Jag är inte rädd. Eller… lite.", "aj"]] },
+  slott: { guide: ["🐈‍⬛", "Katten Nattis"],
+    start: [["b", "Spökslottet. Dörrarna knarrar, och det luktar gamla suddgummin."],
+      ["g", "Mjau. Jag är Katten Nattis, och jag ser i mörkret. Här spökar halvfärdiga läxor."],
+      ["d", "Halvfärdiga läxor? Det låter ju läskigt på riktigt.", "aj"],
+      ["g", "Var noggranna. Slarvfel lockar fram spöken."]],
+    mitt: [["b", "I biblioteket svävar böcker med fel i: ”Stockholm är huvudstad i Danmark.”"],
+      ["d", "Fel, fel, fel! Vem har skrivit det här?", "arg"],
+      ["g", "Slarvspöket. Det rättar aldrig något. Men det kan ni göra!"],
+      ["b", "För varje fel de rättade blev ett spöke till en vanlig bok igen."]],
+    boss: [["b", "I tronsalen fladdrar ett vitt lakan med två svarta ögon."],
+      ["x", "BU! Jag gör slarvfel i allt du skriver! Kolla inte, kolla ALDRIG!"],
+      ["g", "Kristallbiten lyser under lakanet! Noggrannhet är dess svaga punkt."],
+      ["d", "Vi kollar två gånger. Kom igen, {barn}!", "arg"]],
+    seger: [["x", "Buhu… Jag ville bara vara med. Får jag bli ditt lilla spöke?"],
+      ["b", "Spöket blev litet och snällt och gav dem en bit av kristallen. 💎 7 av 8!"],
+      ["g", "Mjau. En bit kvar. Den finns vid Tidshavet, där klockorna går åt alla håll."],
+      ["d", "Sista biten. Nu gäller det, {barn}!", "nojd"]] },
+  tid: { guide: ["🧙‍♀️", "Klockmästarinnan Tilda"],
+    start: [["b", "Tidshavet. Klockor flyter förbi, och några går baklänges."],
+      ["g", "Välkomna! Jag är Klockmästarinnan Tilda. Här fastnar den som skjuter upp saker."],
+      ["d", "Skjuter upp? Som att säga ”sen” om läxan?", "nojd"],
+      ["g", "Precis. Säger man ”sen” för många gånger fastnar man i en tidsvirvel."]],
+    mitt: [["b", "I en virvel snurrar ett barn runt, runt och säger: ”Sen, sen, sen…”"],
+      ["d", "Vi måste hjälpa till! Hör du, gör det NU!", "arg"],
+      ["b", "Barnet slutade snurra. ”Det tog ju bara fem minuter”, sa barnet förvånat."],
+      ["g", "Så är det oftast. Det svåraste är att börja."]],
+    boss: [["b", "Vattnet delar sig, och en enorm haj med en klocka i munnen dyker upp."],
+      ["x", "Tick tack! Jag äter upp all din tid! Gör läxan i morgon… eller i övermorgon…"],
+      ["g", "Tidshajen! Den sista biten av kristallen sitter i klockan!"],
+      ["s", "Hehehe… Den biten får ni ALDRIG!"],
+      ["d", "Jo! Vi gör läxan i tid, och då får du gå hungrig!", "arg"]],
+    seger: [["x", "Tick… tack… Okej. Jag kan vänta. Snällt."],
+      ["b", "Den sista biten! 💎 8 av 8! Bitarna flög upp i luften och blev en hel, strålande kristall."],
+      ["s", "NEEEJ! Allt ni har lärt er… det lyser för starkt…!"],
+      ["b", "Suddaren krympte och krympte, tills den bara var ett litet suddgummi som sa ”pip”."],
+      ["d", "{barn}… vi klarade det. Det är för att du pluggade. Du är den bästa hjälten.", "glad"],
+      ["b", "Men långt borta, i skuggorna, rörde sig något… Kanske var äventyret inte slut ändå."]] },
+};
+const SAGA_DEL = { start: "Kapitel 1", mitt: "Kapitel 2", boss: "Kapitel 3", seger: "Kapitel 4" };
+const SAGA_VNAMN = { skog: "Glosskogen", hav: "Bläckhavet", berg: "Trollberget", trask: "Sömnträsket", fabrik: "Robotfabriken", vulkan: "Drakvulkanen", slott: "Spökslottet", tid: "Tidshavet" };
+const SAGA_BOSS = { skog: ["👾", "Glosmonstret"], hav: ["🦑", "Bläckbläckfisken"], berg: ["👹", "Läxtrollet"], trask: ["🧟", "Sömnzombien"], fabrik: ["🤖", "Robotkungen"], vulkan: ["🐉", "Glömskedraken"], slott: ["👻", "Slarvspöket"], tid: ["🦈", "Tidshajen"] };
+const SAGA_FARG = { skog: ["#2e7d32", "🌲"], hav: ["#0277bd", "🌊"], berg: ["#6d4c41", "⛰️"], trask: ["#4527a0", "🌙"], fabrik: ["#546e7a", "🏭"], vulkan: ["#bf360c", "🌋"], slott: ["#37474f", "🏚️"], tid: ["#00695c", "⏳"] };
+// Suddaren: en mörk skugga med lysande ögon och ett elakt flin
+const SUDDAREN_SVG = `<svg viewBox="0 0 200 200" style="overflow:visible"><defs><radialGradient id="sdK" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#4a2c7a"/><stop offset=".7" stop-color="#1a0b33"/><stop offset="1" stop-color="#07020f"/></radialGradient>
+  <filter id="sdG"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <path d="M100 18C150 18 178 58 176 104c-1 30-6 52-14 70-8-10-14-12-20 2-7-12-14-12-20 4-7-14-15-14-22 0-7-16-15-16-22-2-6-14-13-14-20-2C45 160 22 136 24 100 26 56 52 18 100 18z" fill="url(#sdK)"/>
+  <g filter="url(#sdG)" fill="#d500f9" opacity=".9"><ellipse cx="72" cy="88" rx="18" ry="11"/><ellipse cx="128" cy="88" rx="18" ry="11"/></g>
+  <path d="M56 80l34 10-34 4z M144 80l-34 10 34 4z" fill="#fff59d"/>
+  <path d="M60 122q40 30 80 0q-40 14-80 0z" fill="#ea80fc"/><path d="M70 124l6 9 6-7 6 8 6-8 6 8 6-8 6 7 6-9" fill="none" stroke="#1a0b33" stroke-width="3"/></svg>`;
+function sagaKapNamn(x) {
+  if (x.del === "prolog") return "📜 Början: Suddaren";
+  if (x.del === "varv") return `🌑 Suddaren är tillbaka ${"★".repeat(x.varv)}`;
+  const g = SAGA[x.varld].guide, b = SAGA_BOSS[x.varld];
+  return { start: `${g[0]} ${g[1]}`, mitt: "🧭 Djupare in", boss: `${b[0]} ${b[1]}`, seger: x.varld === "tid" ? "✨ Kristallen blir hel" : "💎 Kristallbiten" }[x.del];
+}
+const SAGA_VARLDAR = ["skog", "hav", "berg", "trask", "fabrik", "vulkan", "slott", "tid"];
+// Alla kapitel som är upplåsta vid nivå n, i berättelsens ordning.
+function sagaKapitel(n) {
+  const vi = Math.floor((n - 1) / 10), plats = (n - 1) % 10, ut = [{ id: "prolog", varld: "skog", del: "prolog" }];
+  for (let w = 0; w <= vi; w++) {
+    const vid = SAGA_VARLDAR[w % 8], varv = Math.floor(w / 8);
+    if (varv > 0) { if (w % 8 === 0) ut.push({ id: `varv${varv}`, varld: vid, del: "varv", varv }); continue; }
+    ut.push({ id: `${vid}:start`, varld: vid, del: "start" });
+    if (w < vi || plats >= 4) ut.push({ id: `${vid}:mitt`, varld: vid, del: "mitt" });
+    if (w < vi || plats >= 9) ut.push({ id: `${vid}:boss`, varld: vid, del: "boss" });
+    if (w < vi) ut.push({ id: `${vid}:seger`, varld: vid, del: "seger" });
+  }
+  return ut;
+}
+
+// ---------- Nyheter som husdjuret berättar om (nyast först). LÄGG TILL HÄR när barnen får något nytt. ----------
+// d = datum (ÅÅÅÅ-MM-DD), text = husdjuret pratar, vy = sidan som "Visa mig!" öppnar (eller en funktion av s).
+const NYHETER = [
+  { d: "2026-12-13", ikon: "📖", titel: "Sagan om Kunskapskristallen", text: "På kartan finns nu en saga! En elak skugga som heter Suddaren har slagit sönder en magisk kristall. Hjälp mig att hämta alla åtta bitarna!", vy: { name: "karta" } },
+  { d: "2026-12-13", ikon: "⚡", titel: "Kraftmätaren", text: "Innan jag anfaller glider en pil över en mätare. Tryck när den är i det gula så slår jag hårdare. I det vita blir det FULL KRAFT!", vy: { name: "karta" } },
+  { d: "2026-12-13", ikon: "👾", titel: "Bossarnas superattacker", text: "Varje världsboss har fått en egen superattack. Sömnzombien kan söva mig, och Robotkungen har laserögon!", vy: { name: "karta" } },
+  { d: "2026-12-13", ikon: "🎁", titel: "Skattkistan", text: "När vi klarar en nivå blir det fest med stjärnor, konfetti och en skattkista med allt vi har vunnit." },
+  { d: "2026-12-13", ikon: "❤️", titel: "Klappa mig!", text: "Tryck på mig, så blir jag glad! Och när du har tjänat stjärnor jublar jag." },
+  { d: "2026-12-13", ikon: "🎬", titel: "Striderna är film", text: "Striderna ser ut som film nu, med eld, is och blixtar. När monstret slår tillbaka kan du ducka, men det är svårt att pricka rätt!", vy: { name: "karta" } },
+  { d: "2026-12-13", ikon: "🌍", titel: "Språk-, NO- och SO-rummen", text: "Nya rum med kort, uttal och nivåer, så att du kan plugga till proven och lära dig nya saker.", vy: (s) => { const k = Object.keys(s.amnesrum || {}).find((x) => !x.startsWith("_")); return k ? { name: "amnesrum", rum: k } : null; } },
+  { d: "2026-12-13", ikon: "🐾", titel: "Flera husdjur i striden", text: "Nu kan flera av dina husdjur hjälpa till i striderna på kartan.", vy: { name: "karta" } },
+  { d: "2026-12-12", ikon: "🔢", titel: "Matterummet", text: "Gångertabellen steg för steg, uppställningar och formler som visas med animationer.", vy: { name: "matterum" } },
+  { d: "2026-12-12", ikon: "✍️", titel: "Läs- och skrivrummet", text: "Ett rum för att läsa och skriva bättre, med övningar på din nivå.", vy: { name: "lasrum" } },
+  { d: "2026-12-12", ikon: "🧩", titel: "Problemlösning", text: "Kluriga uppgifter i fyra steg: förstå, planera, lös och kontrollera.", vy: { name: "problem" } },
+  { d: "2026-11-27", ikon: "⚔️", titel: "Lagstrider som film", text: "Lagstrider och bossar spelas upp som en filmscen, med dina husdjur längst ner och motståndarna högst upp." },
+  { d: "2026-11-25", ikon: "🐣", titel: "Jag kan utvecklas", text: "När jag växer blir det en utvecklingsscen. Jag får äggskal, taggar eller till och med guldvingar!" },
+];
+
+// Nyheter för föräldrar (visas för admin-användare): var saker finns, så att det är lätt att hitta. LÄGG TILL HÄR.
+const NYHETER_FORALDER = [
+  { d: "2026-12-13", ikon: "📣", titel: "Nyheter i appen", text: "Barnen får nu höra av husdjuret vad som är nytt sedan de var inne sist. Ni får egna nyheter, som de här. Barnens nyheter kan ni se med en knapp under Husdjuret på föräldrasidan.", vy: { name: "foralder" } },
+  { d: "2026-12-13", ikon: "📊", titel: "Vad gillar barnet i spelet?", text: "Under Husdjuret på föräldrasidan finns en sammanställning för 30 dagar: vilka stridsfilmer barnet tittar klart på eller hoppar över, kraftmätaren, duckningar och hur länge barnet är på varje sida. Bara siffror sparas, inget innehåll.", vy: { name: "foralder" } },
+  { d: "2026-12-13", ikon: "🛡️", titel: "Välj hur barnet duckar", text: "När monstret slår tillbaka kan barnet ducka, antingen genom att trycka i rätt ögonblick eller genom att svara på en snabb glosa eller ett gångertal. Ni väljer under Husdjuret på föräldrasidan.", vy: { name: "foralder" } },
+  { d: "2026-12-13", ikon: "📖", titel: "Sagan på kartan", text: "Äventyrskartan har fått en saga i kapitel om Suddaren och Kunskapskristallen. Det är bra att känna till om barnen pratar om Ugglan Ulla eller kristallbitar. Hela sagan finns under knappen 📖 på kartan.", vy: { name: "karta" } },
+  { d: "2026-12-13", ikon: "⚡", titel: "Striderna har blivit spel", text: "Barnet trycker på en kraftmätare före attacken för 20–50 % mer skada, och bossarna har egna superattacker. Allt bygger fortfarande på stjärnor från riktigt plugg." },
+  { d: "2026-12-12", ikon: "🔢", titel: "Matterummet, Läs- och skrivrummet, Språk/NO/SO", text: "Nya övningsrum finns i menyn. Läxan går först: rummen räknas som plugg för sviten bara de dagar barnet inte har någon läxa.", vy: { name: "matterum" } },
+  { d: "2026-12-12", ikon: "⏰", titel: "Barnet väljer vad pixelklockan visar", text: "Barn med pixelklocka kan själva välja vad den visar. Ni ser inställningarna på föräldrasidan.", vy: { name: "foralder" } },
+  { d: "2026-11-28", ikon: "🧹", titel: "Färre dubbletter", text: "Samma sak från skolan läggs inte in två gånger, och läsläxor i samma bok slås ihop. Fredagens lapputkast skapas bara när ni har slagit på lappar." },
+  { d: "2026-11-26", ikon: "🖨️", titel: "Skriva ut från telefonen", text: "I HA-appen på telefonen öppnas utskrifter, schemat och säkerhetskopian i telefonens webbläsare, där utskriften fungerar. Länken gäller i 5 minuter." },
+  { d: "2026-11-25", ikon: "✅", titel: "”Jag pluggade till provet”", text: "Barnet kan säga att det pluggat till ett prov utanför appen. Ni godkänner i notisen eller i appen, och då räknas dagen för sviten och provbossen." },
+];
+
 // Världsbossarnas superattacker (utseende och namn i bossfilmen).
 const BOSS_SUPER = {
   skog: { super: "glosor", ikon: "📚", namn: "Glosvirvel", typ: "natur" }, hav: { super: "black", ikon: "🌊", namn: "Bläckvåg", typ: "vatten" },
@@ -2013,6 +2233,7 @@ class SkolanPanel extends HTMLElement {
       const sc = e.composedPath?.().find((x) => x.classList?.contains?.("djur-scen"));
       if (sc) this._klappa(sc);
     });
+    this.shadowRoot.addEventListener("click", (e) => { if (e.composedPath?.().some((x) => x.hasAttribute?.("data-saga"))) this._sagaBok(); });
     document.addEventListener("visibilitychange", () => { if (document.hidden) { this._vyByte(null); this._intrFlush(); } });
     this._s = null; // svar från servern
     this._view = { name: "hem" };
@@ -2147,6 +2368,7 @@ class SkolanPanel extends HTMLElement {
       this._widgetBild();
       this._evoKoll();
       this._djurJubelKoll();
+      setTimeout(() => this._nyhetKoll(), 1500);
       if (this._lankBok) {
         const a = (body.data.amnen || []).find((x) => (x.bocker || []).some((b) => b.id === this._lankBok));
         if (a) this._view = { name: "bok", amne: a.id, bok: this._lankBok };
@@ -2567,6 +2789,293 @@ class SkolanPanel extends HTMLElement {
       setTimeout(() => ov.remove(), 3200);
       this._sfx("ding3");
     }, 700);
+  }
+
+  // ---------- Nyheter: husdjuret berättar vad som är nytt sedan barnet var här sist ----------
+  async _nyhetKoll(forhand = false) {
+    const s = this._s, d = s?.meriter?.djur;
+    if (!s?.barn || !d || this._nyhetPagar) return;
+    const vuxen = !forhand && !!this._hass?.user?.is_admin;  // föräldrar får egna nyheter
+    if (!forhand && this._view?.name !== "hem") return;  // bara på startsidan
+    if (document.querySelector("#skolan-evo,#skolan-strid,#skolan-lagfilm,#skolan-belon,#skolan-kraft,#skolan-kapitel,#skolan-nyheter")) {
+      if (!forhand) setTimeout(() => this._nyhetKoll(), 4000);
+      return;
+    }
+    const nyckel = vuxen ? "skolan_nyheter_foralder" : `skolan_nyheter_${s.barn}`, LISTA = vuxen ? NYHETER_FORALDER : NYHETER, idag = new Date().toLocaleDateString("sv-SE");
+    let sist = null;
+    try { sist = localStorage.getItem(nyckel); } catch (_) { /* privat läge */ }
+    // första gången på den här enheten: senaste två veckornas nyheter
+    const fran = forhand ? "0000" : sist || new Date(Date.now() - 14 * 864e5).toLocaleDateString("sv-SE");
+    const nya = LISTA.filter((n) => forhand || n.d > fran || (!sist && n.d === fran)).slice(0, 8);
+    if (!nya.length) { if (!forhand) try { localStorage.setItem(nyckel, idag); } catch (_) { /* */ } return; }
+    this._nyhetPagar = true;
+    try {
+      const vy = await this._nyhetScen(nya, d, sist, vuxen);
+      if (!forhand) try { localStorage.setItem(nyckel, idag); } catch (_) { /* */ }
+      if (vy) this._go(vy);
+    } finally { this._nyhetPagar = false; }
+  }
+  _nyhetScen(nya, d, sist, vuxen = false) {
+    return new Promise((klar) => {
+      const lugn = matchMedia("(prefers-reduced-motion: reduce)").matches, s = this._s;
+      const dagar = sist ? Math.round((Date.now() - new Date(sist).getTime()) / 864e5) : 0;
+      const halsning = vuxen ? `Hej! Här är det nya för er föräldrar${sist ? " sedan ni var inne sist" : ""}, och var ni hittar det.` : dagar >= 2 ? `Hej ${s.namn || "kompis"}! Du har varit borta i ${dagar} dagar. Medan du var borta hände massor!` : `Hej ${s.namn || "kompis"}! Vet du vad? Det finns nyheter i Läxspelet!`;
+      const steg = [{ text: halsning, intro: true }, ...nya.map((n) => ({ ...n, vy: typeof n.vy === "function" ? n.vy(s) : n.vy })), { text: vuxen ? "Det var allt. Fler nyheter visas här när det kommer något nytt." : "Det var allt för den här gången. Nu kör vi!", slut: true }];
+      const el = document.createElement("div");
+      el.id = "skolan-nyheter";
+      el.innerHTML = `<style>
+        #skolan-nyheter{position:fixed;inset:0;z-index:100000;overflow:hidden;font-family:system-ui;color:#fff;user-select:none;cursor:pointer;
+          background:radial-gradient(ellipse at 50% 25%,#5c6bc0,#283593 55%,#0b0f2e);animation:nyIn .35s ease-out}
+        #skolan-nyheter .ny-band{position:absolute;top:calc(env(safe-area-inset-top) + 50px);left:0;right:0;text-align:center;font:900 15px system-ui;letter-spacing:3px;text-transform:uppercase;color:#ffe082}
+        #skolan-nyheter .ny-hoppa{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:10px;padding:6px 12px;border-radius:16px;border:0;background:rgba(0,0,0,.35);color:#fff;font:700 13px system-ui;cursor:pointer;z-index:3}
+        #skolan-nyheter .ny-kort{position:absolute;left:50%;top:15%;width:min(78vw,320px);transform:translateX(-50%);padding:16px 14px 14px;border-radius:22px;background:linear-gradient(160deg,#fff,#e8eaf6);color:#1a237e;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 4px #ffd54f}
+        #skolan-nyheter .ny-kort.ny{animation:nyKort .5s cubic-bezier(.2,1.5,.4,1)}
+        #skolan-nyheter .ny-kort.gom{visibility:hidden}
+        #skolan-nyheter .ny-ikon{font-size:62px;line-height:1.1}
+        #skolan-nyheter .ny-titel{font:900 21px system-ui;margin-top:4px}
+        #skolan-nyheter .ny-nytt{position:absolute;top:-12px;left:-10px;padding:3px 10px;border-radius:10px;background:#e53935;color:#fff;font:900 13px system-ui;transform:rotate(-10deg);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+        #skolan-nyheter .ny-visa{margin-top:10px;padding:8px 16px;border-radius:14px;border:0;background:#3949ab;color:#fff;font:800 15px system-ui;cursor:pointer}
+        #skolan-nyheter .ny-djur{position:absolute;left:3%;top:calc(15% + 210px);width:min(36vw,170px);height:min(36vw,170px)}
+        #skolan-nyheter .ny-djur svg{width:100%;height:100%}
+        #skolan-nyheter .ny-bubbla{position:absolute;left:calc(3% + min(36vw,170px) - 6px);right:4%;top:calc(15% + 220px);padding:12px 14px;border-radius:18px;background:#fff;color:#1a1a2e;font:700 min(4.4vw,19px)/1.35 system-ui;border:3px solid #1a1a2e;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+        #skolan-nyheter .ny-bubbla::before{content:"";position:absolute;left:-15px;top:22px;width:22px;height:22px;background:#fff;border-left:3px solid #1a1a2e;border-bottom:3px solid #1a1a2e;transform:rotate(45deg)}
+        #skolan-nyheter .ny-prickar{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 5%);left:0;right:0;text-align:center;letter-spacing:6px;font-size:12px;opacity:.75}
+        #skolan-nyheter .ny-vidare{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 5% + 22px);left:0;right:0;text-align:center;font:700 14px system-ui;opacity:.7}
+        @keyframes nyIn{from{opacity:0}} @keyframes nyKort{0%{transform:translateX(-50%) scale(.3) rotate(-12deg);opacity:0}100%{transform:translateX(-50%);opacity:1}}
+      </style>
+        <button class="ny-hoppa">Hoppa över ⏭</button>
+        <div class="ny-band">📣 ${vuxen ? "Nytt för föräldrar" : "Nytt i Läxspelet"}</div>
+        <div class="ny-kort gom"><span class="ny-nytt">NYTT!</span><div class="ny-ikon"></div><div class="ny-titel"></div><div class="ny-knapp"></div></div>
+        <div class="ny-djur">${ritaDjur(d.art, "glad", Math.max(1, d.steg), { form: d.form })}</div>
+        <div class="ny-bubbla"><span class="ny-text"></span></div>
+        <div class="ny-vidare">Tryck för nästa ▶</div><div class="ny-prickar"></div>`;
+      document.body.appendChild(el);
+      const motor = new SfxMotor(el), t0 = performance.now(), kort = el.querySelector(".ny-kort"), text = el.querySelector(".ny-text"), djur = el.querySelector(".ny-djur");
+      let i = -1, skriver = null, slut = false;
+      const stang = (vy, hoppad) => {
+        if (slut) return; slut = true; clearInterval(skriver);
+        if (!vuxen) this._intr(`nyheter:${vy ? "visa" : hoppad ? "hoppad" : "sedd"}`, performance.now() - t0);
+        el.style.transition = "opacity .3s"; el.style.opacity = "0";
+        setTimeout(() => { el.remove(); klar(vy || null); }, 300);
+      };
+      const skriv = (txt) => {
+        clearInterval(skriver); text.textContent = "";
+        if (lugn) { text.textContent = txt; skriver = null; return; }
+        let n = 0;
+        skriver = setInterval(() => {
+          n++; text.textContent = txt.slice(0, n);
+          if (n % 3 === 0) this._sfx("tick");
+          if (n >= txt.length) { clearInterval(skriver); skriver = null; }
+        }, 24);
+      };
+      const visa = () => {
+        i++;
+        if (i >= steg.length) return stang(null, false);
+        const st = steg[i];
+        el.querySelector(".ny-prickar").innerHTML = steg.map((_, j) => `<i style="display:inline-block;width:9px;height:9px;margin:0 3px;border-radius:50%;background:${j <= i ? "#fff" : "rgba(255,255,255,.3)"}"></i>`).join("");
+        el.querySelector(".ny-vidare").textContent = st.slut ? (vuxen ? "Tryck för att stänga ▶" : "Tryck för att börja ▶") : "Tryck för nästa ▶";
+        djur.firstElementChild.outerHTML = ritaDjur(d.art, st.slut || st.intro ? "glad" : i % 2 ? "nojd" : "glad", Math.max(1, d.steg), { form: d.form });
+        djur.animate([{ transform: "none" }, { transform: "translateY(-12%) scale(1.04,.96)" }, { transform: "none" }], { duration: 400, easing: "ease-out" });
+        if (st.intro || st.slut) {
+          kort.classList.add("gom");
+          if (st.intro) { motor.konfetti(lugn ? 20 : 60); this._sfx("fanfar"); }
+          else { const r = djur.getBoundingClientRect(); motor.hjartan(r.left + r.width / 2, r.top + r.height * 0.3); this._sfx("boing"); }
+        } else {
+          kort.classList.remove("gom", "ny"); void kort.offsetWidth; kort.classList.add("ny");
+          kort.querySelector(".ny-ikon").textContent = st.ikon;
+          kort.querySelector(".ny-titel").textContent = st.titel;
+          kort.querySelector(".ny-knapp").innerHTML = st.vy ? `<button class="ny-visa">${vuxen ? "Ta mig dit 👉" : "Visa mig! 👉"}</button>` : "";
+          const r = kort.getBoundingClientRect(); motor.glitter(r.left + r.width / 2, r.top + 50, "#ffd54f", 26);
+          this._sfx("ding2");
+        }
+        skriv(st.text);
+      };
+      el.addEventListener("click", (e) => {
+        if (e.target.closest(".ny-hoppa")) return stang(null, true);
+        if (e.target.closest(".ny-visa")) return stang(steg[i].vy, false);
+        if (skriver) { clearInterval(skriver); skriver = null; text.textContent = steg[i].text; return; }
+        visa();
+      });
+      setTimeout(visa, lugn ? 100 : 400);
+    });
+  }
+
+  // ---------- Sagan: visas på kartan när ett nytt kapitel har låsts upp ----------
+  _sagaSedda() {
+    try { return JSON.parse(localStorage.getItem(`skolan_saga_${this._s.barn}`) || "null"); } catch (_) { return null; }
+  }
+  _sagaSpara(sedda) { try { localStorage.setItem(`skolan_saga_${this._s.barn}`, JSON.stringify(sedda.slice(-200))); } catch (_) { /* fullt */ } }
+  async _sagaKoll() {
+    const k = this._s?.karta;
+    if (!k || this._sagaPagar || this._view?.name !== "karta") return;
+    if (document.querySelector("#skolan-strid,#skolan-lagfilm,#skolan-belon,#skolan-kraft,#skolan-kapitel")) return;
+    const alla = sagaKapitel(k.niva);
+    let sedda = this._sagaSedda(), ko;
+    if (!sedda) {  // första gången: prologen och det senaste kapitlet, resten finns i sagoboken
+      ko = [...new Set([alla[0], ...alla.slice(-2)])];
+      sedda = alla.filter((x) => !ko.includes(x)).map((x) => x.id);
+      this._sagaSpara(sedda);
+    } else ko = alla.filter((x) => !sedda.includes(x.id)).slice(-3);
+    if (!ko.length) return;
+    this._sagaPagar = true;
+    try {
+      for (const kap of ko) {
+        await this._kapitelScen(kap);
+        sedda.push(kap.id); this._sagaSpara(sedda);
+      }
+    } finally { this._sagaPagar = false; }
+  }
+  _sagaGlosa(id) {
+    const ord = (this._s?.data?.amnen || []).flatMap((a) => (a.glosor || []).slice(-3).flatMap((g) => spelbaraPar(g).map((p) => String(p[0]).trim())))
+      .filter((w) => w && w.length <= 22 && !/[.?!]/.test(w));
+    if (!ord.length) return "äpple";
+    let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return ord[h % ord.length];
+  }
+  _sagaBok() {
+    const k = this._s?.karta;
+    if (!k || document.getElementById("skolan-sagobok")) return;
+    this._intr("saga:bok");
+    const alla = sagaKapitel(k.niva), nasta = sagaKapitel(k.niva + 40).find((x) => !alla.some((y) => y.id === x.id));
+    const el = document.createElement("div");
+    el.id = "skolan-sagobok";
+    let rubrik = "";
+    el.innerHTML = `<style>
+      #skolan-sagobok{position:fixed;inset:0;z-index:100000;background:rgba(10,6,30,.92);overflow:auto;font-family:system-ui;color:#fff;animation:sbIn .25s ease-out}
+      #skolan-sagobok .sb-ruta{max-width:460px;margin:0 auto;padding:18px 16px 40px}
+      #skolan-sagobok h2{font:900 28px system-ui;text-align:center;color:#ffe082;margin:8px 0 2px;text-shadow:0 3px 0 #000}
+      #skolan-sagobok .sb-under{text-align:center;opacity:.8;margin-bottom:14px}
+      #skolan-sagobok .sb-kristall{text-align:center;font-size:26px;letter-spacing:4px;margin-bottom:14px}
+      #skolan-sagobok .sb-kristall span{filter:grayscale(1) brightness(.5);opacity:.4}
+      #skolan-sagobok .sb-kristall span.har{filter:drop-shadow(0 0 6px #80d8ff);opacity:1}
+      #skolan-sagobok .sb-varld{margin:14px 0 6px;padding:6px 12px;border-radius:10px;font:800 16px system-ui}
+      #skolan-sagobok button.sb-kap{display:block;width:100%;text-align:left;margin:6px 0;padding:12px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:700 16px system-ui;cursor:pointer}
+      #skolan-sagobok .sb-last{opacity:.5;padding:12px 14px;font:700 15px system-ui}
+      #skolan-sagobok .sb-stang{position:sticky;top:0;float:right;font-size:26px;background:none;border:0;color:#fff;cursor:pointer}
+      @keyframes sbIn{from{opacity:0}}
+    </style><div class="sb-ruta"><button class="sb-stang" aria-label="Stäng">✕</button>
+      <h2>📖 Sagan om Kunskapskristallen</h2><div class="sb-under">Tryck på ett kapitel för att läsa det igen</div>
+      <div class="sb-kristall">${SAGA_VARLDAR.map((v) => `<span class="${alla.some((x) => x.id === `${v}:seger`) ? "har" : ""}">💎</span>`).join("")}</div>
+      ${alla.map((x, i) => {
+        const v = SAGA_VARLDAR.indexOf(x.varld), vInfo = { farg: SAGA_FARG[x.varld][0], ikon: SAGA_FARG[x.varld][1] };
+        let r = "";
+        if (x.del !== "prolog" && x.del !== "varv" && rubrik !== x.varld) { rubrik = x.varld; r = `<div class="sb-varld" style="background:${vInfo?.farg || "#4527a0"}">${vInfo?.ikon || "🗺️"} Värld ${v + 1}: ${SAGA_VNAMN[x.varld]}</div>`; }
+        return `${r}<button class="sb-kap" data-sb="${i}">${x.del === "prolog" || x.del === "varv" ? "" : `<span style="opacity:.6;font-size:13px">${SAGA_DEL[x.del]} · </span>`}${esc(sagaKapNamn(x))}</button>`;
+      }).join("")}
+      ${nasta ? `<div class="sb-last">🔒 Nästa kapitel låses upp när du kommer längre på kartan</div>` : ""}</div>`;
+    document.body.appendChild(el);
+    el.addEventListener("click", async (e) => {
+      if (e.target.closest(".sb-stang")) return el.remove();
+      const b = e.target.closest("[data-sb]");
+      if (!b) return;
+      el.style.display = "none";
+      await this._kapitelScen(alla[+b.dataset.sb], true);
+      el.style.display = "";
+    });
+  }
+  _kapitelScen(kap, igen = false) {
+    return new Promise((klar) => {
+      const lugn = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const s = this._s, d = s.meriter?.djur, V = SAGA[kap.varld];
+      const rader = kap.del === "prolog" ? SAGA.prolog : kap.del === "varv" ? SAGA.varv : V[kap.del];
+      const ram = kap.del === "prolog" || kap.del === "varv", vInfo = ram ? { farg: "#311b92", ikon: "💎" } : { farg: SAGA_FARG[kap.varld][0], ikon: SAGA_FARG[kap.varld][1] };
+      const varldNamn = SAGA_VNAMN[kap.varld], [boss, bossNamn] = SAGA_BOSS[kap.varld];
+      const glosa = this._sagaGlosa(kap.id);
+      const fyll = (t) => t.replaceAll("{barn}", s.namn || "kompis").replaceAll("{djur}", d?.namn || "husdjuret").replaceAll("{glosa}", glosa);
+      const titel = kap.del === "prolog" ? "Sagan om Kunskapskristallen" : kap.del === "varv" ? `Suddaren är tillbaka ${"★".repeat(kap.varv)}` : `${varldNamn} · ${sagaKapNamn(kap).replace(/^\S+ /, "")}`;
+      const el = document.createElement("div");
+      el.id = "skolan-kapitel";
+      el.innerHTML = `<style>
+        #skolan-kapitel{position:fixed;inset:0;z-index:100000;overflow:hidden;font-family:system-ui;color:#fff;user-select:none;cursor:pointer;
+          background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--f) 75%,#fff 10%),color-mix(in srgb,var(--f) 45%,#000) 60%,#05030f);animation:kpIn .4s ease-out}
+        #skolan-kapitel .kp-deko{position:absolute;inset:0;pointer-events:none;font-size:30vmin;opacity:.10;display:flex;align-items:center;justify-content:center;filter:blur(1px)}
+        #skolan-kapitel .kp-titel{position:absolute;top:calc(env(safe-area-inset-top) + 50px);left:0;right:0;text-align:center;font:900 15px system-ui;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+        #skolan-kapitel .kp-hoppa{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:10px;padding:6px 12px;border-radius:16px;border:0;background:rgba(0,0,0,.35);color:#fff;font:700 13px system-ui;cursor:pointer;z-index:3}
+        #skolan-kapitel .kp-scen{position:absolute;left:0;right:0;top:14%;bottom:43%}
+        #skolan-kapitel .kp-fig{position:absolute;bottom:0;width:min(46vw,230px);height:min(46vw,230px);display:flex;align-items:flex-end;justify-content:center;font-size:min(36vw,170px);line-height:1;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .3s,filter .3s;will-change:transform}
+        #skolan-kapitel .kp-fig svg{width:100%;height:100%}
+        #skolan-kapitel .kp-fig.v{left:4%} #skolan-kapitel .kp-fig.h{right:4%}
+        #skolan-kapitel .kp-fig.tyst{filter:brightness(.45) saturate(.6);transform:scale(.88)}
+        #skolan-kapitel .kp-fig.ute{opacity:0;transform:translateY(30%) scale(.7)}
+        #skolan-kapitel .kp-fig.talar{filter:drop-shadow(0 0 22px rgba(255,255,255,.35))}
+        #skolan-kapitel .kp-fig.skak{animation:kpSkak .09s linear 6}
+        #skolan-kapitel .kp-fig.s{filter:drop-shadow(0 0 30px #7c4dff) drop-shadow(0 0 60px #000);animation:kpSvava 2s ease-in-out infinite}
+        #skolan-kapitel .kp-namn{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;padding:3px 12px;border-radius:12px;background:rgba(0,0,0,.6);font:800 14px system-ui}
+        #skolan-kapitel .kp-bubbla{position:absolute;left:5%;right:5%;top:calc(57% + 22px);min-height:76px;padding:14px 18px;border-radius:20px;background:#fff;color:#1a1a2e;font:700 min(5vw,21px)/1.35 system-ui;box-shadow:0 8px 30px rgba(0,0,0,.5);border:3px solid #1a1a2e}
+        #skolan-kapitel .kp-bubbla::after{content:"";position:absolute;top:-16px;width:26px;height:26px;background:#fff;border-left:3px solid #1a1a2e;border-top:3px solid #1a1a2e;transform:rotate(45deg)}
+        #skolan-kapitel .kp-bubbla.v::after{left:22%} #skolan-kapitel .kp-bubbla.h::after{right:22%}
+        #skolan-kapitel .kp-bubbla.b{background:#fdf1d6;font-style:italic;border-color:#6d4c41;color:#3e2723} #skolan-kapitel .kp-bubbla.b::after{display:none}
+        #skolan-kapitel .kp-bubbla.x{background:#2b0d0d;color:#ffccbc;border-color:#ff5722;font-weight:900;text-transform:none}
+        #skolan-kapitel .kp-bubbla.x::after{background:#2b0d0d;border-color:#ff5722}
+        #skolan-kapitel .kp-bubbla.s{background:#150a2e;color:#d1c4e9;border-color:#7c4dff} #skolan-kapitel .kp-bubbla.s::after{background:#150a2e;border-color:#7c4dff}
+        #skolan-kapitel .kp-bubbla.ny{animation:kpBubbla .3s cubic-bezier(.2,1.5,.4,1)}
+        #skolan-kapitel .kp-pil{position:absolute;right:14px;bottom:8px;font-size:14px;opacity:0;animation:kpPuls 1s ease-in-out infinite}
+        #skolan-kapitel .kp-bubbla.klar .kp-pil{opacity:.7}
+        #skolan-kapitel .kp-prickar{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 6%);left:0;right:0;text-align:center;letter-spacing:6px;font-size:12px;opacity:.75}
+        @keyframes kpIn{from{opacity:0}} @keyframes kpSkak{0%{translate:-6px 0}50%{translate:6px 2px}100%{translate:0 0}}
+        @keyframes kpSvava{50%{translate:0 -10px}} @keyframes kpBubbla{from{transform:scale(.6);opacity:0}} @keyframes kpPuls{50%{opacity:.2}}
+      </style>
+        <div class="kp-deko">${vInfo.ikon}</div>
+        <div class="kp-titel">📖 ${esc(titel)}</div>
+        <button class="kp-hoppa">${igen ? "Stäng ✕" : "Hoppa över ⏭"}</button>
+        <div class="kp-scen">
+          <div class="kp-fig v ute" data-vem="d">${d ? ritaDjur(d.art, "glad", Math.max(1, d.steg), { form: d.form }) : "🐾"}<span class="kp-namn">${esc(d?.namn || "Husdjuret")}</span></div>
+          <div class="kp-fig h ute" data-vem="g">${V.guide[0]}<span class="kp-namn">${esc(V.guide[1])}</span></div>
+          <div class="kp-fig h ute" data-vem="x">${boss}<span class="kp-namn">${esc(bossNamn)}</span></div>
+          <div class="kp-fig h ute s" data-vem="s">${SUDDAREN_SVG}<span class="kp-namn">Suddaren</span></div>
+        </div>
+        <div class="kp-bubbla b"><span class="kp-text"></span><span class="kp-pil">▶</span></div>
+        <div class="kp-prickar"></div>`;
+      el.style.setProperty("--f", vInfo.farg || "#4527a0");
+      document.body.appendChild(el);
+      const motor = new SfxMotor(el), t0 = performance.now(), bubbla = el.querySelector(".kp-bubbla"), text = el.querySelector(".kp-text");
+      const fig = (v) => el.querySelector(`.kp-fig[data-vem="${v}"]`);
+      let i = -1, skriver = null, slut = false, sedda = new Set();
+      const prickar = () => { el.querySelector(".kp-prickar").innerHTML = rader.map((_, j) => `<i style="display:inline-block;width:9px;height:9px;margin:0 3px;border-radius:50%;background:${j <= i ? "#fff" : "rgba(255,255,255,.3)"}"></i>`).join(""); };
+      const stang = (hoppad) => {
+        if (slut) return; slut = true;
+        clearInterval(skriver);
+        if (!igen) this._intr(`kapitel:${hoppad ? "hoppad" : "sedd"}`, performance.now() - t0);
+        el.style.transition = "opacity .3s"; el.style.opacity = "0";
+        setTimeout(() => { el.remove(); klar(); }, 300);
+      };
+      const visa = () => {
+        i++;
+        if (i >= rader.length) return stang(false);
+        const [vem, rad, humor] = rader[i], txt = fyll(rad);
+        // figurer: den som talar lyser, de andra på scenen dämpas; höger plats delas av guide/boss/Suddaren
+        const hoger = vem === "g" || vem === "x" || vem === "s" ? vem : [...sedda].reverse().find((x) => x !== "d" && x !== "b");
+        ["g", "x", "s"].forEach((v) => fig(v).classList.toggle("ute", v !== hoger));
+        if (vem === "d" || kap.del !== "prolog" || sedda.has("d")) fig("d").classList.remove("ute");
+        el.querySelectorAll(".kp-fig").forEach((f) => { const t = f.dataset.vem === vem; f.classList.toggle("talar", t); f.classList.toggle("tyst", !t && vem !== "b"); });
+        if (vem === "d" && d) { fig("d").firstElementChild.outerHTML = ritaDjur(d.art, humor || "glad", Math.max(1, d.steg), { form: d.form }); fig("d").animate([{ transform: "none" }, { transform: "translateY(-8%)" }, { transform: "none" }], { duration: 350 }); }
+        if ((vem === "x" || vem === "s") && !sedda.has(vem)) { this._sfx(vem === "x" ? "vral" : "eld"); if (!lugn) fig(vem).classList.add("skak"); navigator.vibrate?.(40); }
+        else if (vem === "g" && !sedda.has("g")) this._sfx("boing");
+        if (vem !== "b") sedda.add(vem);
+        bubbla.className = `kp-bubbla ny ${vem === "b" ? "b" : vem === "d" ? "v" : `h ${vem === "x" ? "x" : vem === "s" ? "s" : ""}`}`;
+        prickar();
+        if (/💎/.test(txt)) {  // en kristallbit!
+          this._sfx("kista");
+          const r = el.getBoundingClientRect(); motor.glitter(r.width / 2, r.height * 0.35, "#80d8ff", 40);
+          if (/8 av 8/.test(txt)) { motor.konfetti(120); this._sfx("fanfar"); }
+        }
+        let n = 0;
+        clearInterval(skriver);
+        text.textContent = "";
+        if (lugn) { text.textContent = txt; bubbla.classList.add("klar"); return; }
+        skriver = setInterval(() => {
+          n += 1; text.textContent = txt.slice(0, n);
+          if (n % 3 === 0 && txt[n] !== " ") this._sfx("tick");
+          if (n >= txt.length) { clearInterval(skriver); skriver = null; bubbla.classList.add("klar"); }
+        }, 26);
+      };
+      el.addEventListener("click", (e) => {
+        if (e.target.closest(".kp-hoppa")) return stang(true);
+        if (skriver) { clearInterval(skriver); skriver = null; text.textContent = fyll(rader[i][1]); bubbla.classList.add("klar"); return; }
+        visa();
+      });
+      setTimeout(visa, lugn ? 100 : 450);
+    });
   }
 
   // ---------- Kraftmätaren: barnet stoppar pilen i det gula när attacken laddas (perfekt = +50 %, bra = +20 %) ----------
@@ -2991,6 +3500,7 @@ class SkolanPanel extends HTMLElement {
       title = "🗺️ Äventyrskartan";
       back = { name: "hem" };
       body = this._kartaView();
+      setTimeout(() => this._sagaKoll(), 600);
     } else if (v.name === "djurbutik") {
       title = "🛍️ Husdjursbutik";
       back = { name: "hem" };
@@ -5249,7 +5759,7 @@ class SkolanPanel extends HTMLElement {
           ${h.skapad ? `<div class="muted">Skaffad ${esc(h.skapad.slice(0, 10))}</div>` : ""}
           <button class="mini" data-djur-story="${h.art}" data-mitt="${h.id}">📖 Story</button></div></details>`).join("")}</div>
       <div class="row static"><span>🛡️ <b>Ducka i striden</b><br><span class="muted small">Hur ${esc(s.namn)} duckar för monstrens motattacker</span></span>
-        <div class="rad" style="margin-top:8px"><button class="btn sekundar" id="intresse-visa">📊 Vad gillar ${esc(s.namn || "barnet")} i spelet?</button></div><div id="intresse-ruta"></div>
+        <div class="rad" style="margin-top:8px"><button class="btn sekundar" id="nyheter-visa">📣 Visa nyheterna som husdjuret berättar</button> <button class="btn sekundar" id="intresse-visa">📊 Vad gillar ${esc(s.namn || "barnet")} i spelet?</button></div><div id="intresse-ruta"></div>
         <select id="ducka-lage">${[["tid", "Tryck i rätt ögonblick"], ["fraga", "Svara rätt på en fråga (glosor/gånger)"]].map(([k, t]) => `<option value="${k}" ${(s.data?.ducka_lage || "tid") === k ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
   }
 
@@ -6852,7 +7362,7 @@ class SkolanPanel extends HTMLElement {
     const sista = noder[noder.length - 1].varld;
     const forbi = syskon.filter((t) => t.karta.niva < k.karta[0].niva || t.karta.niva > k.karta[k.karta.length - 1].niva);
     const nuVarld = k.monster?.varld;
-    return `<div class="karta-topp">⭐ ${k.stjarnor_tot} stjärnor · nivå ${k.niva}${syskon.map((t) => ` · ${esc(t.namn)}: nivå ${t.karta.niva}`).join("")}</div>
+    return `<div style="text-align:center;margin:4px 0 8px"><button class="btn sekundar" data-saga>📖 Sagan om Kunskapskristallen</button></div><div class="karta-topp">⭐ ${k.stjarnor_tot} stjärnor · nivå ${k.niva}${syskon.map((t) => ` · ${esc(t.namn)}: nivå ${t.karta.niva}`).join("")}</div>
       ${nuVarld && VARLD_BERATTELSE[nuVarld.id] ? `<div class="varld-berattelse stor" style="--farg:${nuVarld.farg}"><b>${nuVarld.ikon} ${esc(nuVarld.namn)}</b><br>${esc(VARLD_BERATTELSE[nuVarld.id][0])}</div>` : ""}
       <div class="karta">${rader}<div class="karta-varld" style="background:${sista.farg}">${sista.ikon} Värld ${sista.nr}: ${esc(sista.namn)}${sista.varv ? " ★".repeat(sista.varv) : ""}</div></div>
       ${forbi.length ? `<div class="small muted center">${forbi.map((t) => `${esc(t.namn)} är på nivå ${t.karta.niva}`).join(" · ")}</div>` : ""}
@@ -11953,6 +12463,7 @@ class SkolanPanel extends HTMLElement {
       }
       this._render();
     }));
+    r.querySelector("#nyheter-visa")?.addEventListener("click", () => this._nyhetKoll(true));
     r.querySelector("#intresse-visa")?.addEventListener("click", async () => {
       const ruta = r.querySelector("#intresse-ruta");
       ruta.innerHTML = `<p class="muted">Hämtar…</p>`;
